@@ -12,17 +12,17 @@ UzCloud Object Storage is compatible with the Amazon S3 API: you can work with i
 | Access Key / Secret Key | the keys of your object store |
 
 > [!IMPORTANT]
-> Use the bucket name exactly as it is shown in the console, for example `demo-store-001045`.
+> Use the full bucket name exactly as it is shown in the console: the cloud appends the account number to it, for example `demo-files-000123`.
 
 ## Access Keys
 
-1. Open **Object Storage** in the console and click the name of your object store.
-2. Click **Credentials**. The Access Key is shown in the **Access Keys** list.
-3. The Secret Key is shown only within 5 minutes after you click **Create Key**. Copy it right away and store it in a password manager. If you lost the secret, create a new key and revoke the old one.
+1. Open **Объектное хранилище** (Object storage) and click your storage.
+2. Go to the **Ключи доступа** (Access keys) tab. The access key is shown in the list; the secret key is revealed with **Показать секрет** (Show secret, the eye icon), and the download icon downloads the key as a file.
+3. Store the secret key in a password manager. If it may have leaked, create a new key (**Создать ключ** — Create key) and revoke the old one.
 
-![S3 credentials](../../images/ob-17.png)
+![Access keys](../../images/os-keys.png)
 
-See **[Manage Object Storage](manage-object-storage.md#view-credentials)**.
+See **[Manage Object Storage](manage-object-storage.md#access-keys)**.
 
 ## Client Settings
 

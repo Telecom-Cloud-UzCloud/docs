@@ -12,17 +12,17 @@ UzCloud obyektli xotirasi Amazon S3 API bilan mos keladi: u bilan konsoldan va i
 | Access Key / Secret Key | obyektli xotirangiz kalitlari |
 
 > [!IMPORTANT]
-> Bucket nomini konsolda koʻrsatilganidek aniq kiriting, masalan `demo-store-001045`.
+> Bucket nomini konsolda koʻrsatilganidek toʻliq kiriting: bulut nomga hisob raqamini qoʻshadi, masalan `demo-files-000123`.
 
 ## Kirish kalitlari
 
-1. Konsolda **Object Storage** ni oching va xotira nomini bosing.
-2. **Credentials** ni bosing. Access Key **Access Keys** roʻyxatida koʻrsatiladi.
-3. Secret Key **Create Key** bosilgandan keyin faqat 5 daqiqa davomida koʻrsatiladi. Uni darhol nusxalab, parollar menejerida saqlang. Agar maxfiy kalit yoʻqolgan boʻlsa, yangi kalit yarating va eskisini bekor qiling.
+1. **Объектное хранилище** (Obyektli xotira) ni oching va xotirani bosing.
+2. **Ключи доступа** (Kirish kalitlari) yorligʻiga oʻting. Access key roʻyxatda koʻrsatiladi; secret key **Показать секрет** (Sirni koʻrsatish, koʻz belgisi) tugmasi bilan ochiladi, yuklab olish belgisi esa kalitni fayl sifatida yuklab oladi.
+3. Secret key’ni parollar menejerida saqlang. Agar u sizib chiqqan boʻlishi mumkin boʻlsa, yangi kalit yarating (**Создать ключ** — Kalit yaratish) va eskisini bekor qiling.
 
-![S3 kirish maʼlumotlari](../../images/ob-17.png)
+![Kirish kalitlari](../../images/os-keys.png)
 
-**[Obyektli xotirani boshqarish](manage-object-storage.md#kirish-maʼlumotlarini-koʻrish)** ga qarang.
+**[Obyektli xotirani boshqarish](manage-object-storage.md#kirish-kalitlari)** ga qarang.
 
 ## Mijoz sozlamalari
 

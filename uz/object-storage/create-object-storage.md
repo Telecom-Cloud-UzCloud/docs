@@ -1,44 +1,32 @@
 # Obyektli xotira yaratish
 
-## S3 obyektli xotirasi
+UzCloud **obyektli xotirasi** — **Ceph** asosidagi S3 bilan mos xotira. U zaxira nusxalar, media fayllar, sayt statikasi va loglar uchun mos va istalgan S3 mijozlari hamda SDK’lar bilan ishlaydi.
 
-UzCloud **obyektli xotirasi** — bu **Ceph** asosidagi S3 bilan mos xotira. U fayllar, zaxira nusxalar, media va boshqa tuzilmagan maʼlumotlar uchun moʻljallangan va istalgan S3 mijozlari hamda SDK’lar bilan ishlaydi. Quyida UzCloud konsolida obyektli xotira yaratish tartibi keltirilgan.
+Xotira — maʼlumotlar hajmi uchun kvota. Uning ichida bucketlar yaratiladi: ular bepul, faqat xotira hajmi uchun toʻlanadi.
 
----
+![Obyektli xotira](../../images/os-list.png)
 
-### Object Storage sahifasini oching
+## Xotira yaratish
 
-- Chap menyuning **STORAGE** boʻlimida **Object Storage** ni bosing. Sahifada xotiralaringiz koʻrsatiladi: loyiha, joylashuv, hajm, butun davrdagi isteʼmol, foydalanilgan hajm va yaratilgan sana.
-- Yuqori oʻng burchakdagi **+ Create New** tugmasini bosing. **Create Object Storage** sahifasi ochiladi.
+1. **Объектное хранилище** (Obyektli xotira) boʻlimini oching va **Создать хранилище** (Xotira yaratish) ni bosing.
+2. **Регион** (Mintaqa) ni tanlang — u mijozlar ulanadigan S3-endpoint’ni belgilaydi.
+3. **Тип хранилища** (Xotira turi) ni tanlang.
+4. **Объем** (Hajm) ni GB’da belgilang — 20 GB’dan. Hajmni keyinroq oshirish mumkin.
 
-![Object Storage sahifasi](../../images/ob-1.png)
+![Mintaqa, tur va hajm](../../images/os-create-1.png)
 
-### Loyihani tanlang
+5. **Название** (Nom) ni kiriting — uni faqat siz koʻrasiz.
+6. **Период оплаты** (Toʻlov davri) ni tanlang: **Почасовая** (Soatbay), **Помесячная** (Oylik) yoki **Поквартальная** (Choraklik).
+7. **Ваш заказ** (Buyurtmangiz) ni tekshiring va **Создать хранилище** (Xotira yaratish) ni bosing.
 
-- Resurslarni tartibga solish uchun xotirani loyihalaringizdan biriga biriktiring.
+![Nom va toʻlov](../../images/os-create-2.png)
 
-![Loyihani tanlash](../../images/ob-2.png)
+> [!NOTE]
+> Oʻz hajmingiz narxi yaratilgandan keyin tarif jadvali boʻyicha hisoblanadi va xotira sahifasida koʻrsatiladi.
 
-### Joylashuvni tanlang
+Yaratilgandan soʻng xotira sahifasi ochiladi. Keyin bucket yarating va kirish kalitini oling — **[Obyektli xotirani boshqarish](manage-object-storage.md)** ga qarang.
 
-- Xotira joylashadigan joyni tanlang.
-
-![Joylashuvni tanlash](../../images/ob-3.png)
-
-### Hajm va nomni kiriting
-
-- **Select Object Storage size** blokida xotira hajmini GB’da kiriting. Oylik va soatlik narxlar avtomatik hisoblanadi.
-- **Name** maydoniga xotira nomini kiriting.
-
-![Hajm va nom](../../images/ob-4.png)
-
-### Xotirani yarating
-
-- Sahifaning pastki qismida **Billing Cycle** (toʻlov davri) ni tanlang: **Monthly** (oylik) yoki **Yearly** (yillik). **Price Summary** da tanlangan konfiguratsiya narxi koʻrsatiladi.
-- Konfiguratsiyani tekshiring va **Review & Create** tugmasini bosing.
-
-![Xotirani yaratish](../../images/ob-7.png)
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz UzCloud’da S3 bilan mos obyektli xotira yaratishingiz mumkin. Keyin bucketlar yarating va kirish kalitlarini oling — **[Obyektli xotirani boshqarish](manage-object-storage.md)** ga qarang. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[S3 orqali ulanish](connection.md)**

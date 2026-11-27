@@ -33,7 +33,7 @@ See **[Profile Setup](../getting-started/profile-setup.md#add-a-new-user)**.
 
 - Do not store API tokens and S3 access keys in code repositories or send them in messengers.
 - Give each application its own key, so that you can revoke it without affecting the others.
-- Rotate keys regularly and immediately revoke a key that may have leaked. For object storage, see **[Manage Object Storage](../object-storage/manage-object-storage.md#view-credentials)**.
+- Rotate keys regularly and immediately revoke a key that may have leaked. For object storage, see **[Manage Object Storage](../object-storage/manage-object-storage.md#access-keys)**.
 - Do not make object storage buckets public unless they host public files.
 
 ### Watch Account Activity

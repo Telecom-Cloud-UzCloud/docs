@@ -1,80 +1,72 @@
 # Obyektli xotirani boshqarish
 
-## Obyektli xotirani boshqarish
+Xotira sahifasini ochish uchun **Объектное хранилище** (Obyektli xotira) boʻlimida uni bosing. Sahifada uchta yorliq bor: **Обзор** (Sharh), **Бакеты** (Bucketlar) va **Ключи доступа** (Kirish kalitlari). Xotirani sahifa sarlavhasidagi savat belgisi bilan oʻchirish mumkin.
 
-Xotirani ochish uchun **Object Storage** sahifasida uning nomini bosing. **Object Storage Overview** sahifasida xotira haqidagi maʼlumotlar va uning bucketlari koʻrsatiladi.
+## Sharh
 
-![Object Storage Overview](../../images/ob-8.png)
+**Обзор** (Sharh) yorligʻida band qilingan hajm, fayllar va bucketlar soni, narx, shuningdek S3 orqali ulanish parametrlari koʻrsatiladi: **Endpoint** va **Регион S3** (S3 mintaqasi), tayyor AWS CLI buyruqlari bilan.
 
-### Amal tugmalari
+![Xotira sharhi](../../images/os-overview.png)
 
-Xotira kartochkasida loyiha, joylashuv, hajm, butun davrdagi isteʼmol, foydalanilgan hajm va yaratilgan sana koʻrsatiladi. Amal tugmalari oʻng tomonda joylashgan.
+Yorliq pastida **Увеличить объем** (Hajmni oshirish) bloki joylashgan: yangi hajmni kiriting va **Увеличить** (Oshirish) ni bosing. Kvotani faqat oshirish mumkin, kamaytirib boʻlmaydi.
 
-![Amal tugmalari](../../images/ob-9.png)
+## Kirish kalitlari
 
-- **Refresh** — xotira holati va maʼlumotlarini yangilaydi.
-- **Sync Buckets** — bucketlar roʻyxatini xotira bilan sinxronlaydi.
-- **Credentials** — S3 manzili va kirish kalitlarini koʻrsatadi.
-- **Upgrade/Downgrade Store** — xotira hajmini oʻzgartiradi.
-- **Delete Object Storage** — xotirani butunlay oʻchirib tashlaydi.
+Kalit (access key va secret key) dasturlarga S3 orqali xotiraga kirish huquqini beradi. Birinchi kalit xotira bilan birga yaratiladi.
 
-### Kirish maʼlumotlarini koʻrish
+![Kirish kalitlari](../../images/os-keys.png)
 
-- **Credentials** ni bosing. **S3 Object Storage Credentials** oynasida mintaqa (**Region**), S3 manzili (**URL**, `https://s3.uzcstorage.uz`) va kirish kalitlaringiz (**Access Keys**) koʻrsatiladi.
+- Access key yonidagi nusxa belgisi undan nusxa oladi.
+- **Показать секрет** (Sirni koʻrsatish, koʻz belgisi) secret key’ni koʻrsatadi, yuklab olish belgisi esa kalitni fayl sifatida yuklab oladi.
+- **Создать ключ** (Kalit yaratish) ikkinchi kalitni yaratadi. Faol kalitlar ikkitadan koʻp boʻlishi mumkin emas: ikkinchisi kalitni toʻxtalishsiz almashtirish uchun kerak.
+- Savat belgisi kalitni bekor qiladi — undan foydalanayotgan dasturlar kirish huquqini yoʻqotadi.
 
-![Kirish maʼlumotlari](../../images/ob-17.png)
+> [!IMPORTANT]
+> Secret key’ni parollar menejerida saqlang va uni kodda eʼlon qilmang. Agar kalit sizib chiqqan boʻlishi mumkin boʻlsa, yangisini yarating, dasturlarni unga oʻtkazing va eskisini bekor qiling.
 
-- Kirish kalitlari qoidalari:
-  - 2 tagacha faol kalitga ega boʻlish mumkin. Rotatsiya uchun ikkinchi kalitni yarating; mavjudlaridan birini bekor qilmaguningizcha uchinchi kalitni yaratib boʻlmaydi.
-  - Har doim kamida 1 ta faol kalit qolishi kerak. Oxirgi kalitni oʻchirib boʻlmaydi.
-  - **Create Key** ni bosgandan soʻng maxfiy kalitni 5 daqiqa ichida nusxalab oling. Shundan keyin maxfiy kalit yashiriladi, kalitning oʻzi esa faol qoladi.
-  - Kalitni bekor qilish uni foydalanishdan chiqaradi.
-- Odatiy rotatsiya: 2-kalitni yarating → ilovalarni unga oʻtkazing → 1-kalitni bekor qiling.
+## Bucketlar
 
-### Xotira hajmini oʻzgartirish
-
-- **Upgrade/Downgrade Store** ni bosing. **Resize Object Storage** oynasida yangi hajmni GB’da kiriting.
-- **Billing Cycle** ni tanlang, toʻlanadigan summani (**Payable Amount**) tekshiring va **Resize** tugmasini bosing.
-
-![Hajmni oʻzgartirish](../../images/ob-18.png)
+**Bucket** — oʻz manzili va kirish huquqlariga ega obyektlar konteyneri.
 
 ### Bucket yaratish
 
-- **Buckets** boʻlimida **+ Create Bucket** ni bosing.
-- **Bucket Name** maydoniga bucket nomini kiriting.
-- Kerak boʻlsa, **Bucket Versioning** ni yoqing: shunda bucketdagi obyektning istalgan oldingi versiyasini olish va tiklash mumkin boʻladi.
-- Obyektlarni WORM (write-once-read-many — «bir marta yozish, koʻp marta oʻqish») modeli boʻyicha saqlash uchun **Object Locking** ni yoqing. Shunda obyektlarni belgilangan muddat davomida yoki muddatsiz oʻchirib yoki qayta yozib boʻlmaydi.
-- Xohishga koʻra, **Bucket Policy** maydonida JSON formatidagi bucket siyosatini (**Policy Examples** va **Policy Generator** ga qarang) va **ACL** blokida ruxsatlarni belgilang.
-- **Create** tugmasini bosing.
+1. **Бакеты** (Bucketlar) yorligʻida **Создать бакет** (Bucket yaratish) ni bosing.
+2. **Имя бакета** (Bucket nomi) ni kiriting: kichik lotin harflari, raqamlar, nuqtalar va defislar, 3 dan 55 gacha belgi.
+3. Kerak boʻlsa, yoqing:
+   - **Версионирование** (Versiyalash) — obyektning barcha versiyalarini saqlaydi, qayta yozilgan yoki oʻchirilgan faylni tiklash mumkin — **[Obyektlarni versiyalash](buckets/versioning.md)** ga qarang;
+   - **Блокировка объектов (Object Lock)** — obyektlarni oʻzgartirish va oʻchirishni taqiqlaydi; faqat yaratishda va butunlay yoqiladi — **[Object Lock](buckets/object-lock.md)** ga qarang.
+4. **Создать бакет** (Bucket yaratish) ni bosing.
 
-![Bucket yaratish](../../images/ob-11.png)
+![Bucket yaratish](../../images/os-bucket-create.png)
 
-> [!NOTE]
-> - Object Locking faqat versiyalash yoqilgan bucketlarda ishlaydi.
-> - Object Lock — doimiy sozlama: bucket uchun yoqilgandan soʻng uni oʻchirib boʻlmaydi, versiyalashni ham endi oʻchirib boʻlmaydi.
-> - Obyekt versiyalari maʼlumotlarni saqlashning umumiy qiymatiga qoʻshiladi.
+> [!IMPORTANT]
+> Bulut bucket nomiga hisob raqamini qoʻshadi: `demo-files`, masalan, `demo-files-000123` ga aylanadi. S3 mijozlari va SDK’larda toʻliq nomni — bucketlar roʻyxatida koʻrsatilganidek — kiriting.
 
-### Bucketga ommaviy kirish
+Yangi bucket shaxsiy. Bucketning **…** menyusida **Сделать публичным** (Ommaviy qilish), **Копировать URL** (URL nusxasini olish) va **Удалить** (Oʻchirish) mavjud.
 
-- Bucketlar jadvalida nom, bucket URL’i, fayllar soni, umumiy hajm, kirish turi (**Public** yoki **Private**) va yaratilgan sana koʻrsatiladi.
-- Ommaviy kirishni oʻzgartirish uchun bucket qatoridagi ulashish belgisini (yoki bucket sahifasidagi **Share Bucket** ni) bosing, **Update Public Access** ni yoqing yoki oʻchiring va **Update** tugmasini bosing.
+![Bucketlar](../../images/os-buckets.png)
 
-![Ommaviy kirishni oʻzgartirish](../../images/ob-14.png)
+### Ommaviy kirish
+
+**Сделать публичным** (Ommaviy qilish) bucketni oʻqish uchun ochadi: internetdagi istalgan odam bucketning barcha obyektlarini havola orqali, kirish kalitlarisiz oʻqishi va yuklab olishi mumkin boʻladi.
+
+![Ommaviy kirish](../../images/os-bucket-public.png)
+
+Kirishni faqat ommaviy fayllari bor bucketlar uchun oching, masalan sayt statikasi bilan. Nozikroq huquqlar **[Bucket Policy](buckets/bucket-policy.md)** orqali sozlanadi.
+
+### Bucketdagi fayllar
+
+Fayl menejerini ochish uchun bucketni bosing. Bu yerda papkalar yaratish (**Новая папка** — Yangi papka), fayllarni yuklash (**Загрузить** — Yuklash yoki sudrab tashlash, har bir fayl uchun 100 MB gacha) va obyektlarni nomi boʻyicha qidirish mumkin.
+
+![Bucketdagi fayllar](../../images/os-bucket-files.png)
+
+Faylning **…** menyusida **Скачать** (Yuklab olish), **Копировать временную ссылку** (Vaqtinchalik havoladan nusxa olish, presigned URL), **Сделать публичным** (Ommaviy qilish) va **Удалить** (Oʻchirish) mavjud.
 
 > [!WARNING]
-> Ommaviy kirish yoqilganda obyekt havolasiga ega boʻlgan har kim unga hech qanday ruxsatsiz kira oladi. Ommaviy kirishni oʻzgartirish bucketning ACL sozlamalarini oʻzgartirishi mumkin.
+> Konsol orqali yuklashda fayl nomiga vaqt belgisi qoʻshiladi: `index.html` `index.html-20261127055025.html` sifatida saqlanadi. Agar fayl nomlari muhim boʻlsa — masalan, **[statik sayt](buckets/static-website.md)** yoki ilovadagi havolalar uchun — fayllarni S3 mijozi orqali yuklang: **[AWS CLI](tools/aws-cli.md)**, **[rclone](tools/rclone.md)** yoki **[Cyberduck](tools/cyberduck.md)**.
 
-### Bucket sharhi
-
-- **Bucket Overview** sahifasini ochish uchun bucket nomini bosing. Unda fayllar soni, bucket URL’i, foydalanilgan hajm, yaratilgan sana va kirish turi koʻrsatiladi.
-- Amal tugmalari yordamida maʼlumotlarni yangilash (**Refresh**), bucketni ulashish (**Share Bucket**), uni oʻzgartirish (**Update Bucket**) va oʻchirish mumkin.
-
-![Bucket sharhi](../../images/ob-12.png)
-
-- Fayl menejerida papkalarni koʻrish, fayllarni yuklash (**Upload Files**) va papka yaratish (**Create Folder**) mumkin. Fayl yonidagi menyu (uch nuqta) u bilan bajariladigan amallarni ochadi. Har bir fayl uchun yaratilgan sana, hajm va ommaviy kirish holati koʻrsatiladi.
-
-![Fayl menejeri](../../images/ob-15.png)
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz obyektli xotirani boshqarishingiz mumkin: kirish kalitlarini olish, xotira hajmini oʻzgartirish, bucketlar yaratish va ularga kirishni boshqarish. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[S3 orqali ulanish](connection.md)**
+> - **[Obyektli xotira yaratish](create-object-storage.md)**

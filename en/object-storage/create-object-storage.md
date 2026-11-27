@@ -1,44 +1,32 @@
 # Create Object Storage
 
-## S3 Object Storage
+UzCloud **object storage** is S3-compatible storage based on **Ceph**. It suits backups, media files, website static files and logs, and works with any S3 clients and SDKs.
 
-**Object Storage** in UzCloud is an S3-compatible storage built on **Ceph**. It is designed for files, backups, media and other unstructured data, and works with any S3 client or SDK. Here is how to create an object store in the UzCloud console.
+A storage is a quota for the amount of data. Buckets are created inside it: they are free, only the storage size is billed.
 
----
+![Object storage](../../images/os-list.png)
 
-### Open the Object Storage Page
+## Create a Storage
 
-- In the left-hand menu, under **STORAGE**, click **Object Storage**. The page lists your object stores with their project, location, size, all-time consumption, usage and creation date.
-- Click **+ Create New** in the upper-right corner. The **Create Object Storage** page opens.
+1. Open **Объектное хранилище** (Object storage) and click **Создать хранилище** (Create storage).
+2. Select the **Регион** (Region) — it defines the S3 endpoint clients connect to.
+3. Select the **Тип хранилища** (Storage type).
+4. Set the **Объем** (Size) in GB — from 20 GB. You can increase it later.
 
-![Object Storage page](../../images/ob-1.png)
+![Region, type and size](../../images/os-create-1.png)
 
-### Choose a Project
+5. Enter the **Название** (Name) — only you see it.
+6. Select the **Период оплаты** (Billing period): **Почасовая** (Hourly), **Помесячная** (Monthly) or **Поквартальная** (Quarterly).
+7. Check **Ваш заказ** (Your order) and click **Создать хранилище** (Create storage).
 
-- Assign the object store to one of your projects to keep resources organized.
+![Name and billing](../../images/os-create-2.png)
 
-![Choose a project](../../images/ob-2.png)
+> [!NOTE]
+> The price for a custom size is calculated from the rate card after creation and shown on the storage page.
 
-### Select a Location
+After creation, the storage page opens. Next, create a bucket and get an access key — see **[Manage Object Storage](manage-object-storage.md)**.
 
-- Select the location where the object store will be hosted.
-
-![Select a location](../../images/ob-3.png)
-
-### Select the Size and Name
-
-- Under **Select Object Storage size**, enter the storage size in GB. The monthly and hourly prices are calculated automatically.
-- Enter a **Name** for the object store.
-
-![Size and name](../../images/ob-4.png)
-
-### Create the Object Store
-
-- At the bottom of the page, choose the **Billing Cycle**: **Monthly** or **Yearly**. **Price Summary** shows the cost of the selected configuration.
-- Check the configuration and click **Review & Create**.
-
-![Create the object store](../../images/ob-7.png)
-
-### Conclusion
-
-By following this guide, you can create an S3-compatible object store in UzCloud. Next, create buckets and get access keys — see **[Manage Object Storage](manage-object-storage.md)**. For further assistance, refer to the UzCloud documentation or reach out to support.
+> [!TIP]
+> **See also:**
+>
+> - **[Connect via S3](connection.md)**

@@ -33,7 +33,7 @@ Boshqa xizmatlarda ishlatmaydigan uzun paroldan foydalaning va uni parollar mene
 
 - API tokenlari va S3 kirish kalitlarini kod repozitoriylarida saqlamang va messenjerlarda yubormang.
 - Har bir ilovaga alohida kalit bering, shunda uni boshqalariga taʼsir qilmasdan bekor qilish mumkin boʻladi.
-- Kalitlarni muntazam almashtiring va sizib chiqqan boʻlishi mumkin boʻlgan kalitni darhol bekor qiling. Obyektli xotira uchun **[Obyektli xotirani boshqarish](../object-storage/manage-object-storage.md#kirish-maʼlumotlarini-koʻrish)** ga qarang.
+- Kalitlarni muntazam almashtiring va sizib chiqqan boʻlishi mumkin boʻlgan kalitni darhol bekor qiling. Obyektli xotira uchun **[Obyektli xotirani boshqarish](../object-storage/manage-object-storage.md#kirish-kalitlari)** ga qarang.
 - Agar bucketlarda ommaviy fayllar boʻlmasa, ularni ommaviy qilmang.
 
 ### Hisobdagi faollikni kuzatib boring

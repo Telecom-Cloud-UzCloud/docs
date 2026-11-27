@@ -1,80 +1,72 @@
 # Manage Object Storage
 
-## Managing Object Storage
+Click a storage in **Объектное хранилище** (Object storage) to open its page. It has three tabs: **Обзор** (Overview), **Бакеты** (Buckets) and **Ключи доступа** (Access keys). You can delete the storage with the trash icon in the page header.
 
-To open an object store, click its name on the **Object Storage** page. The **Object Storage Overview** page shows the store details and its buckets.
+## Overview
 
-![Object Storage Overview](../../images/ob-8.png)
+The **Обзор** (Overview) tab shows the used size, number of files and buckets and the cost, as well as the S3 connection settings: **Endpoint** and **Регион S3** (S3 region) with ready-made AWS CLI commands.
 
-### Action Buttons
+![Storage overview](../../images/os-overview.png)
 
-The store card shows the project, location, size, all-time consumption, usage and creation date. The action buttons are on the right.
+At the bottom of the tab is **Увеличить объем** (Increase size): enter a new size and click **Увеличить** (Increase). The quota can only be increased, not decreased.
 
-![Action buttons](../../images/ob-9.png)
+## Access Keys
 
-- **Refresh** — reloads the store status and data.
-- **Sync Buckets** — synchronizes the list of buckets with the storage.
-- **Credentials** — shows the S3 endpoint and access keys.
-- **Upgrade/Downgrade Store** — changes the store size.
-- **Delete Object Storage** — permanently deletes the store.
+A key (access key and secret key) gives programs access to the storage via S3. The first key is created together with the storage.
 
-### View Credentials
+![Access keys](../../images/os-keys.png)
 
-- Click **Credentials**. The **S3 Object Storage Credentials** window shows the **Region**, the S3 endpoint **URL** (`https://s3.uzcstorage.uz`) and your **Access Keys**.
+- The copy icon next to the access key copies it.
+- **Показать секрет** (Show secret, the eye icon) shows the secret key, and the download icon downloads the key as a file.
+- **Создать ключ** (Create key) creates a second key. There can be at most two active keys: the second one lets you rotate the key without downtime.
+- The trash icon revokes the key — programs using it lose access.
 
-![Credentials](../../images/ob-17.png)
+> [!IMPORTANT]
+> Keep the secret key in a password manager and don't publish it in code. If a key may have leaked, create a new one, switch programs to it and revoke the old one.
 
-- Access key rules:
-  - You can have up to 2 active keys. Create a second key for rotation; a third key is blocked until you revoke one.
-  - At least 1 active key must always remain. Deleting the last key is blocked.
-  - After you click **Create Key**, copy the secret key within 5 minutes. After that, the secret is hidden; the key stays active.
-  - Revoking a key removes it from use.
-- Typical rotation: create key #2 → update your applications to use it → revoke key #1.
+## Buckets
 
-### Resize Object Storage
-
-- Click **Upgrade/Downgrade Store**. In the **Resize Object Storage** window, enter the new size in GB.
-- Choose the **Billing Cycle**, check the **Payable Amount** and click **Resize**.
-
-![Resize Object Storage](../../images/ob-18.png)
+A **bucket** is a container for objects with its own address and access rights.
 
 ### Create a Bucket
 
-- In the **Buckets** section, click **+ Create Bucket**.
-- Enter a **Bucket Name**.
-- Turn on **Bucket Versioning** if needed: you can then retrieve and restore any previous version of an object in the bucket.
-- Turn on **Object Locking** to store objects using a write-once-read-many (WORM) model. Objects then cannot be deleted or overwritten for a fixed period or indefinitely.
-- Optionally, set a **Bucket Policy** in JSON format (see **Policy Examples** and **Policy Generator**) and the **ACL** permissions.
-- Click **Create**.
+1. On the **Бакеты** (Buckets) tab, click **Создать бакет** (Create bucket).
+2. Enter the **Имя бакета** (Bucket name): lowercase Latin letters, digits, dots and hyphens, 3 to 55 characters.
+3. Enable if needed:
+   - **Версионирование** (Versioning) — keeps all object versions, so an overwritten or deleted file can be restored — see **[Object Versioning](buckets/versioning.md)**;
+   - **Блокировка объектов (Object Lock)** — prevents changing and deleting objects; it can be enabled only at creation and permanently — see **[Object Lock](buckets/object-lock.md)**.
+4. Click **Создать бакет** (Create bucket).
 
-![Create a bucket](../../images/ob-11.png)
+![Create a bucket](../../images/os-bucket-create.png)
 
-> [!NOTE]
-> - Object Locking works only in versioned buckets.
-> - Object Lock is a permanent setting: once enabled for a bucket, it cannot be disabled, and versioning can no longer be turned off.
-> - Object versions are added to your total data storage costs.
+> [!IMPORTANT]
+> The cloud appends the account number to the bucket name: `demo-files` becomes, for example, `demo-files-000123`. In S3 clients and SDKs, use the full name exactly as shown in the bucket list.
 
-### Bucket Public Access
+A new bucket is private. The bucket **…** menu has **Сделать публичным** (Make public), **Копировать URL** (Copy URL) and **Удалить** (Delete).
 
-- The buckets table shows the name, bucket URL, total files, total usage, access (**Public** or **Private**) and creation date.
-- To change public access, click the share icon in the bucket row (or **Share Bucket** on the bucket page), turn **Update Public Access** on or off and click **Update**.
+![Buckets](../../images/os-buckets.png)
 
-![Update public access](../../images/ob-14.png)
+### Public Access
+
+**Сделать публичным** (Make public) opens the bucket for reading: anyone on the internet can read and download all objects in the bucket by link, without access keys.
+
+![Public access](../../images/os-bucket-public.png)
+
+Open access only for buckets with public files, such as website static files. Finer-grained permissions are set with a **[Bucket Policy](buckets/bucket-policy.md)**.
+
+### Files in a Bucket
+
+Click a bucket to open the file manager. Here you can create folders (**Новая папка** — New folder), upload files (**Загрузить** — Upload, or drag and drop, up to 100 MB per file) and search objects by name.
+
+![Files in a bucket](../../images/os-bucket-files.png)
+
+The file **…** menu has **Скачать** (Download), **Копировать временную ссылку** (Copy temporary link, a presigned URL), **Сделать публичным** (Make public) and **Удалить** (Delete).
 
 > [!WARNING]
-> When public access is enabled, anyone with an object's link can access it without any permissions. Updating public access may change the bucket's ACL configuration.
+> When you upload through the console, a timestamp is added to the file name: `index.html` is saved as `index.html-20261127055025.html`. If file names matter — for example, for a **[static website](buckets/static-website.md)** or links from an application — upload files with an S3 client: **[AWS CLI](tools/aws-cli.md)**, **[rclone](tools/rclone.md)** or **[Cyberduck](tools/cyberduck.md)**.
 
-### Bucket Overview
-
-- Click a bucket name to open the **Bucket Overview** page. It shows the total files, bucket URL, usage, creation date and access type.
-- The action buttons let you **Refresh** the data, **Share Bucket**, **Update Bucket** and delete the bucket.
-
-![Bucket overview](../../images/ob-12.png)
-
-- In the file manager, you can browse folders, **Upload Files** and **Create Folder**. The menu (three dots) next to each file opens the actions for it. Each file shows its creation date, size and public access status.
-
-![File manager](../../images/ob-15.png)
-
-### Conclusion
-
-By following this guide, you can manage your object storage: get access keys, resize the store, create buckets and control their access. For further assistance, refer to the UzCloud documentation or reach out to support.
+> [!TIP]
+> **See also:**
+>
+> - **[Connect via S3](connection.md)**
+> - **[Create Object Storage](create-object-storage.md)**
