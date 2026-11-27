@@ -1,51 +1,46 @@
-# Billing xulosasi
+# Billing va balans
 
-## Billing xulosasi boʻyicha qoʻllanma
+**Биллинг** (Billing) boʻlimi foydalanuvchi menyusidan yoki konsol sarlavhasidagi hamyon belgisi orqali ochiladi. Unda hisobning balansi, hisob-fakturalari, hisoblashlari, obunalari va toʻlovlari jamlangan.
 
-UzCloud konsolining **Billing** boʻlimi xarajatlaringiz, faol xizmatlar, hisob-fakturalar va toʻlovlarni koʻrsatadi. Unda **Summary**, **[Subscriptions](subscriptions.md)**, **[Transactions](transactions.md)** va **[Account Statement](account-statement.md)** yorliqlari bor.
+![Billing](../../images/billing-overview.png)
 
-- Chap menyuda **Billing** ni bosing (uning yonida joriy balans koʻrsatiladi). **Billing Summary** sahifasi ochiladi.
+## Yagona hisob va mahsulotlar
 
-![Billing xulosasi](../../images/billing-1.png)
+- **Единый счет** (Yagona hisob) — UzCloud’ning barcha mahsulotlari uchun pul. Toʻldirishlar shu yerga tushadi.
+- **Продукты** (Mahsulotlar) — har bir mahsulotning oʻz hisobi bor. Bulut resurslari **Cloud** mahsuloti hisobidan toʻlanadi, shuning uchun pulni yagona hisobdan u yerga oʻtkazish kerak.
 
-### Faol xizmatlar
+### Toʻldirish
 
-- **Active Services** yorligʻida resurslaringiz soni turlar boʻyicha koʻrsatiladi: VM’lar, IP manzillar, VM snapshotlari, tarmoqlar, VPC’lar, yuklama muvozanatlagichlar, blokli xotiralar va zaxira nusxalar.
-- **Cost Per Service** yorligʻida xizmat turlari boʻyicha xarajatlar koʻrsatiladi.
+1. **Пополнить** (Toʻldirish) ni bosing.
+2. **Сумма** (Summa) ni kiriting — kamida 10 000 soʻm.
+3. **Способ оплаты** (Toʻlov usuli) ni tanlang: **Payme** yoki **Click**, va **Пополнить Единый счет** (Yagona hisobni toʻldirish) ni bosing. Toʻlov sahifasi yangi yorliqda ochiladi.
 
-![Faol xizmatlar](../../images/billing-4.png)
+![Toʻldirish](../../images/billing-topup.png)
 
-### Xarajatlar tahlili
+Yuridik shaxslar hisob-fakturani bank oʻtkazmasi orqali toʻlashi mumkin — **[Toʻlovlar](transactions.md)** ga qarang.
 
-- **Cost Analysis** grafigi xarajatlarni oylar boʻyicha koʻrsatadi. Grafik ustidagi belgilar koʻrinishni (jadval yoki grafik) almashtiradi va grafikni butun ekranga kengaytiradi.
+### Mahsulotga oʻtkazish
 
-![Xarajatlar tahlili](../../images/billing-6.png)
+1. **Перевести в продукт** (Mahsulotga oʻtkazish) yoki mahsulot yonidagi **Перевести в Облако** (Bulutga oʻtkazish) ni bosing.
+2. **Продукт** (Mahsulot) va **Сумма перевода** (Oʻtkazma summasi) ni tanlang.
+3. **Подтвердить перевод** (Oʻtkazmani tasdiqlash) ni bosing.
 
-### Xarajatlar hisobotlari
+![Mahsulotga oʻtkazish](../../images/billing-transfer.png)
 
-- **Cost Reports** grafigi tanlangan davr (masalan, **Last Month**) uchun har bir resurs turi boʻyicha xarajatlarni koʻrsatadi.
+> [!IMPORTANT]
+> Mahsulotga oʻtkazilgan mablagʻlarni yagona hisobga qaytarib boʻlmaydi.
 
-![Xarajatlar hisobotlari](../../images/billing-5.png)
+## Sharh
 
-### Billing turi va balans
+**Cloud** mahsulotining **Обзор** (Sharh) yorligʻida balans, joriy resurslar boʻyicha soatlik sarf, mablagʻ qancha vaqtga yetishi va shu davrda qancha hisoblangani koʻrsatiladi. Mablagʻ kam qolganda **Баланс скоро закончится** (Balans tez orada tugaydi) ogohlantirishi paydo boʻladi.
 
-Sahifaning oʻng tomonida:
+Toʻlov foydalanish boʻyicha: pul har soatda ishlayotgan resurslar uchun balansdan yechiladi. Balansni oldindan toʻldiring — balans nolga tushganda resurslar toʻxtatiladi.
 
-- **Billing Type** — hisobingizning billing turi.
-- **Month To Date Usage** — oy boshidan beri sarflangan summa.
-- **Available Credits** — hisobdagi mavjud mablagʻ.
-- **Free Credits** — bepul (bonus) mablagʻ.
-- **Due Amount** — toʻlanishi kerak boʻlgan summa.
+> [!NOTE]
+> Resurslarning bir qismi oylik toʻlanadi, masalan qoʻshimcha disklar va ommaviy IP’lar. Ular uchun hisob-fakturalar chiqariladi — **[Hisob-fakturalar](account-statement.md)** va **[Obunalar](subscriptions.md)** ga qarang.
 
-![Billing turi va balans](../../images/billing-7.png)
-
-### Hisob-fakturalar va soʻnggi tranzaksiyalar
-
-- **Invoices** boʻlimida soʻnggi hisob-fakturalar keltirilgan: raqam, sana va summa. Hisob-faktura yonidagi menyu (uch nuqta) u bilan bajariladigan amallarni ochadi. Barcha hisob-fakturalarni **Account Statement** yorligʻida ochish uchun **View All** ni bosing.
-- **Recent Transactions** boʻlimida soʻnggi toʻlovlar keltirilgan. **Transactions** yorligʻini ochish uchun **View All** ni bosing.
-
-![Hisob-fakturalar va soʻnggi tranzaksiyalar](../../images/billing-12.png)
-
-### Xulosa
-
-**Billing Summary** sahifasi xarajatlar va balans haqida umumiy tasavvur beradi hamda hisob-fakturalar va toʻlovlarga tezkor kirish imkonini beradi.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Hisoblashlar](charges.md)**
+> - **[Byudjet](budget.md)**

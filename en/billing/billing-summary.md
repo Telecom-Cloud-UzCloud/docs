@@ -1,51 +1,46 @@
-# Billing Summary
+# Billing and Balance
 
-## Billing Summary Guide
+**Биллинг** (Billing) opens from the user menu or with the wallet icon in the console header. It shows the account's balance, invoices, charges, subscriptions and payments.
 
-The **Billing** section of the UzCloud console shows your spending, active services, invoices and payments. It has the following tabs: **Summary**, **[Subscriptions](subscriptions.md)**, **[Transactions](transactions.md)** and **[Account Statement](account-statement.md)**.
+![Billing](../../images/billing-overview.png)
 
-- In the left-hand menu, click **Billing** (the current balance is shown next to it). The **Billing Summary** page opens.
+## Unified Account and Products
 
-![Billing Summary](../../images/billing-1.png)
+- **Единый счет** (Unified account) — money for all UzCloud products. Top-ups go here.
+- **Продукты** (Products) — each product has its own account. Cloud resources are paid from the **Cloud** product account, so money has to be transferred there from the unified account.
 
-### Active Services
+### Top Up
 
-- The **Active Services** tab shows the number of your resources by type: instances, IP addresses, instance snapshots, networks, VPCs, load balancers, block storage and backups.
-- The **Cost Per Service** tab shows the costs by service type.
+1. Click **Пополнить** (Top up).
+2. Enter the **Сумма** (Amount) — at least 10,000 UZS.
+3. Select the **Способ оплаты** (Payment method): **Payme** or **Click**, and click **Пополнить Единый счет** (Top up the unified account). The payment page opens in a new tab.
 
-![Active Services](../../images/billing-4.png)
+![Top up](../../images/billing-topup.png)
 
-### Cost Analysis
+Legal entities can pay an invoice by bank transfer — see **[Payments](transactions.md)**.
 
-- The **Cost Analysis** chart shows your spending by month. Switch between the table and chart views with the icons above the chart, or expand the chart to full screen.
+### Transfer to a Product
 
-![Cost Analysis](../../images/billing-6.png)
+1. Click **Перевести в продукт** (Transfer to product), or **Перевести в Облако** (Transfer to Cloud) next to the product.
+2. Select the **Продукт** (Product) and the **Сумма перевода** (Transfer amount).
+3. Click **Подтвердить перевод** (Confirm transfer).
 
-### Cost Reports
+![Transfer to a product](../../images/billing-transfer.png)
 
-- The **Cost Reports** chart shows the spending for each resource type over the selected period (for example, **Last Month**).
+> [!IMPORTANT]
+> Money transferred to a product can't be returned to the unified account.
 
-![Cost Reports](../../images/billing-5.png)
+## Overview
 
-### Billing Type and Balance
+The **Обзор** (Overview) tab of the **Cloud** product shows the balance, the hourly spend for current resources, how long the money will last and how much was charged this period. When little money is left, the **Баланс скоро закончится** (Balance is running out) warning appears.
 
-On the right side of the page:
+Payment is pay-as-you-go: money is deducted from the balance every hour for running resources. Top up in advance — when the balance reaches zero, resources are stopped.
 
-- **Billing Type** — the billing type of your account.
-- **Month To Date Usage** — the usage since the beginning of the month.
-- **Available Credits** — the credits available on your account.
-- **Free Credits** — the free (bonus) credits.
-- **Due Amount** — the amount to be paid.
+> [!NOTE]
+> Some resources are billed monthly, such as additional disks and public IPs. Invoices are issued for them — see **[Invoices](account-statement.md)** and **[Subscriptions](subscriptions.md)**.
 
-![Billing type and balance](../../images/billing-7.png)
-
-### Invoices and Recent Transactions
-
-- The **Invoices** section lists your latest invoices with their number, date and amount. Use the menu (three dots) next to an invoice to see its actions. Click **View All** to open all invoices on the **Account Statement** tab.
-- The **Recent Transactions** section lists your latest payments. Click **View All** to open the **Transactions** tab.
-
-![Invoices and recent transactions](../../images/billing-12.png)
-
-### Conclusion
-
-The **Billing Summary** page gives you an overview of your spending and balance and quick access to invoices and payments.
+> [!TIP]
+> **See also:**
+>
+> - **[Charges](charges.md)**
+> - **[Budget](budget.md)**

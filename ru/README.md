@@ -152,10 +152,12 @@
 
 ### Биллинг
 
-- [Сводка по биллингу](billing/billing-summary.md)
+- [Биллинг и баланс](billing/billing-summary.md)
+- [Счета](billing/account-statement.md)
+- [Начисления](billing/charges.md)
 - [Подписки](billing/subscriptions.md)
-- [Транзакции](billing/transactions.md)
-- [Выписка по аккаунту](billing/account-statement.md)
+- [Платежи](billing/transactions.md)
+- [Бюджет](billing/budget.md)
 
 ### Поддержка
 

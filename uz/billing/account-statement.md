@@ -1,18 +1,20 @@
-# Akkaunt boʻyicha koʻchirma
+# Hisob-fakturalar
 
-## Akkaunt boʻyicha koʻchirma
+Mahsulotning **Счета** (Hisob-fakturalar) yorligʻida chiqarilgan hisob-fakturalar koʻrsatiladi: raqam, davr, chiqarilgan sana, toʻlov muddati, holat va summa. Roʻyxatni filtrlash mumkin: **Все** (Barchasi), **Не оплачены** (Toʻlanmagan), **Оплачены** (Toʻlangan).
 
-**Account Statement** yorligʻida hisobingizning moliyaviy hujjatlari jamlangan. Unda quyidagi boʻlimlar bor:
+![Hisob-fakturalar](../../images/billing-invoices.png)
 
-- **Invoices** — foydalanilgan xizmatlar uchun hisob-fakturalar.
-- **Usage Details** — resurslar isteʼmolining tafsilotlari.
-- **Free Credits** — hisobga berilgan bepul mablagʻlar.
-- **Free Trials** — sinov xizmatlari.
+Hisob-fakturaning **…** menyusida mavjud:
 
-![Akkaunt boʻyicha koʻchirma](../../images/billing-13.png)
+- **Открыть** (Ochish) — hisob-faktura tafsilotlari;
+- **PDF** — toʻlov rekvizitlari bilan hisob-fakturani yuklab olish;
+- **Сообщить об оплате** (Toʻlov haqida xabar berish) — bank oʻtkazmasi haqida xabar berish — **[Toʻlovlar](transactions.md)** ga qarang.
 
-**Invoices** boʻlimida toʻlanishi kerak boʻlgan summa (**Due Amount**) va holatlar boʻyicha hisob-fakturalar soni koʻrsatiladi: **Paid**, **Unpaid**, **Overdue**, **Cancelled** va **Frozen**. Jadvalda har bir hisob-faktura uchun raqam, summa, soliqlar, jami, chiqarilgan sana, toʻlov muddati, toʻlangan sana va holat koʻrsatiladi. **Pick a date** tugmasi hisob-fakturalarni davr boʻyicha filtrlaydi, **Action** ustunidagi menyu (uch nuqta) esa hisob-faktura bilan bajariladigan amallarni ochadi.
+> [!NOTE]
+> Hisob-fakturalar oylik toʻlanadigan resurslar uchun chiqariladi. Soatbay resurslar balansdan avtomatik yechiladi — **[Hisoblashlar](charges.md)** ga qarang.
 
-### Xulosa
-
-**Account Statement** yorligʻi hisob-fakturalar, isteʼmol va berilgan mablagʻlarni kuzatishga yordam beradi.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Billing va balans](billing-summary.md)**
+> - **[Toʻlovlar](transactions.md)**

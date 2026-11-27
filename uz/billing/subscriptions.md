@@ -1,17 +1,17 @@
 # Obunalar
 
-## Obunalar
+**Obuna** — toʻlanadigan resurs: server, disk, tarmoq, ommaviy IP, zaxira nusxa va hokazo. **Подписки** (Obunalar) yorligʻida resurslar xizmatlar boʻyicha guruhlangan holda narx (soatbay yoki oylik), hisoblangan summa va uzaytirish sanasi bilan koʻrsatiladi.
 
-**Subscriptions** yorligʻida barcha pullik xizmatlaringiz keltirilgan. Siz yaratgan har bir resurs (VM, disk, tarmoq, muvozanatlagich, zaxira nusxa va hokazo) — bu obuna. Obunalar uchta roʻyxatga boʻlingan:
+![Obunalar](../../images/billing-subscriptions.png)
 
-- **Active Subscriptions** — ishlayotgan va toʻlov hisoblanayotgan xizmatlar.
-- **Inactive Subscriptions** — bekor qilingan yoki oʻchirilgan xizmatlar. Ular uchun toʻlov hisoblanmaydi va ularni qayta tiklab boʻlmaydi.
-- **Scheduled For Deletion** — oʻchirish uchun belgilangan va tez orada oʻchiriladigan xizmatlar.
+- **Активные** (Faol) / **Завершенные** (Tugallangan) filtri amaldagi va oʻchirilgan resurslarni almashtiradi.
+- **Выгрузить в Excel** (Excel’ga yuklash) — obunalar roʻyxatini yuklab olish.
 
-![Obunalar](../../images/billing-8.png)
+> [!TIP]
+> Tajribalardan keyin obunalarni tekshiring: oylik toʻlanadigan resurslar (masalan, qoʻshimcha disklar va ommaviy IP’lar) oʻchirilmaguncha hisoblanishda davom etadi.
 
-Jadvalda har bir obuna uchun xizmat turi, nomi, toʻlov davri va davrlar soni, narx, miqdor, umumiy sarf (soliqsiz va soliq bilan), yaratilgan sana va keyingi hisob-faktura sanasi koʻrsatiladi. **Action** ustunidagi menyu (uch nuqta) obuna bilan bajariladigan amallarni ochadi. Roʻyxatni yuklab olish uchun jadval ustidagi yuklab olish belgisini bosing.
-
-### Xulosa
-
-**Subscriptions** yorligʻi qaysi xizmatlar uchun toʻlayotganingizni va keyingi hisob-faktura qachon chiqarilishini koʻrishga yordam beradi.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Billing va balans](billing-summary.md)**
+> - **[Hisoblashlar](charges.md)**

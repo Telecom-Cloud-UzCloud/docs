@@ -1,17 +1,17 @@
 # Subscriptions
 
-## Subscriptions
+A **subscription** is a billed resource: a server, disk, network, public IP, backup and so on. The **Подписки** (Subscriptions) tab shows resources grouped by service, with the price (hourly or monthly), the charged amount and the renewal date.
 
-The **Subscriptions** tab lists all your paid services. Every resource you create (instance, disk, network, load balancer, backup and so on) is a subscription. Subscriptions are grouped into three lists:
+![Subscriptions](../../images/billing-subscriptions.png)
 
-- **Active Subscriptions** — services that are running and being billed.
-- **Inactive Subscriptions** — services that have been canceled or deleted. They are not billed and cannot be reactivated.
-- **Scheduled For Deletion** — services that are marked for termination and will be removed soon.
+- The **Активные** (Active) / **Завершенные** (Ended) filter switches between current and deleted resources.
+- **Выгрузить в Excel** (Export to Excel) — download the subscription list.
 
-![Subscriptions](../../images/billing-8.png)
+> [!TIP]
+> Check subscriptions after experiments: monthly-billed resources (such as additional disks and public IPs) keep accruing until deleted.
 
-For each subscription, the table shows the service type, name, billing cycle and number of cycles, price, quantity, total usage (with and without tax), creation date and next invoice date. The menu (three dots) in the **Action** column opens the actions for the subscription. To export the list, click the download icon above the table.
-
-### Conclusion
-
-The **Subscriptions** tab helps you see which services you are paying for and when the next invoice will be issued.
+> [!TIP]
+> **See also:**
+>
+> - **[Billing and Balance](billing-summary.md)**
+> - **[Charges](charges.md)**

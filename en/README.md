@@ -152,10 +152,12 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 ### Billing
 
-- [Billing Summary](billing/billing-summary.md)
+- [Billing and Balance](billing/billing-summary.md)
+- [Invoices](billing/account-statement.md)
+- [Charges](billing/charges.md)
 - [Subscriptions](billing/subscriptions.md)
-- [Transactions](billing/transactions.md)
-- [Account Statement](billing/account-statement.md)
+- [Payments](billing/transactions.md)
+- [Budget](billing/budget.md)
 
 ### Support
 

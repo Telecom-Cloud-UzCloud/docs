@@ -1,18 +1,20 @@
-# Account Statement
+# Invoices
 
-## Account Statement
+The **Счета** (Invoices) tab of a product shows issued invoices: number, period, issue date, due date, status and amount. You can filter the list: **Все** (All), **Не оплачены** (Unpaid), **Оплачены** (Paid).
 
-The **Account Statement** tab contains the financial documents of your account. It has the following sections:
+![Invoices](../../images/billing-invoices.png)
 
-- **Invoices** — the invoices for the services you used.
-- **Usage Details** — a breakdown of resource consumption.
-- **Free Credits** — the free credits granted to your account.
-- **Free Trials** — the trial services.
+The invoice **…** menu has:
 
-![Account Statement](../../images/billing-13.png)
+- **Открыть** (Open) — invoice details;
+- **PDF** — download the invoice with payment details;
+- **Сообщить об оплате** (Report payment) — report a bank transfer — see **[Payments](transactions.md)**.
 
-The **Invoices** section shows the **Due Amount** and the number of invoices by status: **Paid**, **Unpaid**, **Overdue**, **Cancelled** and **Frozen**. For each invoice, the table shows the number, amount, taxes, total, invoice date, due date, payment date and status. Use **Pick a date** to filter invoices by period, and the menu (three dots) in the **Action** column to see the actions for an invoice.
+> [!NOTE]
+> Invoices are issued for monthly-billed resources. Hourly resources are deducted from the balance automatically — see **[Charges](charges.md)**.
 
-### Conclusion
-
-The **Account Statement** tab helps you keep track of your invoices, usage and credits.
+> [!TIP]
+> **See also:**
+>
+> - **[Billing and Balance](billing-summary.md)**
+> - **[Payments](transactions.md)**

@@ -152,10 +152,12 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 ### Billing
 
-- [Billing xulosasi](billing/billing-summary.md)
+- [Billing va balans](billing/billing-summary.md)
+- [Hisob-fakturalar](billing/account-statement.md)
+- [Hisoblashlar](billing/charges.md)
 - [Obunalar](billing/subscriptions.md)
-- [Tranzaksiyalar](billing/transactions.md)
-- [Akkaunt boʻyicha koʻchirma](billing/account-statement.md)
+- [Toʻlovlar](billing/transactions.md)
+- [Byudjet](billing/budget.md)
 
 ### Qoʻllab-quvvatlash
 
