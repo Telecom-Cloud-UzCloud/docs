@@ -27,7 +27,7 @@ Parol bilan kirishda platforma qoʻshimcha ravishda pochtaga yuborilgan kodni so
 
 ### API token
 
-Platforma API’siga shaxsiy kirish tokeni hisobingiz bilan bir xil huquqlarni beradi. Token chiqarish uchun **Включить доступ по API** (API orqali kirishni yoqish) ni bosing. Uni parol kabi saqlang; sizib chiqsa, tokenni qayta chiqaring yoki API orqali kirishni oʻchiring. API hujjatlariga havolalar shu yorliqda keltirilgan.
+Platforma API’siga shaxsiy kirish tokeni hisobingiz bilan bir xil huquqlarni beradi. Token chiqarish uchun **Включить доступ по API** (API orqali kirishni yoqish) ni bosing. Uni parol kabi saqlang; sizib chiqsa, tokenni qayta chiqaring yoki API orqali kirishni oʻchiring. API, CLI va Terraform bilan ishlash — **[Dasturchilar uchun vositalar](../developer/api.md)** ga qarang.
 
 ## Jamoa
 

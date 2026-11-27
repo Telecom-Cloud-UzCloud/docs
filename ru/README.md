@@ -142,6 +142,12 @@
 - [Платежи](billing/transactions.md)
 - [Бюджет](billing/budget.md)
 
+### Инструменты разработчика
+
+- [API](developer/api.md)
+- [CLI](developer/cli.md)
+- [Terraform](developer/terraform.md)
+
 ### Поддержка
 
 - [Поддержка](support/support.md)

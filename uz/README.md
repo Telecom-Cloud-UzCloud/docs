@@ -142,6 +142,12 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 - [Toʻlovlar](billing/transactions.md)
 - [Byudjet](billing/budget.md)
 
+### Dasturchilar uchun vositalar
+
+- [API](developer/api.md)
+- [CLI](developer/cli.md)
+- [Terraform](developer/terraform.md)
+
 ### Qoʻllab-quvvatlash
 
 - [Qoʻllab-quvvatlash](support/support.md)

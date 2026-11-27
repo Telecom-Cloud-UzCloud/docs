@@ -27,7 +27,7 @@ When you sign in with a password, the platform also asks for a code sent to your
 
 ### API Token
 
-A personal API access token gives the same rights as your account. Click **Включить доступ по API** (Enable API access) to issue a token. Keep it like a password; if it leaks, reissue the token or turn off API access. Links to the API documentation are on the same tab.
+A personal API access token gives the same rights as your account. Click **Включить доступ по API** (Enable API access) to issue a token. Keep it like a password; if it leaks, reissue the token or turn off API access. To work with the API, CLI and Terraform, see **[Developer Tools](../developer/api.md)**.
 
 ## Team
 

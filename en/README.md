@@ -142,6 +142,12 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 - [Payments](billing/transactions.md)
 - [Budget](billing/budget.md)
 
+### Developer Tools
+
+- [API](developer/api.md)
+- [CLI](developer/cli.md)
+- [Terraform](developer/terraform.md)
+
 ### Support
 
 - [Support](support/support.md)
