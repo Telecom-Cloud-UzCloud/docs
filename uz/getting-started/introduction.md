@@ -2,6 +2,9 @@
 
 **UzCloud** — virtual mashinalar, Kubernetes klasterlari, obyektli xotira, tarmoqlar va yuklama muvozanatlagichlarini ishga tushirish uchun bulut platformasi. Barcha resurslar **[console.uzcloud.uz](https://console.uzcloud.uz)** konsolidan boshqariladi.
 
+> [!NOTE]
+> Ushbu hujjatlardagi skrinshotlar konsolning rus tilidagi interfeysida olingan, interfeys elementlari nomlari esa rus tilida, qavs ichida oʻzbekcha tarjimasi bilan berilgan. Konsolni foydalanuvchi menyusida oʻzbek tiliga oʻtkazish mumkin: **Язык / Til / Language** → **Oʻzbekcha**.
+
 ## Dashbord
 
 Kirgandan soʻng **Дашборд** (Dashbord) ochiladi: tezkor amallar (**Создать виртуальную машину** — Virtual mashina yaratish, **Создать S3-хранилище** — S3 xotira yaratish, **Перейти в маркетплейс** — Marketpleysga oʻtish), faol serverlar soni, shu oydagi xarajatlar va toʻlanadigan summa, serverlarning bir sutkalik tarmoq trafigi va hisobdagi soʻnggi hodisalar.

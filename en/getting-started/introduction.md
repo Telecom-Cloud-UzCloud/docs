@@ -2,6 +2,9 @@
 
 **UzCloud** is a cloud platform for running virtual machines, Kubernetes clusters, object storage, networks and load balancers. All resources are managed from the console at **[console.uzcloud.uz](https://console.uzcloud.uz)**.
 
+> [!NOTE]
+> Screenshots in this documentation show the Russian console interface, and interface names are given in Russian with an English translation in parentheses. You can switch the console to English in the user menu: **Язык / Til / Language** → **English**.
+
 ## Dashboard
 
 After signing in, the **Дашборд** (Dashboard) opens: quick actions (**Создать виртуальную машину** — Create a virtual machine, **Создать S3-хранилище** — Create S3 storage, **Перейти в маркетплейс** — Go to marketplace), the number of active servers, this month's spending and the amount due, server network traffic for the last 24 hours and recent account events.
