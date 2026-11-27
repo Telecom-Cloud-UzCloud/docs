@@ -1,47 +1,32 @@
-# Create Project
+# Projects
 
-## Creating and Managing a Project
+A **project** is a folder for resources: servers, disks, networks. Projects help separate environments (for example, production and testing), filter resource lists and limit the access of team users.
 
-Projects help you group resources and control who can access them. This guide explains how to create a project in UzCloud, add users to it, and set quotas for the project.
+Every account has the **Default** project. A resource is bound to a project at creation — in the **Регион и проект** (Region and project) block of the creation wizard.
 
-### Creating a New Project
+## Select a Project
 
-- In the left-hand menu, click **Projects**. The page shows all your projects.
-- Click **+ Create New Project**.
+Click the project selector at the top of the left panel. **Все проекты** (All projects) shows resources of all projects, and selecting a specific project filters the lists in all sections.
 
-![Projects](../../images/create-project.png)
+![Project selector](../../images/projects-menu.png)
 
-- Enter the **Project Name** and **Project Description** (up to 250 characters) and select the **Project Purpose**. Optionally, change the project icon by clicking the pencil on the image.
-- Click **Create Project**.
+## Create a Project
 
-![Create Project](../../images/create-new-project.png)
+1. In the project selector, click **Новый проект** (New project).
+2. Enter the **Название** (Name) and select an **Иконка** (Icon).
+3. Select the **Назначение** (Purpose): **Разработка и тестирование** (Development and testing), **Продакшн** (Production), **Стейджинг** (Staging), **Личное** (Personal) or **Другое** (Other).
+4. Optionally add an **Описание** (Description) and click **Создать проект** (Create project).
 
-### View Project Resources
+![Create a project](../../images/projects-create.png)
 
-To open a project, click **VIEW** on its card. The project page shows the number of resources in the project: **Instances**, **Instances Snapshot**, **Backups**, **Network**, **Load Balancer** and **Kubernetes**. To edit the project name and description, click the pencil icon in the top-right corner.
+> [!WARNING]
+> A created project can't be deleted from the console yet. Create projects deliberately; to delete a project, contact **[support](../support/support.md)**.
 
-![Project Resources](../../images/create-new-project-resources.png)
+## User Access to Projects
 
-### Adding Users to a Project
+When adding a user to the team, select the projects they will have access to: the user sees only resources of those projects — see **[Account Settings](../getting-started/profile-setup.md#add-a-user)**.
 
-- In the **Users In Project** block, click **+ Add users to the project**.
-- Use the search bar to find users, select them with the checkboxes, and click **Assign**.
-- If the user does not exist yet, click **+ Create new user**.
-
-![Add Users to the Project](../../images/create-new-project-add-user.png)
-
-### Setting Quotas for a Project
-
-The **Project Quota Limit** block shows the limit and usage of each resource in the project for the selected zone.
-
-- Select the zone in **Select Zone**.
-
-![Project Quota Limit](../../images/create-new-project-account-limit.png)
-
-- Click **Edit Quota Limit**. The **Assign a quota to the project** window opens.
-- Select the zone and enter the **Quota Limit** for the resources you want to limit. The value `-1` means an **unlimited** quota.
-- Click **Submit**.
-
-![Assign a Quota to the Project](../../images/create-new-project-account-limit-increase.png)
-
-By following this guide, you can create and manage projects in UzCloud, organize team access, and control resource consumption.
+> [!TIP]
+> **See also:**
+>
+> - **[Introduction](../getting-started/introduction.md)**

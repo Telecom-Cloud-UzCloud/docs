@@ -22,7 +22,7 @@
 
 ### Проекты
 
-- [Создание проекта](projects/create-project.md)
+- [Проекты](projects/create-project.md)
 
 ### Вычисления
 

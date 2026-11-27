@@ -22,7 +22,7 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 ### Projects
 
-- [Create Project](projects/create-project.md)
+- [Projects](projects/create-project.md)
 
 ### Compute
 

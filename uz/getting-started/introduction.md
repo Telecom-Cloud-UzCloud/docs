@@ -1,32 +1,40 @@
 # Kirish
 
-**UzCloud** hujjatlariga xush kelibsiz! UzCloud konsoli yordamida bulutli infratuzilmangizni boshqaring va optimallashtiring.
+**UzCloud** — virtual mashinalar, Kubernetes klasterlari, obyektli xotira, tarmoqlar va yuklama muvozanatlagichlarini ishga tushirish uchun bulut platformasi. Barcha resurslar **[console.uzcloud.uz](https://console.uzcloud.uz)** konsolidan boshqariladi.
+
+## Dashbord
+
+Kirgandan soʻng **Дашборд** (Dashbord) ochiladi: tezkor amallar (**Создать виртуальную машину** — Virtual mashina yaratish, **Создать S3-хранилище** — S3 xotira yaratish, **Перейти в маркетплейс** — Marketpleysga oʻtish), faol serverlar soni, shu oydagi xarajatlar va toʻlanadigan summa, serverlarning bir sutkalik tarmoq trafigi va hisobdagi soʻnggi hodisalar.
+
+![Dashbord](../../images/dashboard.png)
+
+## Konsol tuzilishi
+
+- **Chap panel** — konsol boʻlimlari: **Вычисления** (Hisoblash: virtual mashinalar, obrazlar, disklar, zaxira nusxalar, SSH kalitlar), **Платформа** (Platforma: Kubernetes, obyektli xotira, monitoring, marketpleys), **Сети** (Tarmoqlar: tarmoqlar, muvozanatlagichlar) va **Поддержка** (Qoʻllab-quvvatlash).
+- Panel yuqorisidagi **loyiha tanlash** resurslarni loyiha boʻyicha filtrlaydi — **[Loyihalar](../projects/create-project.md)** ga qarang.
+- **Sarlavha** — billing belgisi, resurslar, xizmatlar va sahifalar boʻyicha qidiruv, bildirishnomalar va **Предложить идею** (Gʻoya taklif qilish) tugmasi.
+- Panel pastidagi **foydalanuvchi menyusi** — **Биллинг и баланс** (Billing va balans), **Настройки** (Sozlamalar), qorongʻi mavzu, interfeys tili (rus, oʻzbek, ingliz) va chiqish.
+
+![Foydalanuvchi menyusi](../../images/user-menu.png)
+
+## Kvotalar
+
+Dashbord pastida tanlangan mintaqaning **Квоты ресурсов** (Resurs kvotalari) koʻrsatiladi: mavjud limitdan qancha server, vCPU, xotira, SSD xotira, ommaviy IP va Kubernetes klasterlari ishlatilmoqda.
+
+![Resurs kvotalari](../../images/dashboard-quotas.png)
+
+Limitni oshirish uchun **Увеличить квоту** (Kvotani oshirish) ni bosing, **Ресурс** (Resurs) ni tanlang, **Новый лимит** (Yangi limit) ni kiriting va **Отправить заявку** (Ariza yuborish) ni bosing. Arizani qoʻllab-quvvatlash xizmati koʻrib chiqadi; yangi limit tasdiqlangandan keyin ishlaydi.
+
+![Kvotani oshirish arizasi](../../images/dashboard-quota-request.png)
+
+## Nimadan boshlash kerak
+
+1. Balansni toʻldiring — **[Billing va balans](../billing/billing-summary.md)** ga qarang.
+2. SSH kalit qoʻshing — **[SSH kalitlar](../ssh-keys/ssh-keys.md)** ga qarang.
+3. Server yarating — **[Virtual mashina yaratish](../compute/compute-instance.md)** ga qarang.
+4. Himoyani sozlang — **[Xavfsizlik chek-listi](../security/security-checklist.md)** ga qarang.
 
 > [!TIP]
-> UzCloud konsoli **[console.uzcloud.uz](https://console.uzcloud.uz)** manzilida mavjud.
-
-## 📖 UzCloud haqida
-
-**UzCloud** — bu bulutli resurslarni yaratish, monitoring qilish va boshqarish uchun yagona interfeysni taqdim etuvchi bulutni boshqarish platformasi: virtual mashinalar, disklar (volume), tarmoqlar, Kubernetes klasterlari, obyektli xotira, DNS, zaxira nusxalar va boshqalar.
-
-UzCloud yordamida tashkilotlar bulutli infratuzilmadan foydalanishni soddalashtiradi, operatsion samaradorlikni oshiradi va foydalanilayotgan resurslarni real vaqt rejimida kuzatib boradi. UzCloud infratuzilmasi **Apache CloudStack** asosida qurilgan.
-
-## UzCloud imkoniyatlari
-
-- ☁️ **Bulutli resurslarni boshqarish** — virtual mashinalar, xotira va tarmoqlarni bir joydan yarating va boshqaring.
-- 📊 **Real vaqtdagi monitoring** — resurslardan foydalanishni real vaqt metrikalari orqali kuzating va tahlil qiling.
-- ⚡ **Avtomatik masshtablash** — bulutli resurslarni yuklamaga qarab avtomatik masshtablang.
-- 💰 **Xarajatlarni nazorat qilish** — billing va xarajatlar tahlili vositalari yordamida bulut xarajatlarini kuzatib boring.
-- 🔒 **Kengaytirilgan xavfsizlik** — akkauntingizni ikki bosqichli autentifikatsiya, tarmoqlararo ekranlar (firewall) va faoliyat jurnallari bilan himoya qiling.
-
-**UzCloud** operatsiyalarni markazlashtiradi va bulut administratorlariga resurslarni samaraliroq boshqarish, muhim infratuzilmani real vaqtda kuzatish hamda bulutli muhitning masshtablanuvchanligi va iqtisodiy samaradorligini oldindan oshirish imkonini beradi.
-
-## Profilni sozlash
-
-- **[Profilni sozlash](profile-setup.md)** — ismingiz, aloqa maʼlumotlaringiz va manzilingizni boshqaring.
-- **[Ikki bosqichli autentifikatsiya](profile-setup.md)** — profilingizni 2FA bilan himoyalang.
-- **[Foydalanuvchilarni qoʻshish](profile-setup.md)** — akkauntga yangi foydalanuvchilarni qoʻshing va ularga huquqlarga ega rollarni tayinlang.
-
-## 🚀 Keyingi qadamlar
-
-**UzCloud** bilan ishlashni boshlash uchun [console.uzcloud.uz](https://console.uzcloud.uz) saytini oching va yuqoridagi qoʻllanmalarga amal qiling: akkaunt yarating, profilni va billingni sozlang. Sozlash juda oddiy va koʻp vaqt olmaydi!
+> **Shuningdek qarang:**
+>
+> - **[Hisob sozlamalari](profile-setup.md)**

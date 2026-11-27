@@ -1,32 +1,40 @@
 # Introduction
 
-Welcome to the **UzCloud** documentation! Manage and optimize your cloud infrastructure with the UzCloud console.
+**UzCloud** is a cloud platform for running virtual machines, Kubernetes clusters, object storage, networks and load balancers. All resources are managed from the console at **[console.uzcloud.uz](https://console.uzcloud.uz)**.
+
+## Dashboard
+
+After signing in, the **Дашборд** (Dashboard) opens: quick actions (**Создать виртуальную машину** — Create a virtual machine, **Создать S3-хранилище** — Create S3 storage, **Перейти в маркетплейс** — Go to marketplace), the number of active servers, this month's spending and the amount due, server network traffic for the last 24 hours and recent account events.
+
+![Dashboard](../../images/dashboard.png)
+
+## Console Layout
+
+- **Left panel** — console sections: **Вычисления** (Compute: virtual machines, images, disks, backups, SSH keys), **Платформа** (Platform: Kubernetes, object storage, monitoring, marketplace), **Сети** (Networks: networks, load balancers) and **Поддержка** (Support).
+- **Project selector** at the top of the panel filters resources by project — see **[Projects](../projects/create-project.md)**.
+- **Header** — the billing icon, search across resources, services and pages, notifications and the **Предложить идею** (Suggest an idea) button.
+- **User menu** at the bottom of the panel — **Биллинг и баланс** (Billing and balance), **Настройки** (Settings), dark theme, interface language (Russian, Uzbek, English) and sign-out.
+
+![User menu](../../images/user-menu.png)
+
+## Quotas
+
+At the bottom of the dashboard are the **Квоты ресурсов** (Resource quotas) of the selected region: how many servers, vCPUs, memory, SSD storage, public IPs and Kubernetes clusters are used out of the available limit.
+
+![Resource quotas](../../images/dashboard-quotas.png)
+
+To increase a limit, click **Увеличить квоту** (Increase quota), select the **Ресурс** (Resource), set the **Новый лимит** (New limit) and click **Отправить заявку** (Submit request). Support reviews the request; the new limit takes effect after approval.
+
+![Quota increase request](../../images/dashboard-quota-request.png)
+
+## Getting Started
+
+1. Top up your balance — see **[Billing and Balance](../billing/billing-summary.md)**.
+2. Add an SSH key — see **[SSH Keys](../ssh-keys/ssh-keys.md)**.
+3. Create a server — see **[Create a Virtual Machine](../compute/compute-instance.md)**.
+4. Set up protection — see **[Security Checklist](../security/security-checklist.md)**.
 
 > [!TIP]
-> The UzCloud console is available at **[console.uzcloud.uz](https://console.uzcloud.uz)**.
-
-## 📖 About UzCloud
-
-**UzCloud** is a cloud management platform that gives you a single interface for provisioning, monitoring, and managing your cloud resources: virtual machines, volumes, networks, Kubernetes clusters, object storage, DNS, backups and more.
-
-With UzCloud, organizations can simplify the operation of their cloud infrastructure, increase operational efficiency, and gain real-time insights into the resources they use. The UzCloud infrastructure is built on **Apache CloudStack**.
-
-## Features of UzCloud
-
-- ☁️ **Cloud resource management** — create and manage virtual machines, storage, and networks from one place.
-- 📊 **Real-time monitoring** — track and analyze resource usage with real-time metrics.
-- ⚡ **Automated scaling** — automatically scale cloud resources based on demand.
-- 💰 **Cost control** — keep track of your cloud expenses with billing and cost analysis tools.
-- 🔒 **Advanced security** — protect your account with two-factor authentication, firewalls, and activity logs.
-
-**UzCloud** centralizes operations and empowers cloud administrators to manage resources more efficiently, monitor critical infrastructure in real time, and take proactive steps toward improving the scalability and cost-efficiency of their cloud environments.
-
-## Profile Setup
-
-- **[Set Up Your Profile](profile-setup.md#profile)** — manage your name, contact details, and address.
-- **[Set Up Two-Factor Authentication](profile-setup.md#two-factor-authentication)** — secure your profile with 2FA.
-- **[Add New Users](profile-setup.md#add-a-user)** — add new users to your account and assign roles with permissions.
-
-## 🚀 Next Steps
-
-To start your journey with **UzCloud**, open [console.uzcloud.uz](https://console.uzcloud.uz) and follow the guides above: create your account, set up your profile, and configure your billing. The setup is straightforward, and you’ll be up and running in no time!
+> **See also:**
+>
+> - **[Account Settings](profile-setup.md)**

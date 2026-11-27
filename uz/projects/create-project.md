@@ -1,47 +1,32 @@
-# Loyiha yaratish
+# Loyihalar
 
-## Loyihani yaratish va boshqarish
+**Loyiha** — resurslar uchun papka: serverlar, disklar, tarmoqlar. Loyihalar muhitlarni ajratish (masalan, prodakshen va test), resurslar roʻyxatlarini filtrlash va jamoa foydalanuvchilarining kirishini cheklashga yordam beradi.
 
-Loyihalar resurslarni guruhlash va ularga kirishni boshqarishga yordam beradi. Ushbu qoʻllanmada UzCloud’da loyiha yaratish, unga foydalanuvchilarni qoʻshish va loyiha uchun kvotalarni belgilash tushuntiriladi.
+Har bir hisobda **Default** loyihasi bor. Resurs yaratilayotganda loyihaga biriktiriladi — yaratish ustasining **Регион и проект** (Mintaqa va loyiha) blokida.
 
-### Yangi loyiha yaratish
+## Loyihani tanlash
 
-- Chap menyuda **Projects** ni bosing. Sahifada barcha loyihalaringiz koʻrsatiladi.
-- **+ Create New Project** tugmasini bosing.
+Chap panel yuqorisidagi loyiha tanlashni bosing. **Все проекты** (Barcha loyihalar) barcha loyihalar resurslarini koʻrsatadi, aniq loyihani tanlash esa barcha boʻlimlardagi roʻyxatlarni filtrlaydi.
 
-![Loyihalar](../../images/create-project.png)
+![Loyihani tanlash](../../images/projects-menu.png)
 
-- **Project Name** (nomi) va **Project Description** (tavsifi, 250 belgigacha) ni kiriting hamda **Project Purpose** (maqsadi) ni tanlang. Xohlasangiz, rasmdagi qalamni bosib loyiha belgisini oʻzgartiring.
-- **Create Project** tugmasini bosing.
+## Loyiha yaratish
 
-![Loyiha yaratish](../../images/create-new-project.png)
+1. Loyiha tanlash menyusida **Новый проект** (Yangi loyiha) ni bosing.
+2. **Название** (Nom) ni kiriting va **Иконка** (Belgi) ni tanlang.
+3. **Назначение** (Maqsad) ni tanlang: **Разработка и тестирование** (Ishlab chiqish va test), **Продакшн** (Prodakshen), **Стейджинг** (Steyjing), **Личное** (Shaxsiy) yoki **Другое** (Boshqa).
+4. Xohlasangiz **Описание** (Tavsif) qoʻshing va **Создать проект** (Loyiha yaratish) ni bosing.
 
-### Loyiha resurslarini koʻrish
+![Loyiha yaratish](../../images/projects-create.png)
 
-Loyihani ochish uchun uning kartochkasidagi **VIEW** tugmasini bosing. Loyiha sahifasida resurslar soni koʻrsatiladi: **Instances**, **Instances Snapshot**, **Backups**, **Network**, **Load Balancer** va **Kubernetes**. Loyiha nomi va tavsifini oʻzgartirish uchun yuqori oʻng burchakdagi qalam belgisini bosing.
+> [!WARNING]
+> Yaratilgan loyihani hozircha konsoldan oʻchirib boʻlmaydi. Loyihalarni oʻylab yarating; loyihani oʻchirish uchun **[qoʻllab-quvvatlash xizmati](../support/support.md)** ga murojaat qiling.
 
-![Loyiha resurslari](../../images/create-new-project-resources.png)
+## Foydalanuvchilarning loyihalarga kirishi
 
-### Loyihaga foydalanuvchilarni qoʻshish
+Foydalanuvchini jamoaga qoʻshishda u kira oladigan loyihalarni belgilang: foydalanuvchi faqat shu loyihalar resurslarini koʻradi — **[Hisob sozlamalari](../getting-started/profile-setup.md#foydalanuvchi-qoʻshish)** ga qarang.
 
-- **Users In Project** blokida **+ Add users to the project** tugmasini bosing.
-- Qidiruv satri yordamida foydalanuvchilarni toping, ularni belgilang va **Assign** tugmasini bosing.
-- Agar foydalanuvchi hali mavjud boʻlmasa, **+ Create new user** ni bosing.
-
-![Loyihaga foydalanuvchilarni qoʻshish](../../images/create-new-project-add-user.png)
-
-### Loyiha kvotalarini sozlash
-
-**Project Quota Limit** blokida tanlangan zonadagi loyiha resurslarining limiti va ulardan foydalanish koʻrsatiladi.
-
-- **Select Zone** maydonida zonani tanlang.
-
-![Loyiha kvotalari](../../images/create-new-project-account-limit.png)
-
-- **Edit Quota Limit** tugmasini bosing. **Assign a quota to the project** oynasi ochiladi.
-- Zonani tanlang va cheklash kerak boʻlgan resurslar uchun **Quota Limit** ni kiriting. `-1` qiymati **cheklanmagan** kvotani bildiradi.
-- **Submit** tugmasini bosing.
-
-![Loyihaga kvota tayinlash](../../images/create-new-project-account-limit-increase.png)
-
-Ushbu qoʻllanmaga amal qilib, siz UzCloud’da loyihalarni yaratishingiz va boshqarishingiz, jamoa kirishini tashkil qilishingiz va resurslar isteʼmolini nazorat qilishingiz mumkin.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Kirish](../getting-started/introduction.md)**

@@ -22,7 +22,7 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 ### Loyihalar
 
-- [Loyiha yaratish](projects/create-project.md)
+- [Loyihalar](projects/create-project.md)
 
 ### Hisoblash
 
