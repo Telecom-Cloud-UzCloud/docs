@@ -1,52 +1,29 @@
-# ISO import qilish
+# ISO obrazlar
 
-## ISO obraz
+**ISO** — oʻrnatish yoki yuklash diskining obrazi. Tizimni qoʻlda oʻrnatish yoki tiklash utilitasini yuklash uchun u serverning virtual CD yuritmasiga qoʻyiladi.
 
-**ISO obraz** — fayl tizimining aniq nusxasini oʻz ichiga olgan disk obrazi fayli. UzCloud’da virtual mashinaga nostandart operatsion tizim yoki vositalarni oʻrnatish uchun oʻz ISO obrazingizni import qilish mumkin.
+Oʻz ISO obrazlaringiz **Образы** (Obrazlar) boʻlimidagi **ISO** yorligʻida joylashgan. Bulut obrazlari — **Каталог** (Katalog) yorligʻida.
 
----
+## ISO’ni roʻyxatdan oʻtkazish
 
-### ISO obrazni import qilish
+Bulut faylni havola orqali oʻzi yuklab oladi. Havola **ommaviy** va **toʻgʻridan-toʻgʻri** boʻlishi kerak: yoʻnaltirishlar va avtorizatsiyasiz, `.iso` faylining oʻziga.
 
-- Chap menyuda **ISO** ni bosing. Sahifada ISO obrazlaringiz koʻrsatiladi.
-- **Create ISO** tugmasini bosing. **Create ISO** sahifasi ochiladi.
+1. **ISO** yorligʻida **Добавить ISO** (ISO qoʻshish) ni bosing.
+2. **Проект** (Loyiha) va **Регион** (Mintaqa) ni tanlang.
+3. **Ссылка на файл** (Fayl havolasi), **Название** (Nom) va xohlasangiz **Описание** (Tavsif) ni kiriting.
+4. **Операционная система** (Operatsion tizim) va **Версия** (Versiya) ni tanlang. Ishonchingiz komil boʻlmasa, **Тип ОС (CloudStack)** (OT turi) ni **Other Linux (64-bit)** holatida qoldiring.
+5. Kerak boʻlsa, belgilang:
+   - **Образ поддерживает установку пароля** (Obraz parol oʻrnatishni qoʻllab-quvvatlaydi);
+   - **Загрузочный** (Yuklanadigan) — ISO’dan serverni yuklash mumkin, masalan OT oʻrnatish uchun;
+   - **Разрешить скачивание** (Yuklab olishga ruxsat berish) — ISO’ni bulutdan yuklab olish mumkin boʻladi.
+6. **Зарегистрировать** (Roʻyxatdan oʻtkazish) ni bosing.
 
-![ISO](../../images/iso-1.png)
+![ISO’ni roʻyxatdan oʻtkazish](../../images/iso-create.png)
 
-- ISO obraz tegishli boʻladigan loyihani tanlang.
-
-![Loyihani tanlash](../../images/iso-2.png)
-
-- ISO obraz saqlanadigan joylashuvni tanlang.
-
-![Joylashuvni tanlash](../../images/iso-3.png)
-
-### ISO parametrlari
-
-- **Select OS** — ISO obrazning operatsion tizimi.
-- **Select Image** — obraz turi.
-- **URL** — import qilinadigan ISO faylga havola.
-- **Name** va **Description** — ISO obraz nomi va qisqacha tavsifi.
-
-Qoʻshimcha parametrlar:
-
-- **Password Enabled** — obraz parol oʻrnatishni qoʻllab-quvvatlaydi.
-- **Is Bootable** — VM’ni ushbu ISO’dan yuklash mumkin (masalan, OT oʻrnatish uchun).
-- **Is Extractable** — import qilingandan soʻng ISO obrazni yuklab olish mumkin.
-
-**Price Summary** ni tekshiring (ISO’ni saqlash narxi har bir GB uchun soatiga hisoblanadi) va **Review & Create ISO** tugmasini bosing.
-
-![ISO parametrlari](../../images/iso-4.png)
-
-> [!TIP]
-> ISO obrazni virtual mashinaga ulash uchun VM sahifasida **Attach ISO To This Virtual Machine** ni bosing.
-
-### Xulosa
-
-ISO obrazlar virtual mashinalarga istalgan operatsion tizim yoki vositalarni oʻrnatish imkonini beradi. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+ISO yuklangandan keyin roʻyxatda paydo boʻladi. ISO’ni saqlash soatbay toʻlanadi.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Virtual mashina](../compute/compute-instance.md)**
-> - **[Shablonlar yaratish](../templates/create-templates.md)**
+> - **[Obrazlar va shablonlar](../templates/create-templates.md)**
+> - **[Konsolga kirish](../compute/console-access.md)**

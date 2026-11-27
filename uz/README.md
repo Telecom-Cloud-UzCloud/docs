@@ -66,11 +66,11 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 ### Shablonlar
 
-- [Shablonlar yaratish](templates/create-templates.md)
+- [Obrazlar va shablonlar](templates/create-templates.md)
 
 ### ISO obrazlar
 
-- [ISO import qilish](iso/import-iso.md)
+- [ISO obrazlar](iso/import-iso.md)
 
 ### Affinity guruhlari
 

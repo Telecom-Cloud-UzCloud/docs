@@ -66,11 +66,11 @@
 
 ### Шаблоны
 
-- [Создание шаблонов](templates/create-templates.md)
+- [Образы и шаблоны](templates/create-templates.md)
 
 ### ISO-образы
 
-- [Импорт ISO](iso/import-iso.md)
+- [ISO-образы](iso/import-iso.md)
 
 ### Группы привязки
 

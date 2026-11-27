@@ -1,57 +1,53 @@
-# Create Templates
+# Images and Templates
 
-## Template for Virtual Machine
+**Образы** (Images) contains the images servers are created from:
 
-A **template** is a pre-configured disk image used to deploy virtual machines quickly. It contains an installed operating system with predefined settings and software, so you don't need to install and configure the OS every time.
+- **Мои шаблоны** (My templates) — your disk images with an installed system.
+- **ISO** — your installation and boot ISO images — see **[ISO Images](../iso/import-iso.md)**.
+- **Каталог** (Catalog) — ready-made cloud images available to all customers.
 
----
+![Images](../../images/images-page.png)
 
-### Importing a Template
+A **template** is a ready-made disk image with an installed system in QCOW2, RAW, VHD or VMDK format. A server from a template is created in minutes and boots right away.
 
-- From the left-hand menu, click **Templates**. The page shows your templates.
-- Click **Create Template**. The **Import Template** page opens.
+## Catalog
 
-![Templates](../../images/create-temp.png)
+The **Каталог** (Catalog) tab shows the cloud images with the region and login user. Click **Создать сервер** (Create server) on an image card to open the server creation wizard with that image. You can search images by name or system.
 
-- Select the project to which the template will belong.
+![Image catalog](../../images/images-catalog.png)
 
-![Choose Project](../../images/create-temp-projects.png)
+## Register Your Own Template
 
-- Select the location where the template will be stored.
+The cloud downloads the image from a link itself. The link must be **public** and **direct**: no redirects or authentication, pointing to the `.qcow2`, `.img`, `.raw`, `.vhd` or `.vmdk` file itself.
 
-![Choose Location](../../images/create-temp-location.png)
+1. On the **Мои шаблоны** (My templates) tab, click **Добавить шаблон** (Add template).
+2. Select the **Проект** (Project) and **Регион** (Region) — the template is available only in that region.
+3. Enter the **Ссылка на файл** (File link), **Название** (Name) and, optionally, **Описание** (Description).
+4. Select the **Формат** (Format): **QCOW2** (the standard KVM format, most compact), **RAW**, **VHD** (Hyper-V / Xen) or **VMDK** (VMware).
+5. Select the **Контроллер диска** (Disk controller): **VIRTIO** is fastest for Linux, **IDE** is for older systems and Windows without virtio drivers, **SCSI** is for systems that expect SCSI.
+6. Select the **Операционная система** (Operating system) and **Версия** (Version). **Тип ОС (CloudStack)** (OS type) defines the virtual hardware; if unsure, keep **Other Linux (64-bit)**.
 
-### Template Details
+![Register a template](../../images/template-create-1.png)
 
-Fill in the required fields:
+7. Select additional options if needed:
+   - **Образ поддерживает установку пароля** (Image supports password setup) — the image has cloud-init for password reset by the cloud;
+   - **Требует аппаратную виртуализацию (HVM)** (Requires hardware virtualization);
+   - **Изменение CPU/RAM без перезагрузки** (Change CPU/RAM without reboot).
+8. Check the rate and click **Зарегистрировать** (Register).
 
-- **Template Name** and **Description** — a name and a short description of the template.
-- **URL** — a link to the image file that will be imported.
-- **Format** — the image format.
-- **Root Disk Controller** — the controller used to boot from the root disk.
-- **Template Type** — the category of the template.
-- **Select Image** and **Select OS** — the image type and the operating system of the template.
+![Template options](../../images/template-create-2.png)
 
-Optional settings:
+The template appears in the list with the **Загрузка** (Downloading) status and progress. Template storage is billed hourly.
 
-- **Password Enabled** — the template supports setting a password for new instances.
-- **Featured** — mark the template as featured.
-- **Dynamically Scalable** — instances created from the template support changing resources without stopping.
-- **Requires HVM** — the template requires hardware-assisted virtualization (HVM).
+![My templates](../../images/templates-list.png)
 
-Check the **Price Summary** (the cost is calculated per GB per hour) and click **Review & Create**.
+> [!NOTE]
+> If the link redirects (for example, a 302 response) or requires authentication, the download ends with the **Ошибка загрузки** (Download error) status. Delete the template and register it again with a direct link.
 
-![Template Details](../../images/create-temp-details.png)
-
-> [!TIP]
-> You can also create a template from an existing volume: open the instance page, go to **VM Settings** → **Volumes** and click **Create Template** on the volume card.
-
-### Conclusion
-
-Templates let you deploy virtual machines with the same configuration quickly and consistently. For further assistance, refer to the UzCloud documentation or reach out to support.
+To delete a template, click **…** → **Удалить** (Delete). Servers already created from it are not affected.
 
 > [!TIP]
 > **See also:**
 >
-> - **[Compute Instance](../compute/compute-instance.md)**
-> - **[ISOs](../iso/import-iso.md)**
+> - **[Create a Virtual Machine](../compute/compute-instance.md)**
+> - **[ISO Images](../iso/import-iso.md)**

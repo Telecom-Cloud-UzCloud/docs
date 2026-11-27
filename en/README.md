@@ -66,11 +66,11 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 ### Templates
 
-- [Create Templates](templates/create-templates.md)
+- [Images and Templates](templates/create-templates.md)
 
 ### ISOs
 
-- [Import ISO](iso/import-iso.md)
+- [ISO Images](iso/import-iso.md)
 
 ### Affinity Groups
 
