@@ -70,7 +70,7 @@ Qoʻshimcha parametrlar:
 
 ### Skript va qoʻshimcha parametrlar
 
-- **Скрипт при первом запуске (bash)** — server birinchi marta yuklanganda root sifatida bajariladigan ixtiyoriy skript (cloud-init): paketlarni oʻrnatish, foydalanuvchilar va xizmatlarni sozlash.
+- **Скрипт при первом запуске (bash)** — server birinchi marta yuklanganda root sifatida bajariladigan ixtiyoriy skript (cloud-init): paketlarni oʻrnatish, foydalanuvchilar va xizmatlarni sozlash. Skript hajmi 3072 baytdan oshmasligi kerak.
 - **Дополнительно** (Qoʻshimcha) — ixtiyoriy parametrlar:
   - **Группы соседства (affinity)** — guruh serverlari jismoniy xostlarda qanday joylashtiriladi: birga yoki alohida. **[Affinity guruhlari](../affinity-groups/create-affinity-groups.md)** ga qarang.
   - **Расширенный режим** (Kengaytirilgan rejim) — yuklash turi (UEFI yoki BIOS), yuklash rejimi (Legacy yoki Secure) va **Динамическое масштабирование** (dinamik masshtablash: obraz qoʻllab-quvvatlasa, vCPU va RAM’ni qayta yuklamasdan oʻzgartirish). Yuklash parametrlarini faqat obraz talab qilsa oʻzgartiring.

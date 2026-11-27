@@ -7,8 +7,12 @@
 
 ![«Управление» yorligʻi](../../../images/vm-tab-manage-1.png)
 
+> [!WARNING]
+> Ishga tushirish skriptini oʻzgartirish server holatini oʻzgartiradi: **ishlayotgan server qayta yuklanadi**, **toʻxtatilgan server esa yoqiladi**. Skriptni texnik xizmat koʻrsatish oynasida oʻzgartiring.
+
 > [!NOTE]
-> Bulut avval berilgan skriptni qaytarmaydi, shuning uchun blokda «Не возвращается облаком» (bulut tomonidan qaytarilmaydi) deb koʻrsatilgan. Skript allaqachon ishlayotgan serverda emas, server oʻrnatilganda bajariladi.
+> - Skript hajmi **3072 baytdan** oshmasligi kerak. Katta stsenariylar uchun skriptni tashqi manzildan yuklang, masalan `curl -fsSL https://example.com/setup.sh | bash`.
+> - Bulut avval berilgan skriptni qaytarmaydi, shuning uchun blokda «Не возвращается облаком» (bulut tomonidan qaytarilmaydi) deb koʻrsatilgan. Skript nusxasini oʻzingizda saqlang.
 
 > [!TIP]
 > **Shuningdek qarang:**

@@ -70,7 +70,7 @@ Additional settings:
 
 ### Script and Advanced Settings
 
-- **Скрипт при первом запуске (bash)** — an optional script that runs as root on the first boot (cloud-init): installing packages, setting up users and services.
+- **Скрипт при первом запуске (bash)** — an optional script that runs as root on the first boot (cloud-init): installing packages, setting up users and services. The script can be at most 3072 bytes.
 - **Дополнительно** (Advanced) — optional settings:
   - **Группы соседства (affinity)** — how servers of a group are placed on physical hosts: together or apart. See **[Affinity Groups](../affinity-groups/create-affinity-groups.md)**.
   - **Расширенный режим** (Advanced mode) — boot type (UEFI or BIOS), boot mode (Legacy or Secure) and **Динамическое масштабирование** (dynamic scaling: changing vCPU and RAM without a reboot, if the image supports it). Change boot settings only if the image requires it.
