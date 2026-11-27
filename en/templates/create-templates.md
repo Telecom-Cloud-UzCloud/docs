@@ -44,6 +44,9 @@ The template appears in the list with the **Загрузка** (Downloading) sta
 > [!NOTE]
 > If the link redirects (for example, a 302 response) or requires authentication, the download ends with the **Ошибка загрузки** (Download error) status. Delete the template and register it again with a direct link.
 
+> [!IMPORTANT]
+> You can't create a server from your own template in the console yet: the server creation wizard has no tab with your own images. Use the **[API](../developer/api.md)**, the **[CLI](../developer/cli.md)** (`uzc vm create <name> --template <template slug>`) or **[Terraform](../developer/terraform.md)** (the `template` attribute; your templates are listed by the `uzc_account_templates` data source).
+
 To delete a template, click **…** → **Удалить** (Delete). Servers already created from it are not affected.
 
 > [!TIP]

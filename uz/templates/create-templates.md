@@ -44,6 +44,9 @@ Shablon roʻyxatda **Загрузка** (Yuklanmoqda) holati va tayyorlik foizi 
 > [!NOTE]
 > Agar havola yoʻnaltirsa (masalan, 302 javobi) yoki avtorizatsiya talab qilsa, yuklash **Ошибка загрузки** (Yuklash xatosi) holati bilan tugaydi. Shablonni oʻchiring va toʻgʻridan-toʻgʻri havola bilan qayta roʻyxatdan oʻtkazing.
 
+> [!IMPORTANT]
+> Oʻz shabloningizdan konsolda server yaratish hozircha mumkin emas: server yaratish ustasida oʻz obrazlaringiz yorligʻi yoʻq. **[API](../developer/api.md)**, **[CLI](../developer/cli.md)** (`uzc vm create <nom> --template <shablon slug>`) yoki **[Terraform](../developer/terraform.md)** (`template` atributi; oʻz shablonlaringiz roʻyxatini `uzc_account_templates` maʼlumotlar manbai qaytaradi) dan foydalaning.
+
 Shablonni oʻchirish uchun **…** → **Удалить** (Oʻchirish) ni bosing. Undan allaqachon yaratilgan serverlar taʼsirlanmaydi.
 
 > [!TIP]
