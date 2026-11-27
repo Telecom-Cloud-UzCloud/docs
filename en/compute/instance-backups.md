@@ -19,6 +19,15 @@ Billing is hourly, at the region's backup rate (the dialog shows the rate, for e
 
 Click **Сделать бэкап** (Make a backup), for example before a system update. The backup appears under **Точки восстановления** (Restore points) in a few minutes.
 
+### Disable Backups
+
+Click **Отключить** (Disable), enter the server name to confirm and click **Отключить** (Disable).
+
+![Disable backups](../../images/backup-disable-dialog.png)
+
+> [!WARNING]
+> All backups taken by the schedule are deleted together with it — you won't be able to restore from them. One-time backups are not affected.
+
 All account backups and restoring from them are in **[Backups](../backups/create-backups.md)**.
 
 > [!TIP]

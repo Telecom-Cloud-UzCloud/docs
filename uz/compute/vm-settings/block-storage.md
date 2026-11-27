@@ -9,6 +9,8 @@ Server sahifasidagi **Диски** (Disklar) yorligʻida uning disklari koʻrsat
 - **Изменить размер** (Hajmni oʻzgartirish) — diskni kattalashtirish.
 - **Перейти ко всем дискам** (Barcha disklarga oʻtish) — **Диски** (Disklar) boʻlimini ochish.
 
+![Diskni serverga ulash](../../../images/vm-disk-attach.png)
+
 Batafsil — **[Disklar](../../volumes/create-volume.md)** maqolasida.
 
 > [!TIP]

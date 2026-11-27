@@ -49,11 +49,11 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 ### Volumes
 
-- [Create Volume](volumes/create-volume.md)
+- [Disks](volumes/create-volume.md)
 
 ### Volume Snapshots
 
-- [Create Volume Snapshot](volume-snapshots/create-volume-snapshot.md)
+- [Disk Snapshots](volume-snapshots/create-volume-snapshot.md)
 
 ### VM Snapshots
 

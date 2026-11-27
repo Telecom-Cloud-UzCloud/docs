@@ -1,62 +1,64 @@
-# Disk yaratish
+# Disklar
 
-## Blokli xotira disklari
+**Диски** (Disklar) boʻlimida serverlarning blok disklari jamlangan: **tizim** disklari (server bilan birga yaratilgan, ularga OT oʻrnatilgan) va **qoʻshimcha** disklar (maʼlumotlarni saqlash uchun serverga ulanadi).
 
-**Blokli xotira disklari** (volume) — virtual mashinalarga ulanadigan va maʼlumotlar uchun koʻproq joy beradigan qoʻshimcha disklar. Ulangandan soʻng diskni VM ichida formatlash va montaj qilish kerak.
+![Disklar](../../images/volume-list.png)
 
----
+Sahifa yuqorisida disklar soni, umumiy hajm va narx koʻrsatiladi. Roʻyxatni filtrlash (**Все** — Barchasi, **Дополнительные** — Qoʻshimcha, **Системные** — Tizim) va diskni nomi boʻyicha topish mumkin.
 
-### Disk yaratish
+## Disk yaratish
 
-- Chap menyuda **Volumes** ni bosing. Sahifada barcha disklar koʻrsatiladi: holati (**Attached** — ulangan yoki **Detached** — uzilgan), VM, joylashuv, loyiha, xotira turi va hajmi.
-- **+ Create New** tugmasini bosing. **Create Volumes** sahifasi ochiladi.
+1. **Добавить диск** (Disk qoʻshish) ni bosing.
+2. **Название диска** (Disk nomi) ni kiriting — kamida 5 belgi.
+3. Maʼlumotlar markazi mintaqasini tanlang.
+4. **Тариф** (Tarif) ni tanlang: **HDD Storage**, **SSD Storage** yoki **NVMe**.
+5. **Подключить к серверу** (Serverga ulash) maydonida serverni tanlang yoki **Не подключать сейчас** (Hozir ulamaslik) ni qoldiring.
+6. **Создать** (Yaratish) ni bosing.
 
-![Disklar](../../images/create-block-storages.png)
+![Disk yaratish](../../images/volume-create.png)
 
-### Loyihani tanlash
+> [!NOTE]
+> Diskni snapshotlari bor serverga ulab boʻlmaydi. Server snapshotlarini oʻchiring yoki diskni ulamasdan yarating.
 
-- Disk tegishli boʻladigan loyihani tanlang.
+## Disk bilan amallar
 
-![Loyihani tanlash](../../images/create-block-storages-select-project.png)
+Disk qatoridagi **…** belgisini bosing:
 
-### Joylashuvni tanlash
+![Disk bilan amallar](../../images/volume-menu.png)
 
-- Disk saqlanadigan maʼlumotlar markazini tanlang: **TASHKENT** yoki **FERGANA**.
+- **Подключить** (Ulash) — diskni xuddi shu mintaqadagi serverga ulash.
+- **Изменить размер** (Hajmni oʻzgartirish) — diskni kattalashtirish.
+- **Снапшот** (Snapshot) — disk snapshotini yaratish — **[Disk snapshotlari](../volume-snapshots/create-volume-snapshot.md)** ga qarang.
+- **Удалить** (Oʻchirish) — diskni barcha maʼlumotlari bilan oʻchirish.
 
-![Joylashuvni tanlash](../../images/create-block-storages-location.png)
+### Serverga ulash
 
-### Virtual mashinani tanlash
+Serverni tanlang va **Подключить** (Ulash) ni bosing. Diskni server sahifasidan ham ulash mumkin — **Диски** (Disklar) yorligʻidagi **Подключить диск** (Diskni ulash) tugmasi bilan.
 
-- Disk ulanadigan virtual mashinani tanlang. Diskni faqat mavjud VM uchun yaratish mumkin; agar VM boʻlmasa, **Create Instances** ni bosing.
+![Diskni ulash](../../images/volume-attach.png)
 
-![VM’ni tanlash](../../images/create-block-storages-select-instance.png)
+Ulangandan soʻng diskni OT ichida boʻlish, formatlash va montaj qilish kerak. Masalan, Linux’da:
 
-### Disk hajmini tanlash
+```bash
+lsblk                         # yangi diskni toping, masalan /dev/vdb
+sudo mkfs.ext4 /dev/vdb       # formatlang (diskdagi maʼlumotlar oʻchiriladi)
+sudo mkdir -p /mnt/data
+sudo mount /dev/vdb /mnt/data
+```
 
-- **Select Volumes Size** blokida disk turini (**SSD**, **HDD** yoki **NVMe**) va variantni tanlang. Tayyor hajmni tanlash yoki oʻz hajmingizni GB’da kiritish mumkin.
+Disk qayta yuklashdan keyin ham montaj qilinishi uchun uni `/etc/fstab` ga qoʻshing.
 
-![Disk hajmi](../../images/create-block-storages-select-volume-size.png)
+### Hajmni oʻzgartirish
 
-### Disk nomi
+Yangi hajmni GB’da kiriting va **Изменить размер** (Hajmni oʻzgartirish) ni bosing. Maydon ostida yangi narx koʻrsatiladi.
 
-- **Volumes Name** maydoniga noyob nom kiriting.
+![Hajmni oʻzgartirish](../../images/volume-resize.png)
 
-![Disk nomi](../../images/create-block-storages-name.png)
-
-### Diskni yaratish
-
-- Sahifaning pastki qismida **Billing Cycle** (**Monthly** yoki **Yearly**) ni tanlang va **Price Summary** ni tekshiring.
-- Diskni yaratish uchun **Review & Deploy** tugmasini bosing.
-
-![Diskni yaratish](../../images/create-block-storages-deploy.png)
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz UzCloud’da disklarni yaratishingiz va ularni virtual mashinalarga ulashingiz mumkin. Muayyan VM disklarini uning **VM Settings** yorligʻida ham boshqarish mumkin. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+> [!IMPORTANT]
+> Disk hajmini faqat oshirish mumkin. Oʻzgartirgandan keyin OT ichida boʻlim va fayl tizimini kengaytiring, masalan `sudo resize2fs /dev/vdb`.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Blokli xotira](../compute/vm-settings/block-storage.md)**
-> - **[Disk snapshoti](../volume-snapshots/create-volume-snapshot.md)**
-> - **[VM snapshoti](../vm-snapshots/create-instance-snapshot.md)**
+> - **[Server disklari](../compute/vm-settings/block-storage.md)**
+> - **[Disk snapshotlari](../volume-snapshots/create-volume-snapshot.md)**

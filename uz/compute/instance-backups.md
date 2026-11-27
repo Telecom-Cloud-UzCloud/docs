@@ -19,6 +19,15 @@ Toʻlov soatlik, mintaqaning zaxira nusxalar tarifi boʻyicha (oynada tarif koʻ
 
 **Сделать бэкап** (Zaxira nusxa yaratish) ni bosing, masalan tizimni yangilashdan oldin. Zaxira nusxa bir necha daqiqadan soʻng **Точки восстановления** (Tiklash nuqtalari) blokida paydo boʻladi.
 
+### Zaxira nusxalarni oʻchirish
+
+**Отключить** (Oʻchirish) ni bosing, tasdiqlash uchun server nomini kiriting va **Отключить** (Oʻchirish) ni bosing.
+
+![Zaxira nusxalarni oʻchirish](../../images/backup-disable-dialog.png)
+
+> [!WARNING]
+> Jadval bilan birga u boʻyicha olingan barcha zaxira nusxalar oʻchiriladi — ulardan tiklab boʻlmaydi. Bir martalik zaxira nusxalar taʼsirlanmaydi.
+
 Hisobning barcha zaxira nusxalari va ulardan tiklash — **[Zaxira nusxalar](../backups/create-backups.md)** boʻlimida.
 
 > [!TIP]

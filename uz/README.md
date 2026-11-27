@@ -49,11 +49,11 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 ### Disklar
 
-- [Disk yaratish](volumes/create-volume.md)
+- [Disklar](volumes/create-volume.md)
 
 ### Disk snapshotlari
 
-- [Disk snapshotini yaratish](volume-snapshots/create-volume-snapshot.md)
+- [Disk snapshotlari](volume-snapshots/create-volume-snapshot.md)
 
 ### VM snapshotlari
 

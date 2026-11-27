@@ -9,6 +9,8 @@ The **Диски** (Disks) tab of the server page shows the server's disks: the 
 - **Изменить размер** (Resize) — enlarge the disk.
 - **Перейти ко всем дискам** (Go to all disks) — open the **Диски** (Disks) section.
 
+![Attach a disk to the server](../../../images/vm-disk-attach.png)
+
 For details, see **[Disks](../../volumes/create-volume.md)**.
 
 > [!TIP]

@@ -49,11 +49,11 @@
 
 ### Тома
 
-- [Создание тома](volumes/create-volume.md)
+- [Диски](volumes/create-volume.md)
 
 ### Снимки томов
 
-- [Создание снимка тома](volume-snapshots/create-volume-snapshot.md)
+- [Снапшоты дисков](volume-snapshots/create-volume-snapshot.md)
 
 ### Снимки ВМ
 

@@ -1,62 +1,64 @@
-# Create Volume
+# Disks
 
-## Block Storage Volumes
+**Диски** (Disks) lists the servers' block disks: **system** disks (created with the server, with the OS installed) and **additional** disks (attached to a server to store data).
 
-**Block storage volumes** are additional disks that you attach to virtual machines to get more storage for your data. After attaching a volume, format and mount it inside the VM.
+![Disks](../../images/volume-list.png)
 
----
+The top of the page shows the number of disks, total size and cost. You can filter the list (**Все** — All, **Дополнительные** — Additional, **Системные** — System) and search for a disk by name.
 
-### Creating a Volume
+## Create a Disk
 
-- From the left-hand menu, click **Volumes**. The page shows all volumes with their status (**Attached** or **Detached**), the instance, location, project, storage type and size.
-- Click **+ Create New**. The **Create Volumes** page opens.
+1. Click **Добавить диск** (Add disk).
+2. Enter the **Название диска** (Disk name) — at least 5 characters.
+3. Select the data center region.
+4. Select the **Тариф** (Plan): **HDD Storage**, **SSD Storage** or **NVMe**.
+5. In **Подключить к серверу** (Attach to server), select a server or leave **Не подключать сейчас** (Don't attach now).
+6. Click **Создать** (Create).
 
-![Volumes](../../images/create-block-storages.png)
+![Create a disk](../../images/volume-create.png)
 
-### Choose a Project
+> [!NOTE]
+> A disk can't be attached to a server that has snapshots. Delete the server's snapshots or create the disk without attaching it.
 
-- Select the project to which the volume will belong.
+## Disk Actions
 
-![Choose Project](../../images/create-block-storages-select-project.png)
+Click the **…** icon in the disk row:
 
-### Choose a Location
+![Disk actions](../../images/volume-menu.png)
 
-- Select the data center where the volume will be stored: **TASHKENT** or **FERGANA**.
+- **Подключить** (Attach) — attach the disk to a server in the same region.
+- **Изменить размер** (Resize) — enlarge the disk.
+- **Снапшот** (Snapshot) — take a disk snapshot — see **[Disk Snapshots](../volume-snapshots/create-volume-snapshot.md)**.
+- **Удалить** (Delete) — delete the disk with all its data.
 
-![Choose Location](../../images/create-block-storages-location.png)
+### Attach to a Server
 
-### Choose an Instance
+Select a server and click **Подключить** (Attach). You can also attach a disk from the server page — with **Подключить диск** (Attach disk) on the **Диски** (Disks) tab.
 
-- Select the virtual machine to which the volume will be attached. A volume can be created only for an existing instance; if you don't have one, click **Create Instances**.
+![Attach a disk](../../images/volume-attach.png)
 
-![Choose Instance](../../images/create-block-storages-select-instance.png)
+After attaching, partition, format and mount the disk inside the OS. For example, in Linux:
 
-### Choose the Volume Size
+```bash
+lsblk                         # find the new disk, for example /dev/vdb
+sudo mkfs.ext4 /dev/vdb       # format it (data on the disk is erased)
+sudo mkdir -p /mnt/data
+sudo mount /dev/vdb /mnt/data
+```
 
-- In **Select Volumes Size**, select the disk type (**SSD**, **HDD** or **NVMe**) and an offering. You can choose a preset size or enter your own size in GB.
+To mount the disk after a reboot, add it to `/etc/fstab`.
 
-![Volume Size](../../images/create-block-storages-select-volume-size.png)
+### Resize
 
-### Choose a Name
+Enter the new size in GB and click **Изменить размер** (Resize). The new cost is shown below the field.
 
-- Enter a unique **Volumes Name**.
+![Resize](../../images/volume-resize.png)
 
-![Volume Name](../../images/create-block-storages-name.png)
-
-### Create the Volume
-
-- At the bottom of the page, choose the **Billing Cycle** (**Monthly** or **Yearly**) and check the **Price Summary**.
-- Click **Review & Deploy** to create the volume.
-
-![Create Volume](../../images/create-block-storages-deploy.png)
-
-### Conclusion
-
-By following this guide, you can create volumes in UzCloud and attach them to your virtual machines. You can also manage the volumes of an instance on the **VM Settings** tab of the instance. For further assistance, refer to the UzCloud documentation or reach out to support.
+> [!IMPORTANT]
+> A disk can only be enlarged. After resizing, extend the partition and file system inside the OS, for example `sudo resize2fs /dev/vdb`.
 
 > [!TIP]
 > **See also:**
 >
-> - **[Block Storage](../compute/vm-settings/block-storage.md)**
-> - **[Volume Snapshot](../volume-snapshots/create-volume-snapshot.md)**
-> - **[VM Snapshot](../vm-snapshots/create-instance-snapshot.md)**
+> - **[Server Disks](../compute/vm-settings/block-storage.md)**
+> - **[Disk Snapshots](../volume-snapshots/create-volume-snapshot.md)**
