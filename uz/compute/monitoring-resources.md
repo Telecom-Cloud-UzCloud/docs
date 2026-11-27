@@ -1,43 +1,22 @@
 # Resurslar monitoringi
 
-## UzCloud’da resurslar monitoringi
+Server yuklamasi grafiklari uning sahifasidagi **Мониторинг** (Monitoring) yorligʻida mavjud.
 
-UzCloud har bir virtual mashinaning resurslardan foydalanishini grafiklar yordamida kuzatish imkonini beradi. Ular yordamida unumdorlikni baholash, tor joylarni topish va resurslarni rejalashtirish mumkin.
+![Server monitoringi](../../images/vm-tab-monitoring.png)
 
-- **Instances** sahifasida **Virtual Machine Overview** sahifasini ochish uchun VM nomini bosing.
-- **Usage Graphics** yorligʻiga oʻting.
-- Har bir grafik uchun uning yuqori oʻng burchagidagi ochiluvchi roʻyxatda davrni tanlang: **Last 24 Hours**, **Last 12 Hours**, **Last 6 Hours** yoki **Last 1 Hour**.
+Yorliqda oxirgi bir sutka uchun grafiklar koʻrsatiladi:
 
-### CPU yuklamasi
+- **CPU, %** — protsessor yuklamasi;
+- **Память, %** (Xotira) — operativ xotiradan foydalanish;
+- **Диск, KB/s** (Disk) — diskdan oʻqish va diskka yozish tezligi;
+- **Сеть, KB/s** (Tarmoq) — kiruvchi va chiquvchi tarmoq trafigi.
 
-**CPU Usage** grafigi tanlangan davrdagi protsessor yuklamasini koʻrsatadi. U yordamida yuklama choʻqqilarini aniqlash va VM’ga kuchliroq reja kerakligini hal qilish mumkin.
+Oʻngdagi almashtirgich koʻrinishni oʻzgartiradi: plitkalar yoki roʻyxat.
 
-![CPU yuklamasi](../../images/vm-usage-cpu.png)
+Barcha serverlarning umumiy yuklamasi **[Monitoring](../monitoring/monitoring.md)** boʻlimida jamlangan.
 
-### Diskdan oʻqish va diskka yozish
-
-**Disk Read Write** grafigi diskdan oʻqilgan va diskka yozilgan maʼlumotlar hajmini koʻrsatadi. U disk unumdorligini tahlil qilish va xotiradagi tor joylarni topishga yordam beradi.
-
-![Diskdan oʻqish va diskka yozish](../../images/vm-usage-disk.png)
-
-### Xotiradan foydalanish
-
-**Memory Usage** grafigi foydalanilayotgan xotirani ajratilgan xotira bilan taqqoslab koʻrsatadi. U yordamida xotira isteʼmolini kuzatish va ehtimoliy xotira sizib chiqishlarini payqash mumkin.
-
-![Xotiradan foydalanish](../../images/vm-usage-memory.png)
-
-### Tarmoq trafigi
-
-**Network Traffic** grafigi tarmoq orqali uzatilgan maʼlumotlar hajmini koʻrsatadi. Undan tarmoq yuklamasini kuzatish, trafik qonuniyatlarini aniqlash va tarmoq muammolarini tashxislash uchun foydalaning.
-
-![Tarmoq trafigi](../../images/vm-usage-network.png)
-
-### Disk kiritish-chiqarish amallari
-
-**Disk IO Read Write** grafigi diskning kiritish-chiqarish amallari sonini koʻrsatadi: oʻqish, yozish va umumiy soni.
-
-![Disk kiritish-chiqarish amallari](../../images/vm-usage-disk-io.png)
-
-### Xulosa
-
-Ushbu grafiklar yordamida siz virtual mashinalar unumdorligini real vaqtda kuzatishingiz, muammolarni oldindan bartaraf etishingiz va resurslardan foydalanishni optimallashtirishingiz mumkin. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Virtual mashina sahifasi](instance-overview.md)**
+> - **[Tarifni oʻzgartirish](vm-settings/change-plan.md)**

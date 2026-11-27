@@ -1,22 +1,15 @@
 # Reset Password
 
-## Reset VM Password
+If the root password is lost, the cloud can generate a new one.
 
-If you have lost the password of your virtual machine, you can reset it.
+1. On the server page, open the **Управление** (Manage) tab.
+2. In **Пароль root** (Root password), click **Сбросить пароль** (Reset password) and confirm.
 
----
+![Manage tab](../../../images/vm-tab-manage-1.png)
 
-- On the **VM Settings** tab, select **Reset Password**.
-- Click **Reset Password**.
-- The new password is shown in the **Provisioning Password** field on the **Overview** tab.
-
-> [!WARNING]
-> The instance will be rebooted to reset the password. Save any ongoing work before the reboot.
-
-![Reset Password](../../../images/vm-settings-reset-password.png)
+The new password appears on the **Обзор** (Overview) tab, in **Доступ к серверу** (Server access).
 
 > [!TIP]
 > **See also:**
 >
-> - **[Instance Overview](../instance-overview.md)**
-> - **[SSH Keys](ssh-keys.md)**
+> - **[Server Management](settings.md)**

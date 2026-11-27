@@ -1,121 +1,100 @@
-# Virtual mashina
+# Virtual mashina yaratish
 
-## UzCloud’da virtual mashinalar
+**Virtual mashina** (server) — oʻz protsessori, xotirasi va diskiga ega bulutli kompyuter. Unda saytlar, ilovalar, maʼlumotlar bazalari va boshqa xizmatlarni ishga tushirish mumkin.
 
-**Virtual mashina** (Compute Instance) — bu bulutdagi virtual server boʻlib, u jismoniy kompyuter kabi ishlaydi. Uning oʻz protsessori, xotirasi va disk maydoni bor, shuning uchun unga dasturlar oʻrnatish, ilovalarni ishga tushirish yoki veb-saytlarni joylashtirish mumkin. Server muhitini toʻliq oʻzingiz boshqarasiz va kerak boʻlganda serverlarni tezda ishga tushirib, masshtablashingiz mumkin.
-
----
-
-### UzCloud’da virtual mashina yaratish
-
-- Chap menyuda **Instances** ni bosing. Sahifada barcha virtual mashinalaringiz koʻrsatiladi: holati, joylashuvi, loyihasi, operatsion tizimi, IP manzili va konfiguratsiyasi.
-- Yuqori oʻng burchakdagi **+ Create New** tugmasini bosing. **Create a Server** sahifasi ochiladi.
-
-![Instances sahifasi](../../images/select-instance.png)
-
-### Loyihani tanlash
-
-- Resurslarni qulay tartibga solish va boshqarish uchun serverni loyihalaringizdan biriga biriktiring.
-
-![Loyihani tanlash](../../images/create-instance-choose-project.png)
-
-### Joylashuvni tanlash
-
-- Server joylashadigan maʼlumotlar markazini tanlang: **TASHKENT** yoki **FERGANA**.
-
-![Joylashuvni tanlash](../../images/create-instance-location.png)
-
-### Obrazni tanlash
-
-- Serverga oʻrnatiladigan operatsion tizim yoki ilovani tanlang. Obrazlar yorliqlar boʻyicha guruhlangan:
-  - **Linux** — Ubuntu, CentOS, Debian, Rocky Linux, AlmaLinux, SUSE va boshqa distributivlar, shuningdek tarmoq va telefoniya obrazlari (masalan, MikroTik CHR, OPNsense, FreePBX).
-  - **Windows** — Windows Server 2019, 2022 va 2025.
-  - **Marketplace Apps** — tayyor ilovalar toʻplamlari, masalan WordPress, GitLab Runner, Zabbix, Prometheus-Grafana, n8n, Jitsi Meet.
-- Obraz kartochkasidagi ochiluvchi roʻyxatdan versiyani tanlang.
-
-![Obrazni tanlash](../../images/create-instance-choose-images.png)
-
-### Tarif rejasini tanlash
-
-- **Compute Offering** blokida kerakli vCPU soni va xotira hajmiga qarab reja tanlang. Rejalar **General Compute** va **GPU Compute** yorliqlari boʻyicha guruhlangan; har biri uchun oylik va soatlik narx koʻrsatilgan.
-- Oʻz konfiguratsiyangizni belgilash uchun **Custom Plan** qatorida vCPU soni va xotira hajmini kiriting.
-
-![Rejani tanlash](../../images/create-instance-choose-plan.png)
-
-### Tizim diskini tanlash
-
-- **OS Disk Offering** blokida disk turini (**SSD**, **HDD** yoki **NVMe**) va disk variantini tanlang. Tayyor hajmni tanlash yoki oʻz hajmingizni GB’da kiritish mumkin.
-
-![Tizim diski](../../images/create-instance-os-disk.png)
-
-### Tarmoqni tanlash
-
-- **Isolated Network** — tanlangan joylashuvda server uchun yangi izolyatsiya qilingan tarmoq yaratadi.
-- **VPC Network** — trafik marshrutlash, VPN shlyuzi va site-to-site VPN ulanishlari ustidan toʻliq nazoratga ega yangi VPC yaratadi.
-- Serverni mavjud tarmoqqa ulash uchun uni quyidagi roʻyxatdan tanlang. Umumiy tarmoqlardagi (masalan, **Internet**) IP manzillar uchun qoʻshimcha toʻlov olinadi.
-
-![Tarmoqni tanlash](../../images/create-instance-choose-network.png)
-
-- **Public IP Address** blokida serverga internetdan kirish uchun ommaviy IPv4 manzil kerakligini belgilang (standart holatda yoqilgan).
-
-![Ommaviy IP’ni yoqish](../../images/create-instance-enable-public-ip.png)
-
-### Affinity guruhlari (ixtiyoriy)
-
-- VM’larning gipervizor xostlarida joylashtirilishini boshqarish uchun affinity guruhini tanlang yoki **+ Create Affinity Groups** orqali yangisini yarating.
-
-![Affinity guruhlari](../../images/select-ag.png)
-
-### Server sozlamalari
-
-- Serverga SSH kalit orqali ulanish uchun **Add SSH Key To Your Instance** yonidagi **Add now** ni bosing.
-- **Eslatma**: baʼzi OT obrazlari, masalan Arch Linux uchun SSH kalit majburiy, chunki parol orqali kirish qoʻllab-quvvatlanmaydi.
-
-![SSH kalit qoʻshish](../../images/create-instance-add-ssh.png)
-
-- Mavjud kalitlardan birini tanlang yoki nom kiriting va ommaviy kalitni joylashtiring (`ssh-rsa` yoki `ssh-ed25519` bilan boshlanadi), soʻng **Add SSH Key** tugmasini bosing. Hech qachon maxfiy kalitni yuklamang.
-
-![SSH kalit maʼlumotlari](../../images/kb-10.png)
-
-- Server birinchi marta ishga tushganda buyruqlar avtomatik bajarilishi uchun **Add Startup Script to your instance** yonidagi **Add now** ni bosing, skriptni kiriting va **Add Startup Script** tugmasini bosing.
-
-![Ishga tushirish skriptini qoʻshish](../../images/create-instance-add-startup-script.png)
-
-### Kengaytirilgan sozlamalar (ixtiyoriy)
-
-- Qoʻshimcha parametrlarni sozlash uchun **Advanced Mode** ni yoqing:
-  - **Boot Mode** — Legacy yoki Secure boot.
-  - **Boot Type** — UEFI yoki BIOS.
-  - **Dynamic Scaling Enable** — server resurslarini uni toʻxtatmasdan oʻzgartirish imkonini beradi.
-
-![Kengaytirilgan rejim](../../images/create-instance-advance-mode.png)
-
-- **Select Addons** blokida serverga qoʻshimcha xizmatlarni ulash mumkin, masalan **Antivirus**.
-
-![Qoʻshimcha xizmatlar](../../images/create-instance-addons.png)
-
-### Server nomi
-
-- **Server Name** (server nomi) va **Server Hostname** (xost nomi) avtomatik belgilanadi. Serverni boshqaruv panelida oson topish uchun ularni oʻzgartiring.
-
-![Server xost nomi](../../images/create-instance-server-hostname.png)
-
-### Tekshirish va joylashtirish
-
-- Sahifaning pastki qismida **Billing Cycle** (toʻlov davri) ni tanlang: **Monthly** (oylik) yoki **Yearly** (yillik). **Price Summary** da tanlangan konfiguratsiya narxi koʻrsatiladi.
-- Konfiguratsiyani tekshiring va virtual mashinani yaratish uchun **Review & Deploy** tugmasini bosing.
-
-![Tekshirish va joylashtirish](../../images/create-instance-depoly.png)
+> [!NOTE]
+> Ushbu hujjatlardagi skrinshotlar va tugmalar nomlari konsolning rus tilidagi interfeysi uchun berilgan. Qavs ichida tarjimasi keltirilgan.
 
 ---
 
-### Xulosa
+### Yaratish shaklini oching
 
-UzCloud’da virtual mashina yaratish — kerakli moslashuvchanlik va masshtablanuvchanlikni taʼminlaydigan oddiy jarayon. Resurslardan samarali foydalanish uchun sozlamalarni muntazam koʻrib chiqing va optimallashtiring. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+- Chap menyuning **Вычисления** (Hisoblash) boʻlimida **Виртуальные машины** (Virtual mashinalar) ni tanlang.
+- **Создать новую** (Yangi yaratish) tugmasini bosing. Serverni **Дашборд** (Boshqaruv paneli) dan **Создать виртуальную машину** tugmasi bilan ham yaratish mumkin.
+
+![Virtual mashinalar roʻyxati](../../images/vm-list.png)
+
+Shakl bir nechta blokdan iborat. Oʻngdagi **Ваш заказ** (Buyurtmangiz) blokida tanlangan konfiguratsiya narxi darhol qayta hisoblanadi.
+
+### Mintaqa va loyiha
+
+- Server ishlaydigan mintaqani tanlang: **TASHKENT** yoki **FERGANA**.
+- **Назначение проекта** (Loyiha) maydonida loyihani tanlang yoki **Новый проект** (Yangi loyiha) tugmasi bilan yangisini yarating.
+
+![Mintaqa va loyiha](../../images/vm-create-region.png)
+
+### Obraz
+
+- Yorliqni tanlang: **Дистрибутивы** (Linux distributivlari), **Windows** yoki **Приложения** (oldindan oʻrnatilgan dasturli obrazlar).
+- Operatsion tizim va uning versiyasini tanlang.
+
+![Obraz](../../images/vm-create-image.png)
+
+### Tarif
+
+- Kerakli vCPU soni va xotira hajmiga ega tarifni tanlang. Har bir tarif uchun oylik va soatlik narx koʻrsatilgan.
+- Tariflar **CPU** va **GPU** yorliqlari hamda turlar boʻyicha guruhlangan: **Общего назначения** (umumiy maqsadli), **CPU-оптимизированные** (CPU uchun optimallashtirilgan), **С большим объемом памяти** (katta xotirali). Barcha tariflarni koʻrish uchun **Показать все** (Hammasini koʻrsatish) ni bosing.
+- Oʻz vCPU soni va xotira hajmini belgilash uchun **Свой** (Oʻzingizniki) yorligʻini tanlang.
+
+![Tarif](../../images/vm-create-plan.png)
+
+### Disk
+
+- Tizim diski turini tanlang: **SSD Storage**, **HDD Storage** yoki **NVMe**.
+- **Объем диска** (disk hajmi) ni 10 dan 500 GB gacha belgilang. Disk xotira tarifi boʻyicha toʻlanadi va umumiy narxga kiradi.
+
+![Disk](../../images/vm-create-disk.png)
+
+### Tarmoq
+
+Server ulanadigan tarmoqni tanlang:
+
+- **Изолированная сеть** (Izolyatsiya qilingan tarmoq) — virtual routerga ega yangi izolyatsiya qilingan tarmoq yaratiladi.
+- **VPC** — server bilan birga bitta quyi tarmoqli (tier) yangi VPC yaratiladi.
+- **Существующая сеть** (Mavjud tarmoq) — server **Сети** (Tarmoqlar) boʻlimida avval yaratilgan tarmoqqa ulanadi.
+- **Публичная сеть** (Ommaviy tarmoq) — server izolyatsiya qilingan tarmoqsiz darhol Internet-TAS tarmogʻida ommaviy IP oladi.
+
+Qoʻshimcha parametrlar:
+
+- **Задать свой диапазон адресов (CIDR)** — oʻz manzillar oraligʻingizni belgilash; standart holatda manzillar avtomatik beriladi.
+- **Публичный IP-адрес** (Ommaviy IP manzil) — server internetdan ochiq boʻlishi kerak boʻlsa, yoqing. Ommaviy IP boʻlmasa, server faqat oʻz tarmogʻidan ochiq boʻladi va internetga NAT orqali chiqadi. IP’ni keyinroq ham ulash mumkin.
+
+![Tarmoq](../../images/vm-create-network.png)
+
+### SSH kalit
+
+- **Вход по паролю** (Parol orqali kirish) — root paroli avtomatik yaratiladi va server sahifasida koʻrsatiladi.
+- **Добавить новый ключ** (Yangi kalit qoʻshish) — ommaviy SSH kalitni kiriting. U **SSH ключи** (SSH kalitlar) boʻlimida saqlanadi va serverga qoʻshiladi. Bu xavfsizroq variant — **[SSH himoyasi](../security/ssh-hardening.md)** ga qarang.
+
+![SSH kalit](../../images/vm-create-ssh.png)
+
+### Skript va qoʻshimcha parametrlar
+
+- **Скрипт при первом запуске (bash)** — server birinchi marta yuklanganda root sifatida bajariladigan ixtiyoriy skript (cloud-init): paketlarni oʻrnatish, foydalanuvchilar va xizmatlarni sozlash.
+- **Дополнительно** (Qoʻshimcha) — ixtiyoriy parametrlar:
+  - **Группы соседства (affinity)** — guruh serverlari jismoniy xostlarda qanday joylashtiriladi: birga yoki alohida. **[Affinity guruhlari](../affinity-groups/create-affinity-groups.md)** ga qarang.
+  - **Расширенный режим** (Kengaytirilgan rejim) — yuklash turi (UEFI yoki BIOS), yuklash rejimi (Legacy yoki Secure) va **Динамическое масштабирование** (dinamik masshtablash: obraz qoʻllab-quvvatlasa, vCPU va RAM’ni qayta yuklamasdan oʻzgartirish). Yuklash parametrlarini faqat obraz talab qilsa oʻzgartiring.
+
+![Qoʻshimcha parametrlar](../../images/vm-create-advanced.png)
+
+### Nom va toʻlov
+
+- **Имя сервера** (server nomi) va **Имя хоста (Hostname)** ni kiriting.
+- **Период оплаты** (toʻlov davri) ni tanlang: **Почасовая** (soatlik), **Помесячная** (oylik) yoki **Поквартальная** (choraklik).
+
+![Nom va toʻlov](../../images/vm-create-name.png)
+
+### Serverni yarating
+
+**Ваш заказ** (Buyurtmangiz) blokida konfiguratsiya va narxni tekshiring va **Создать сервер** (Server yaratish) tugmasini bosing.
+
+![Buyurtmangiz](../../images/vm-create-summary.png)
+
+Server roʻyxatda **Запуск…** (Ishga tushirilmoqda) holati bilan paydo boʻladi. Bir necha daqiqadan soʻng holat **Работает** (Ishlamoqda) ga oʻzgaradi va serverdan foydalanish mumkin boʻladi.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Virtual mashina sharhi](instance-overview.md)**
-> - **[VM zaxira nusxalari](instance-backups.md)**
-> - **[VM faoliyat jurnali](vm-activity-logs.md)**
+> - **[Virtual mashina sahifasi](instance-overview.md)**
+> - **[SSH orqali ulanish](connect-with-ssh.md)**
+> - **[Xavfsizlik boʻyicha nazorat roʻyxati](../security/security-checklist.md)**

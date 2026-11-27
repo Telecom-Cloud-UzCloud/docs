@@ -1,23 +1,27 @@
 # Firewall
 
-## Firewall Configuration
+Firewall rules are set for each public IP address of the server and define which inbound traffic is allowed. Everything not allowed by the rules is blocked.
 
-Firewall rules define which incoming traffic is allowed to reach your virtual machine: from which IP addresses, to which ports, and over which protocols. For example, you can allow only SSH (port 22) and web traffic (ports 80/443).
+On the server page, open the **Управление** (Manage) tab and scroll to **Файрвол** (Firewall). Each public IP has a rule table: **Источник (CIDR)** (Source), **Протокол** (Protocol) and **Порты** (Ports). To delete a rule, click the trash icon.
 
----
+![Server firewall](../../../images/vm-tab-manage-2.png)
 
-- On the **VM Settings** tab, select **Firewall**. The list shows the public IP addresses of the VM and their networks.
-- Click **Manage** next to the IP address. The public IP address page opens on the **Firewall** tab, where you can add and remove rules.
+> [!IMPORTANT]
+> By default, a new server has SSH (TCP and UDP, port 22) and ICMP open to all addresses (`0.0.0.0/0`). Restrict SSH to your IP addresses — see **[Network Access](../../security/network-access.md)**.
 
-![Firewall Configuration Settings](../../../images/vm-firewall.png)
+### Add a Rule
 
----
+1. Click **Добавить правило** (Add rule).
+2. Select the **Протокол** (protocol): **TCP**, **UDP** or **ICMP**.
+3. In **Источник (CIDR)** (Source), specify where traffic is allowed from: `0.0.0.0/0` means anywhere; separate several networks with commas.
+4. Set the port range (**Порт с** … **по** — from … to) and click **Добавить правило** (Add rule).
 
-### Conclusion
+![Add a rule](../../../images/vm-firewall-add.png)
 
-Proper firewall configuration minimizes the attack surface. Regularly review your rules and open only the ports you need.
+Rules for all public IPs of the account are in **Сети** (Networks), on the **Файрвол** (Firewall) tab.
 
 > [!TIP]
 > **See also:**
 >
-> - **[Public IP Address](../../networks/public-ip-address.md)**
+> - **[Server Management](settings.md)**
+> - **[Connect With RDP](../connect-with-rdp.md)**

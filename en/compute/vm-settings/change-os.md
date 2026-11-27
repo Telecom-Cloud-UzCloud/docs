@@ -1,27 +1,17 @@
-# Change OS
+# Change Operating System
 
-## Change Operating System
+You can reinstall the server from another image of the same OS family.
 
-This setting allows you to reinstall the operating system of your virtual machine or switch to another one.
+1. On the server page, open the **Управление** (Manage) tab.
+2. In **Операционная система** (Operating system), click **Изменить** (Change).
+3. Select the **Дистрибутивы** (Distributions) or **Приложения** (Applications) tab, then the image and version, and click **Сменить ОС** (Change OS).
 
----
-
-- On the **VM Settings** tab, select **Change OS**. The current OS and the date of the last change are shown at the top.
-- In **Select Template**, select the OS and its version, then click **Change OS**.
+![Change OS](../../../images/vm-change-os.png)
 
 > [!WARNING]
-> Changing the operating system will wipe all data on the server. Delete snapshots and backups before changing the OS.
-
-![Change OS Settings](../../../images/vm-settings-change-os.png)
-
----
-
-### Conclusion
-
-Changing the OS lets you start fresh with a clean environment. Always back up important data before proceeding.
+> All data on the system disk is deleted permanently. Before reinstalling, take a **[snapshot](../../vm-snapshots/create-instance-snapshot.md)** or a **[backup](../instance-backups.md)**.
 
 > [!TIP]
 > **See also:**
 >
-> - **[Create Template](../../templates/create-templates.md)**
-> - **[Import ISO](../../iso/import-iso.md)**
+> - **[Server Management](settings.md)**

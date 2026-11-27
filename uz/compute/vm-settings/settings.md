@@ -1,18 +1,20 @@
-# VM parametrlari
+# Serverni boshqarish
 
-## VM’ning kengaytirilgan parametrlari
+Server konfiguratsiyasi uning sahifasidagi **Управление** (Boshqaruv) yorligʻida oʻzgartiriladi. Amallarni bulut fonda bajaradi: ular tugagach, server holati yangilanadi.
 
-**Settings** boʻlimi virtual mashinaning kengaytirilgan konfiguratsiya parametrlarini koʻrsatadi: kirish, uskunaning ishlashi, xotira va mehmon OT parametrlari (masalan, `guest.cpu.mode` yoki `rootDiskController`).
+![«Управление» yorligʻi](../../../images/vm-tab-manage-1.png)
 
----
+Yorliqda quyidagi bloklar jamlangan:
 
-- **VM Settings** yorligʻida **Settings** ni tanlang.
-- Bu yerda joriy parametrlarni koʻrish, qoʻllab-quvvatlanadiganlarini qoʻshish, sozlanadiganlarini oʻzgartirish yoki oʻchirish va oʻzgarishlarni saqlash mumkin.
+- **[Тариф и ресурсы](change-plan.md)** (Tarif va resurslar) — vCPU va RAM’ni oshirish.
+- **[Операционная система](change-os.md)** (Operatsion tizim) — serverni boshqa obrazdan qayta oʻrnatish.
+- **[Имя хоста](change-hostname.md)** (Xost nomi) — OT ichida va tarmoqdagi server nomi.
+- **[Пароль root](reset-password.md)** (Root paroli) — yangi parol yaratish.
+- **[Скрипт запуска](change-startup-script.md)** (Ishga tushirish skripti) — cloud-init (user data).
+- **[SSH-ключи](ssh-keys.md)** (SSH kalitlar) — serverga kalit qoʻshish.
+- **[Файрвол](firewall.md)** (Xavfsizlik devori) — server ommaviy IP’lari uchun kiruvchi trafik qoidalari.
 
-> [!NOTE]
-> Parametrlarning bir qismi platforma tomonidan avtomatik boshqariladi va faqat oʻqish uchun mavjud. Parametrlarni oʻzgartirish uchun avval virtual mashinani toʻxtating.
-
-![VM parametrlari](../../../images/vm-settings-advanced.png)
-
-> [!WARNING]
-> Ushbu parametrlarni faqat ularning vazifasini tushunsangiz oʻzgartiring: notoʻgʻri qiymatlar VM’ning ishga tushishiga xalaqit berishi mumkin.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Virtual mashina sahifasi](../instance-overview.md)**

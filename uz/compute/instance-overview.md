@@ -1,72 +1,41 @@
-# Virtual mashina sharhi
+# Virtual mashina sahifasi
 
-## UzCloud’da virtual mashina sharhi
+### Serverlar roʻyxati
 
-**Virtual Machine Overview** sahifasida virtual mashina (VM) haqida batafsil maʼlumot va uni boshqarish uchun tezkor amallar jamlangan.
+**Вычисления → Виртуальные машины** (Hisoblash → Virtual mashinalar) boʻlimida barcha serverlaringiz koʻrsatiladi. Server kartochkasida mintaqa, IP manzil, vCPU, RAM va disk joriy yuklamasi bilan, narx va holat koʻrsatilgan.
 
----
+- Kerakli serverni topish uchun **Поиск** (Qidiruv), mintaqalar filtri va saralashdan foydalaning. Oʻngdagi almashtirgich koʻrinishni oʻzgartiradi: kartochkalar yoki roʻyxat.
+- Kartochkadagi tishli gʻildirak tugmasi tezkor amallarni ochadi: **Остановить** (Toʻxtatish), **Перезагрузить** (Qayta yuklash), **Консоль** (Konsol), **Характеристики** (Xususiyatlar), **Снапшоты** (Snapshotlar), **Бэкапы** (Zaxira nusxalar) va **Удалить** (Oʻchirish).
 
-### VM’lar roʻyxatidagi tezkor amallar
+![Tezkor amallar](../../images/vm-card-menu.png)
 
-- **Instances** sahifasida tezkor amallarni ochish uchun VM kartochkasidagi uch nuqtali tugmani bosing: konsolga kirish, toʻxtatish, qayta ishga tushirish va oʻchirish.
+### Server sahifasi
 
-![Tezkor amallar](../../images/instance-cloudstack.png)
+Server sahifasini ochish uchun uning nomini bosing. Sarlavhada holat, obraz va mintaqa hamda **Остановить** (Toʻxtatish), **Перезагрузить** (Qayta yuklash), **Удалить** (Oʻchirish) va **Открыть консоль** (Konsolni ochish) tugmalari koʻrsatilgan.
 
-### Amal tugmalari
+![Server sahifasi](../../images/vm-overview.png)
 
-- **Virtual Machine Overview** sahifasini ochish uchun VM nomini bosing. Amal tugmalari holat satrining oʻng tomonida joylashgan.
+Chap tomonda yorliqlar joylashgan:
 
-![Amal tugmalari](../../images/instance-overview-action-buttons.png)
+- **Обзор** (Sharh) — CPU va xotira yuklamasi, narx, xususiyatlar va kirish maʼlumotlari (quyida tavsiflangan).
+- **[Мониторинг](monitoring-resources.md)** (Monitoring) — bir sutkalik yuklama grafiklari.
+- **[Диски](vm-settings/block-storage.md)** (Disklar) — server disklari.
+- **[Сеть](vm-settings/networks.md)** (Tarmoq) — tarmoq interfeyslari va ommaviy IP’lar.
+- **[Снапшоты](../vm-snapshots/create-instance-snapshot.md)** (Snapshotlar) — server snapshotlari.
+- **[Бэкапы](instance-backups.md)** (Zaxira nusxalar) — jadval boʻyicha va bir martalik zaxira nusxalar.
+- **[Управление](vm-settings/settings.md)** (Boshqaruv) — tarif, OT, xost nomi, parol, SSH kalitlar va xavfsizlik devori.
+- **[Активность](vm-activity-logs.md)** (Faollik) — server hodisalari jurnali.
 
-- **Refresh** — VM holati va sahifadagi maʼlumotlarni yangilaydi.
-- **Console Access** — VM bilan bevosita ishlash uchun veb-konsolni ochadi.
-- **VM Volumes Snapshots** — VM disklarining snapshotlarini koʻrsatadi va yangisini olish imkonini beradi.
-- **VM Snapshot** — butun VM’ning snapshotini oladi.
-- **Stop** — virtual mashinani oʻchiradi (VM toʻxtatilgan boʻlsa, tugma uni ishga tushiradi).
-- **Reboot** — VM’ni qayta ishga tushiradi.
-- **Attach ISO To This Virtual Machine** — tizimni oʻrnatish yoki tiklash uchun VM’ga ISO obrazni ulaydi.
-- **Delete** — VM’ni butunlay oʻchirib tashlaydi.
+### «Обзор» yorligʻi
 
-Sahifada quyidagi yorliqlar ham bor: **Overview**, **Usage Graphics**, **VM Settings**, **VM Snapshot**, **Schedules**, **Backups**, **Addons** va **Activity logs**.
-
-### Virtual mashina haqida maʼlumot
-
-![VM haqida maʼlumot](../../images/instance-overview-info.png)
-
-- **VM nomi** va **Created on** — virtual mashina nomi, yaratilgan sana va vaqt. Nom yonidagi strelka yordamida VM’lar oʻrtasida almashish mumkin.
-- **Status** — VM’ning joriy holati (masalan, Running).
-
-### Virtual mashina tafsilotlari
-
-![VM tafsilotlari](../../images/instance-overview-details.png)
-
-- **Joylashuv** — VM joylashgan maʼlumotlar markazi.
-- **Operatsion tizim** — VM’ga oʻrnatilgan OT.
-- **All Time Consumption** — VM yaratilgandan beri isteʼmolning umumiy qiymati.
-- **Label** — VM nomi.
-- **CPU**, **RAM** va **SSD** — vCore soni, xotira hajmi va disk hajmi.
-- **Public IP** va **Private IP Address** — ommaviy va ichki IP manzillar (ularni nusxalash belgisi yordamida nusxalash mumkin).
-- **SSH Port** — SSH orqali ulanish porti.
-- **network 1**, **network 2**… — VM ulangan tarmoqlar.
-- **Username** va **Provisioning Password** — standart kirish maʼlumotlari. Parolni koʻrsatish uchun koʻz belgisini bosing.
-- **Affinity Groups** — VM’ning affinity guruhi (agar belgilangan boʻlsa).
-- **Tag** — resurslarni tartibga solish uchun teglar. Teg qoʻshish uchun **+ Add Tag** ni bosing, kalit va qiymatni kiriting va saqlang.
-
-### Resurslardan foydalanish
-
-![Resurslardan foydalanish](../../images/instance-overview-resource-details.png)
-
-- **Disk Size** va **Disk Backups** — disk hajmi va disk zaxira nusxalari soni.
-- **Network Traffic** — tanlangan davrdagi yuborilgan va qabul qilingan trafik (standart holatda — oxirgi bir soat).
-- **CPU** va **RAM** — protsessor va xotiraning joriy yuklamasi foizda.
-
-### Xulosa
-
-**Virtual Machine Overview** sahifasi VM konfiguratsiyasi haqida toʻliq tasavvur beradi va uning holatini tezkor boshqarish imkonini beradi. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+- **Загрузка CPU** (CPU yuklamasi) va **Память** (Xotira) — serverning joriy yuklamasi.
+- **Период оплаты** (Toʻlov davri) — serverning oylik va soatlik narxi.
+- **Характеристики** (Xususiyatlar) — vCPU, RAM, disk, mintaqa, ommaviy va ichki IP, xost nomi, obraz, loyiha va yuklash turi.
+- **Доступ к серверу** (Serverga kirish) — kirish uchun **Логин** (login) va **Пароль** (parol). Parolni koʻrsatish uchun koʻz belgisini, nusxalash uchun nusxalash belgisini bosing.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Virtual mashina](compute-instance.md)**
+> - **[Virtual mashina yaratish](compute-instance.md)**
 > - **[Resurslar monitoringi](monitoring-resources.md)**
 > - **[Konsolga kirish](console-access.md)**

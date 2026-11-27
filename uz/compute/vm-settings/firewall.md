@@ -1,23 +1,27 @@
-# Tarmoqlararo ekran
+# Xavfsizlik devori
 
-## Tarmoqlararo ekranni sozlash
+Xavfsizlik devori qoidalari serverning har bir ommaviy IP manzili uchun belgilanadi va qaysi kiruvchi trafik oʻtkazilishini aniqlaydi. Qoidalar ruxsat bermagan hamma narsa bloklanadi.
 
-Tarmoqlararo ekran qoidalari virtual mashinaga qaysi kiruvchi trafik yetib borishi mumkinligini belgilaydi: qaysi IP manzillardan, qaysi portlarga va qaysi protokollar orqali. Masalan, faqat SSH (22-port) va veb-trafikka (80/443-portlar) ruxsat berish mumkin.
+Server sahifasida **Управление** (Boshqaruv) yorligʻini oching va **Файрвол** (Xavfsizlik devori) blokigacha aylantiring. Har bir ommaviy IP uchun qoidalar jadvali koʻrsatiladi: **Источник (CIDR)** (Manba), **Протокол** (Protokol) va **Порты** (Portlar). Qoidani oʻchirish uchun savat belgisini bosing.
 
----
+![Server xavfsizlik devori](../../../images/vm-tab-manage-2.png)
 
-- **VM Settings** yorligʻida **Firewall** ni tanlang. Roʻyxatda VM’ning ommaviy IP manzillari va ularning tarmoqlari koʻrsatiladi.
-- IP manzil yonidagi **Manage** ni bosing. Ommaviy IP manzil sahifasi **Firewall** yorligʻida ochiladi, u yerda qoidalarni qoʻshish va oʻchirish mumkin.
+> [!IMPORTANT]
+> Standart holatda yangi serverda SSH (TCP va UDP, 22-port) va ICMP barcha manzillar uchun (`0.0.0.0/0`) ochiq. SSH’ni oʻz IP manzillaringiz bilan cheklang — **[Tarmoqqa kirish](../../security/network-access.md)** ga qarang.
 
-![Tarmoqlararo ekranni sozlash](../../../images/vm-firewall.png)
+### Qoida qoʻshish
 
----
+1. **Добавить правило** (Qoida qoʻshish) ni bosing.
+2. **Протокол** (protokol) ni tanlang: **TCP**, **UDP** yoki **ICMP**.
+3. **Источник (CIDR)** (Manba) maydonida trafikka qayerdan ruxsat berilishini koʻrsating: `0.0.0.0/0` — istalgan joydan; bir nechta tarmoq — vergul bilan.
+4. Portlar oraligʻini belgilang (**Порт с** … **по** — dan … gacha) va **Добавить правило** (Qoida qoʻshish) ni bosing.
 
-### Xulosa
+![Qoida qoʻshish](../../../images/vm-firewall-add.png)
 
-Tarmoqlararo ekranni toʻgʻri sozlash hujum yuzasini kamaytiradi. Qoidalarni muntazam tekshiring va faqat kerakli portlarni oching.
+Hisobning barcha ommaviy IP’lari uchun qoidalar **Сети** (Tarmoqlar) boʻlimidagi **Файрвол** (Xavfsizlik devori) yorligʻida jamlangan.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Ommaviy IP manzil](../../networks/public-ip-address.md)**
+> - **[Serverni boshqarish](settings.md)**
+> - **[RDP orqali ulanish](../connect-with-rdp.md)**

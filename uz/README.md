@@ -57,7 +57,7 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 ### VM snapshotlari
 
-- [VM snapshotini yaratish](vm-snapshots/create-instance-snapshot.md)
+- [Server snapshotlari](vm-snapshots/create-instance-snapshot.md)
 
 ### Zaxira nusxalar
 
@@ -77,7 +77,11 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 ### Affinity guruhlari
 
-- [Affinity guruhlarini yaratish](affinity-groups/create-affinity-groups.md)
+- [Qoʻshnichilik guruhlari](affinity-groups/create-affinity-groups.md)
+
+### SSH kalitlar
+
+- [SSH kalitlar](ssh-keys/ssh-keys.md)
 
 ### Kubernetes
 
@@ -122,6 +126,10 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
   - [restic bilan server zaxira nusxalari](object-storage/examples/server-backup-restic.md)
   - [Maʼlumotlar bazalari zaxira nusxalari](object-storage/examples/database-backup.md)
   - [S3’ni Nginx orqali proksilash](object-storage/examples/nginx-proxy.md)
+
+### Monitoring
+
+- [Monitoring](monitoring/monitoring.md)
 
 ### Tarmoqlar
 

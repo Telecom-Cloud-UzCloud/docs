@@ -1,10 +1,7 @@
-# VM Activity Logs
+# VM Activity Log
 
-## Monitor Activity for VM in UzCloud
+The **Активность** (Activity) tab of the server page shows server events: creation, snapshots, enabling backups, configuration changes and other actions. Each event has a date, time and description.
 
-The VM activity log records all actions and events related to the virtual machine.
+![Server activity](../../images/vm-tab-activity.png)
 
-- On the **Virtual Machine Overview** page, open the **Activity logs** tab.
-- For each event, the user's email, description, action type, time and update time are shown. Use the search bar to find events, for example when the VM was created, stopped, or rebooted.
-
-![VM Activity Logs](../../images/vm-activity-log.png)
+Actions across the whole account are in **Настройки** (Settings) on the **Журнал действий** (Activity log) tab — see **[Account Settings](../getting-started/profile-setup.md)**.

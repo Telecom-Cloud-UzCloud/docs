@@ -57,7 +57,7 @@
 
 ### Снимки ВМ
 
-- [Создание снимка ВМ](vm-snapshots/create-instance-snapshot.md)
+- [Снапшоты сервера](vm-snapshots/create-instance-snapshot.md)
 
 ### Резервные копии
 
@@ -77,7 +77,11 @@
 
 ### Группы привязки
 
-- [Создание групп привязки](affinity-groups/create-affinity-groups.md)
+- [Группы соседства](affinity-groups/create-affinity-groups.md)
+
+### SSH-ключи
+
+- [SSH-ключи](ssh-keys/ssh-keys.md)
 
 ### Kubernetes
 
@@ -122,6 +126,10 @@
   - [Бэкапы сервера с restic](object-storage/examples/server-backup-restic.md)
   - [Бэкапы баз данных](object-storage/examples/database-backup.md)
   - [Проксирование S3 через Nginx](object-storage/examples/nginx-proxy.md)
+
+### Мониторинг
+
+- [Мониторинг](monitoring/monitoring.md)
 
 ### Сети
 

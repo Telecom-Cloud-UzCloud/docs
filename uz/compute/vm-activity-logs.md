@@ -1,10 +1,7 @@
-# VM faoliyat jurnali
+# VM faollik jurnali
 
-## UzCloud’da VM faoliyatini kuzatish
+Server sahifasidagi **Активность** (Faollik) yorligʻida server hodisalari koʻrsatiladi: yaratish, snapshotlar, zaxira nusxalashni yoqish, konfiguratsiyani oʻzgartirish va boshqa amallar. Har bir hodisa uchun sana, vaqt va tavsif koʻrsatilgan.
 
-VM faoliyat jurnalida virtual mashina bilan bogʻliq barcha amallar va hodisalar yozib boriladi.
+![Server faolligi](../../images/vm-tab-activity.png)
 
-- **Virtual Machine Overview** sahifasida **Activity logs** yorligʻini oching.
-- Har bir hodisa uchun foydalanuvchi emaili, tavsif, amal turi, vaqt va yangilanish vaqti koʻrsatiladi. Qidiruv satri yordamida kerakli hodisalarni topish mumkin, masalan VM qachon yaratilgani, toʻxtatilgani yoki qayta ishga tushirilgani.
-
-![VM faoliyat jurnali](../../images/vm-activity-log.png)
+Butun hisob boʻyicha amallar **Настройки** (Sozlamalar) boʻlimidagi **Журнал действий** (Amallar jurnali) yorligʻida jamlangan — **[Hisob sozlamalari](../getting-started/profile-setup.md)** ga qarang.

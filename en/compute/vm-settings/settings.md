@@ -1,18 +1,20 @@
-# Settings
+# Server Management
 
-## Advanced VM Settings
+The server configuration is changed on the server page, on the **Управление** (Manage) tab. The cloud performs the actions in the background: the server status updates when they finish.
 
-The **Settings** section shows the advanced configuration options of your virtual machine: access configuration, hardware behavior, storage preferences, and guest OS options (for example, `guest.cpu.mode` or `rootDiskController`).
+![Manage tab](../../../images/vm-tab-manage-1.png)
 
----
+The tab contains these blocks:
 
-- On the **VM Settings** tab, select **Settings**.
-- You can view the current settings, add supported settings, edit or remove configurable ones, and save the changes.
+- **[Тариф и ресурсы](change-plan.md)** (Plan and resources) — increase vCPU and RAM.
+- **[Операционная система](change-os.md)** (Operating system) — reinstall the server from another image.
+- **[Имя хоста](change-hostname.md)** (Hostname) — the server name inside the OS and on the network.
+- **[Пароль root](reset-password.md)** (Root password) — generate a new password.
+- **[Скрипт запуска](change-startup-script.md)** (Startup script) — cloud-init (user data).
+- **[SSH-ключи](ssh-keys.md)** (SSH keys) — add a key to the server.
+- **[Файрвол](firewall.md)** (Firewall) — inbound traffic rules for the server's public IPs.
 
-> [!NOTE]
-> Some settings are managed automatically by the platform and may be read-only. To change settings, stop the instance first.
-
-![VM Settings](../../../images/vm-settings-advanced.png)
-
-> [!WARNING]
-> Change these parameters only if you know what they do: incorrect values may prevent the VM from starting.
+> [!TIP]
+> **See also:**
+>
+> - **[Virtual Machine Page](../instance-overview.md)**

@@ -1,63 +1,36 @@
 # SSH orqali ulanish
 
-## UzCloud’da SSH orqali ulanish
+Linux serverni terminaldan SSH orqali boshqarish qulay.
 
-Virtual mashinani terminal orqali SSH yordamida boshqarish mumkin. Bu xavfsiz ulanish va maʼmuriy vazifalarni masofadan bajarish imkonini beradi — SSH mijozi yordamida yoki bevosita terminaldan. Ushbu qoʻllanmada bulutdagi VM’ga SSH orqali ulanish bosqichma-bosqich tushuntiriladi.
+### Nima kerak boʻladi
 
----
+Barcha maʼlumotlar server sahifasidagi **Обзор** (Sharh) yorligʻida mavjud:
 
-### SSH orqali ulanishga tayyorgarlik
+- **Публичный IP** (Ommaviy IP) — **Характеристики** (Xususiyatlar) blokida. Ommaviy IP boʻlmasa, uni ulang yoki **[veb-konsoldan](console-access.md)** foydalaning.
+- **Логин** (login) va **Пароль** (parol) — **Доступ к серверу** (Serverga kirish) blokida. Server yaratilganda SSH kalit qoʻshilgan boʻlsa, parol kerak emas.
 
-Ulanishdan oldin sizda quyidagi maʼlumotlar borligiga ishonch hosil qiling:
+![Ulanish maʼlumotlari](../../images/vm-overview.png)
 
-- **IP manzil** — VM kartochkasida va Virtual Machine Overview sahifasida (**Public IP**) koʻrsatilgan.
+Standart holatda yangi server xavfsizlik devorida 22-port (SSH) ochiq — **[Xavfsizlik devori](vm-settings/firewall.md)** ga qarang.
 
-- **Standart foydalanuvchi nomi** — operatsion tizimga bogʻliq (`root`, `ubuntu`, `ec2-user`).
+### Ulaning
 
-- **Autentifikatsiya usuli**:
+Terminalni oching (Windows’da — PowerShell yoki Windows Terminal, macOS va Linux’da — oʻrnatilgan terminal) va serveringiz IP’sini qoʻyib buyruqni bajaring:
 
-  - **SSH kalit (tavsiya etiladi)** — sizda maxfiy kalit fayli borligiga ishonch hosil qiling.
-  - **Parol** — SSH kalit ishlatilmasa, Virtual Machine Overview sahifasidagi **Provisioning Password** maydonida koʻrsatilgan.
+```bash
+ssh root@203.0.113.10
+```
 
-![VM kartochkasi](../../images/instance.png)
+SSH kalit bilan:
 
-### Virtual mashina haqida maʼlumot
+```bash
+ssh -i ~/.ssh/id_ed25519 root@203.0.113.10
+```
 
-- VM’ning **IP manzili** uning kartochkasida koʻrsatiladi. Uni nusxalash uchun yonidagi nusxalash belgisini bosing.
-- **Virtual Machine Overview** sahifasini ochish uchun VM nomini bosing: unda ommaviy IP, SSH porti, foydalanuvchi nomi va parol koʻrsatilgan.
+Birinchi ulanishda server kaliti barmoq izini tasdiqlang (`yes`) va soʻralsa, parolni kiriting.
 
-![Resurs xususiyatlari](../../images/instance-overview-details.png)
-
-### Virtual mashinaga ulanish
-
-- Terminalni oching:
-
-  - **Windows’da**: Command Prompt, PowerShell yoki Git Bash.
-  - **macOS yoki Linux’da**: oʻrnatilgan terminal.
-
-- Ulanish uchun SSH buyrugʻini bajaring:
-
-  - **Agar SSH kalitdan foydalansangiz**:
-
-    ```bash
-    ssh -i /path/to/your/private/key [username]@[ip_address]
-    ```
-
-  - **Agar paroldan foydalansangiz**:
-
-    ```bash
-    ssh [username]@[ip_address]
-    ```
-
-- Soʻralganda parolni kiriting. **Parol bilan ulanish misoli**:
-
-  ```bash
-  ssh root@192.168.1.1
-  ```
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz bulutdagi VM’ga SSH orqali xavfsiz ulanishingiz mumkin. SSH kalit yoki paroldan foydalanasizmi, SSH masofaviy kirish va boshqarishning ishonchli va xavfsiz usulidir. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+> [!IMPORTANT]
+> Birinchi kirishdan soʻng darhol tizimni yangilang va faqat kalitlar orqali kirishni sozlang — **[SSH himoyasi](../security/ssh-hardening.md)** ga qarang.
 
 > [!TIP]
 > **Shuningdek qarang:**

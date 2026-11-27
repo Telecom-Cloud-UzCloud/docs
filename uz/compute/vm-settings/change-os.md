@@ -1,27 +1,17 @@
-# OT’ni oʻzgartirish
+# Operatsion tizimni oʻzgartirish
 
-## Operatsion tizimni oʻzgartirish
+Serverni xuddi shu OT oilasining boshqa obrazidan qayta oʻrnatish mumkin.
 
-Ushbu sozlama virtual mashinaning operatsion tizimini qayta oʻrnatish yoki boshqasiga almashtirish imkonini beradi.
+1. Server sahifasida **Управление** (Boshqaruv) yorligʻini oching.
+2. **Операционная система** (Operatsion tizim) blokida **Изменить** (Oʻzgartirish) ni bosing.
+3. **Дистрибутивы** (Distributivlar) yoki **Приложения** (Ilovalar) yorligʻini, soʻng obraz va versiyani tanlang va **Сменить ОС** (OT’ni almashtirish) ni bosing.
 
----
-
-- **VM Settings** yorligʻida **Change OS** ni tanlang. Yuqorida joriy OT va oxirgi oʻzgartirish sanasi koʻrsatiladi.
-- **Select Template** blokida OT va uning versiyasini tanlang, soʻng **Change OS** tugmasini bosing.
+![OT’ni oʻzgartirish](../../../images/vm-change-os.png)
 
 > [!WARNING]
-> Operatsion tizimni oʻzgartirish serverdagi barcha maʼlumotlarni oʻchiradi. OT’ni oʻzgartirishdan oldin snapshotlar va zaxira nusxalarni oʻchiring.
-
-![OT’ni oʻzgartirish](../../../images/vm-settings-change-os.png)
-
----
-
-### Xulosa
-
-OT’ni oʻzgartirish toza muhit bilan ishni boshlash imkonini beradi. Bu amaldan oldin har doim muhim maʼlumotlarning zaxira nusxasini oling.
+> Tizim diskidagi barcha maʼlumotlar tiklash imkoniyatisiz oʻchiriladi. Qayta oʻrnatishdan oldin **[snapshot](../../vm-snapshots/create-instance-snapshot.md)** yoki **[zaxira nusxa](../instance-backups.md)** yarating.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Shablon yaratish](../../templates/create-templates.md)**
-> - **[ISO import qilish](../../iso/import-iso.md)**
+> - **[Serverni boshqarish](settings.md)**

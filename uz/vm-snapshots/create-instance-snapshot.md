@@ -1,44 +1,31 @@
-# VM snapshotini yaratish
+# Server snapshotlari
 
-## Virtual mashina snapshoti
+**Snapshot** server holatini maʼlum bir lahzada qayd etadi. Muvaffaqiyatsiz yangilanish yoki tasodifiy oʻzgarishlardan keyin unga qaytish mumkin.
 
-**VM snapshoti** virtual mashinaning maʼlum bir vaqtdagi holatini saqlaydi. Muvaffaqiyatsiz yangilanish yoki tasodifiy oʻzgarishlardan keyin unga qaytish mumkin.
+Server snapshotlari uning sahifasidagi **Снапшоты** (Snapshotlar) yorligʻida joylashgan. Hisobning barcha snapshotlari **Резервные копии** (Zaxira nusxalar) boʻlimidagi **Снимки** (Snapshotlar) yorligʻida jamlangan.
 
-> [!NOTE]
-> Snapshotlar har bir GB uchun soatiga UZS 3,00 dan hisoblanadi. Snapshotni faqat hajmi teng yoki kattaroq diskka tiklash mumkin.
+![Server snapshotlari](../../images/vm-tab-snapshots.png)
 
----
+## Snapshot yaratish
 
-### VM snapshotini yaratish
+1. Server sahifasida **Снапшоты** (Snapshotlar) yorligʻini oching.
+2. Xohlasangiz snapshot nomini oʻzgartiring: standart holatda u server nomi, sana va vaqtdan iborat.
+3. **Создать снапшот** (Snapshot yaratish) ni bosing.
 
-- Chap menyuda **Snapshots** ni bosing va **Instances Snapshot** yorligʻini oching. Bu yerda barcha snapshotlar — qoʻlda va jadval boʻyicha yaratilganlari koʻrsatiladi.
-- **+ Create New** tugmasini bosing. **Create Snapshot** sahifasi ochiladi. Snapshotni VM sahifasidagi **VM Snapshot** tugmasi bilan ham olish mumkin.
+Snapshot roʻyxatda paydo boʻladi. Saqlash narxi nom maydoni ustida koʻrsatilgan.
 
-![Snapshotlar](../../images/create-snapshot-vm.png)
+## Snapshotga qaytish
 
-- VM joylashgan **loyiha** va **joylashuvni** tanlang.
+1. Serverni toʻxtating: qaytish faqat toʻxtatilgan server uchun mavjud.
+2. Snapshot qatorida **Откатить** (Qaytarish) ni bosing va amalni tasdiqlang.
 
-![Loyihani tanlash](../../images/create-snapshot-project.png)
+> [!WARNING]
+> Qaytishda serverning joriy holati snapshotdagi holat bilan almashtiriladi. Snapshot yaratilgandan keyin kiritilgan oʻzgarishlar yoʻqoladi.
 
-- **Choose Instance or Volumes** blokida **Instances** yorligʻini oching va virtual mashinani tanlang.
-
-> [!IMPORTANT]
-> Hozircha VM snapshoti faqat virtual mashinaning asosiy (root) diskini saqlaydi. Qoʻshimcha ulangan disklar unga kirmaydi — ular uchun disk snapshotlarini alohida oling.
-
-![VM’ni tanlash](../../images/create-snapshot-vm-instance.png)
-
-- Noyob **Snapshot Name** ni kiriting.
-- **Price Summary** ni tekshiring va **Review And Create Snapshot** tugmasini bosing.
-
-![Snapshot yaratish](../../images/create-snapshot-name.png)
-
-### Xulosa
-
-VM snapshotlari virtual mashinani tezda ishchi holatga qaytarish imkonini beradi. Snapshotlar avtomatik yaratilishi uchun **Schedules** dan foydalaning. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+Snapshotni oʻchirish uchun savat belgisini bosing.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Disk snapshoti](../volume-snapshots/create-volume-snapshot.md)**
-> - **[Virtual mashina](../compute/compute-instance.md)**
-> - **[Zaxira nusxalar yaratish](../backups/create-backups.md)**
+> - **[Server zaxira nusxalari](../compute/instance-backups.md)**
+> - **[Tom snapshoti](../volume-snapshots/create-volume-snapshot.md)**

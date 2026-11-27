@@ -1,18 +1,28 @@
-# VM zaxira nusxalari
+# Server zaxira nusxalari
 
-## UzCloud’da virtual mashinalarni zaxiralash
+Zaxira nusxa — server tizim diskining nusxasi boʻlib, undan serverni tiklash mumkin. Server zaxira nusxalari uning sahifasidagi **Бэкапы** (Zaxira nusxalar) yorligʻida sozlanadi.
 
-**Zaxira nusxalar** virtual mashina maʼlumotlarini saqlaydi va ularni tasodifiy oʻchirish, dasturiy nosozliklar va xavfsizlik tahdidlaridan himoya qiladi.
+![Server zaxira nusxalari](../../images/vm-tab-backups.png)
 
-- **Virtual Machine Overview** sahifasida **Backups** yorligʻini oching. Bu yerda VM’ning barcha zaxira nusxalari — qoʻlda va jadval boʻyicha yaratilganlari koʻrsatiladi.
-- Zaxira nusxa yaratish uchun **+ Create New** tugmasini bosing.
-- Zaxira nusxalar jadval boʻyicha avtomatik yaratilishi uchun **Schedules** yorligʻidan foydalaning.
+### Jadval boʻyicha zaxira nusxalar
 
-![VM zaxira nusxalari](../../images/vm-backups.png)
+1. **Включить бэкапы** (Zaxira nusxalashni yoqish) ni bosing.
+2. **Периодичность** (davriylik) va **Время запуска** (ishga tushirish vaqti) ni tanlang, **Часовой пояс** (vaqt mintaqasi) ni tekshiring (masalan, `Asia/Tashkent`).
+3. Birinchi ishga tushirishni kutmaslik uchun **Сделать первый бэкап сразу** (Birinchi zaxira nusxani darhol yaratish) belgisini qoldiring.
+4. **Включить** (Yoqish) tugmasini bosing.
+
+![Zaxira nusxalashni yoqish](../../images/backup-schedule-dialog.png)
+
+Toʻlov soatlik, mintaqaning zaxira nusxalar tarifi boʻyicha (oynada tarif koʻrsatilgan, masalan, 1 GB disk uchun soatiga 3 soʻm). Jadvalning koʻpi bilan ikkita oxirgi zaxira nusxasi saqlanadi: yangisi paydo boʻlganda eng eskisi oʻchiriladi.
+
+### Bir martalik zaxira nusxa
+
+**Сделать бэкап** (Zaxira nusxa yaratish) ni bosing, masalan tizimni yangilashdan oldin. Zaxira nusxa bir necha daqiqadan soʻng **Точки восстановления** (Tiklash nuqtalari) blokida paydo boʻladi.
+
+Hisobning barcha zaxira nusxalari va ulardan tiklash — **[Zaxira nusxalar](../backups/create-backups.md)** boʻlimida.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Virtual mashina](compute-instance.md)**
-> - **[Virtual mashina sharhi](instance-overview.md)**
-> - **[Zaxira nusxalar yaratish](../backups/create-backups.md)**
+> - **[Snapshotlar](../vm-snapshots/create-instance-snapshot.md)**
+> - **[Jadvallar](../schedules/schedules.md)**

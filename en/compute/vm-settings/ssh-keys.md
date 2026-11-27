@@ -1,25 +1,16 @@
-# SSH Keys
+# Server SSH Keys
 
-## SSH Key Access
+The key selected when the server was created is already installed on it. The cloud can't add a key to a running server, so a new key is added inside the server itself — to the `~/.ssh/authorized_keys` file. This is done without downtime.
 
-SSH keys provide secure, passwordless access to your virtual machine.
+1. On the server page, open the **Управление** (Manage) tab.
+2. In **SSH-ключи** (SSH keys), select a key from **Ключи аккаунта** (Account keys) and click **Добавить ключ на сервер** (Add key to server).
 
----
+![SSH keys and firewall](../../../images/vm-tab-manage-2.png)
 
-- On the **VM Settings** tab, select **SSH Keys** to view the SSH keys of the VM.
-
-> [!WARNING]
-> You need to stop the instance to reset the SSH key.
-
-![SSH Keys](../../../images/vm-ssh.png)
-
----
-
-### Conclusion
-
-Key-based authentication is more secure than passwords. Regularly review your SSH keys and remove the ones you no longer use.
+Account keys are stored in **SSH ключи** (SSH keys) — see **[SSH Keys](../../ssh-keys/ssh-keys.md)**.
 
 > [!TIP]
 > **See also:**
 >
-> - **[Connect With SSH](../connect-with-ssh.md)**
+> - **[Server Management](settings.md)**
+> - **[SSH Hardening](../../security/ssh-hardening.md)**

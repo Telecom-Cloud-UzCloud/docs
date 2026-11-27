@@ -1,18 +1,16 @@
-# Ishga tushirish skriptini oʻzgartirish
+# Ishga tushirish skripti
 
-## Ishga tushirish skriptini oʻzgartirish
+**Ishga tushirish skripti** — server oʻrnatilganda bajariladigan cloud-init (user data).
 
-Ishga tushirish skriptlari virtual mashina ishga tushganda avtomatik bajariladi. Ular yordamida dasturlarni oʻrnatish, yangilanishlarni qoʻllash va ilovalarni sozlash mumkin.
+1. Server sahifasida **Управление** (Boshqaruv) yorligʻini oching.
+2. **Скрипт запуска** (Ishga tushirish skripti) blokida **Изменить** (Oʻzgartirish) ni bosing, skriptni kiriting va saqlang.
 
----
+![«Управление» yorligʻi](../../../images/vm-tab-manage-1.png)
 
-- **VM Settings** yorligʻida **Change Startup Script** ni tanlang.
-- Skriptni kiriting va **Change** tugmasini bosing.
+> [!NOTE]
+> Bulut avval berilgan skriptni qaytarmaydi, shuning uchun blokda «Не возвращается облаком» (bulut tomonidan qaytarilmaydi) deb koʻrsatilgan. Skript allaqachon ishlayotgan serverda emas, server oʻrnatilganda bajariladi.
 
-![Ishga tushirish skriptini oʻzgartirish](../../../images/vm-startup-script.png)
-
----
-
-### Xulosa
-
-Yaxshi yozilgan ishga tushirish skripti VM’ning bir xil sozlanishini taʼminlaydi. Ishga tushirishdagi xatolarning oldini olish uchun saqlashdan oldin skript sintaksisini tekshiring.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Serverni boshqarish](settings.md)**

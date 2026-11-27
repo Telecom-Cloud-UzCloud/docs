@@ -1,40 +1,22 @@
 # Konsolga kirish
 
-## Virtual mashinalar konsoliga kirish
+Veb-konsol server ekranini bevosita brauzerda ochadi (noVNC). U orqali SSH yoki tarmoq ishlamasa ham serverga kirish mumkin: masalan, xavfsizlik devori sozlamalarida xato qilingandan keyin.
 
-**Console Access** funksiyasi virtual mashina (VM) bilan xuddi uning yonida turgandek bevosita brauzerda ishlash imkonini beradi. Bu yuklashdagi muammolarni tashxislash, tizimni sozlash yoki SSH yoki RDP mavjud boʻlmaganda VM’ga kirish uchun qulay.
+- Server sahifasida **Открыть консоль** (Konsolni ochish) ni bosing yoki server kartochkasidagi tezkor amallarda **Консоль** (Konsol) ni tanlang.
+- Oyna yuqorisida serverning **Логин** (login) va **Пароль** (parol) koʻrsatiladi: ularni nusxalash mumkin.
+- Kiritish serverga yuborilishi uchun konsol ekranini bosing. **Ctrl+Alt+Del**, almashish buferi va boshqa tugmalar chap tomondagi noVNC panelida mavjud.
 
-- VM kartochkasidagi tezkor amallarda yoki **Virtual Machine Overview** sahifasida **Console Access** belgisini bosing. Konsol brauzerning yangi yorligʻida ochiladi.
+![Veb-konsol](../../images/vm-console.png)
 
-![Konsolga kirish](../../images/console-access.png)
+Konsol tugmalari:
 
-### Konsol asboblar paneli
-
-Asboblar panelini ochish uchun konsol oynasining chap chetidagi tutqichni bosing. Panelda uchta tugma bor:
-
-- **Show extra keys** — maxsus tugmalar panelini ochadi:
-  - **Toggle Ctrl**, **Toggle Shift**, **Toggle Alt** va **Toggle Windows** — VM’da tegishli tugmani bosib ushlab turadi;
-  - **Send Tab** va **Send Escape** — Tab yoki Esc tugmasini yuboradi;
-  - **Send Ctrl-Alt-Del** — Ctrl+Alt+Delete birikmasini yuboradi.
-
-![Maxsus tugmalar](../../images/console-access-shortcuts.png)
-
-- **Clipboard** — VM’ga matn uzatish uchun maydonni ochadi: matnni maydonga joylashtiring va **Send** tugmasini bosing. **Clear** tugmasi maydonni tozalaydi.
-
-![Almashish buferi](../../images/console-access-shortcuts-clipboard.png)
-
-- **Full screen** — konsolni butun ekranga yoyadi.
-
-### Virtual mashinani boshqarish
-
-Konsol orqali mashinaga bevosita kirishni talab qiladigan har qanday vazifani bajarish mumkin: dasturlarni oʻrnatish, sozlamalarni oʻzgartirish va operatsion tizim muammolarini tashxislash — SSH yoki RDP kabi tashqi vositalarsiz.
-
-### Xulosa
-
-**Console Access** funksiyasi virtual mashinalar bilan bevosita brauzerda ishlashning qulay usulidir. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+- **Переподключиться** (Qayta ulanish) — konsol havolasi bir martalik: ulanish uzilsa, qayta ulaning.
+- **Во весь экран** (Toʻliq ekran) — konsolni butun ekranga yoyish.
+- **В новом окне** (Yangi oynada) — konsolni brauzerning alohida yorligʻida ochish.
+- **Закрыть** (Yopish) — konsolni yopish.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
 > - **[SSH orqali ulanish](connect-with-ssh.md)**
-> - **[RDP orqali ulanish](connect-with-rdp.md)**
+> - **[Parolni tiklash](vm-settings/reset-password.md)**

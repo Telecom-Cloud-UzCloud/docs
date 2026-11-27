@@ -1,37 +1,39 @@
-# Affinity guruhlarini yaratish
+# Qoʻshnichilik guruhlari
 
-## UzCloud’da affinity guruhlari (Affinity Groups)
+**Qoʻshnichilik guruhi** (affinity group) serverlarni jismoniy xostlarga joylashtirish qoidasini belgilaydi: ularni bitta xostda birga saqlash yoki turli xostlarga taqsimlash.
 
-**Affinity guruhlari** (Affinity Groups) ish yuklamalarini (virtual mashinalar, ilovalar yoki xizmatlar) infratuzilmada belgilangan qoidalar asosida joylashtirishni boshqarish imkonini beradi. Ular unumdorlikni optimallashtirish, yuqori mavjudlikni taʼminlash va resurslarni samarali taqsimlashga yordam beradi.
+Guruhlar **Виртуальные машины** (Virtual mashinalar) boʻlimidagi **Группы соседства** (Qoʻshnichilik guruhlari) yorligʻida joylashgan.
 
-**UzCloud**’da affinity guruhlari virtual mashinalarning (VM) gipervizor xostlarida joylashtirilishini boshqaradi. Ular yordamida VM’lar bitta xostda birga joylashtirilishi yoki turli xostlarga taqsimlanishi qoidalarini belgilash mumkin.
+![Qoʻshnichilik guruhlari](../../images/ag-page.png)
 
----
+## Guruh turlari
 
-### Affinity guruhini yaratish
+| Tur | Qoida |
+|---|---|
+| **Affinity** | Guruhning barcha serverlari bitta xostda: ular orasida minimal kechikish. |
+| **Anti-affinity** | Har bir server alohida xostda: bitta xostning nosozligi barcha serverlarni toʻxtatmaydi. Boʻsh xost boʻlmasa, server yaratilmaydi. |
+| **Non-strict affinity** | Imkon qadar bitta xostda; joy boʻlmasa, server baribir yaratiladi. |
+| **Non-strict anti-affinity** | Imkon qadar turli xostlarda; xostlar yetmasa, server baribir yaratiladi. |
 
-- Chap menyuda **Affinity Groups** yorligʻini oching.
-- Guruh yaratish uchun sahifaning yuqori oʻng burchagidagi **+ Create New** tugmasini bosing. **Add New Affinity Group** oynasi ochiladi.
+## Guruh yaratish
 
-![Affinity guruhlari sahifasi](../../images/create-ag.png)
+1. **Добавить группу** (Guruh qoʻshish) ni bosing.
+2. **Регион** (Mintaqa) va **Проект** (Loyiha) ni tanlang — guruh ularda yaratiladi.
+3. **Название** (Nom) ni kiriting: lotin harflari, raqamlar va defislar.
+4. **Тип** (Tur) ni tanlang va xohlasangiz **Описание** (Tavsif) qoʻshing.
+5. **Создать** (Yaratish) ni bosing.
 
-### Affinity guruhini qoʻshish
+![Yangi qoʻshnichilik guruhi](../../images/ag-create-dialog.png)
 
-- **Select Project** maydonida loyihani va **Select Zone** maydonida zonani tanlang.
+Guruh roʻyxatda paydo boʻladi. Guruhni oʻchirish uchun savat belgisini bosing.
 
-- Noyob **Name** (nom) va xohlasangiz **Description** (tavsif) ni kiriting.
+![Guruhlar roʻyxati](../../images/ag-list.png)
 
-- **Select Type** maydonida guruh turini tanlang:
+## Serverni guruhga qoʻshish
 
-  - **Host Affinity (Strict)** — guruhdagi VM’lar har doim bitta gipervizor xostida ishlashi kerak. Past kechikishli aloqa va umumiy resurslar talab qilinadigan yuklamalar uchun mos. Agar talab bajarilmasa, VM’lar joylashtirilmaydi.
-  - **Host Anti-Affinity (Strict)** — VM’lar har doim turli gipervizor xostlarida joylashtirilishi kerak. Bu yagona nosozlik nuqtasini istisno qilib, nosozlikka chidamlilikni oshiradi. Alohida xostlar boʻlmasa, VM’lar joylashtirilmaydi.
-  - **Host Anti-Affinity (Non-Strict)** — VM’larni turli xostlarda joylashtirish afzal, lekin majburiy emas. Klasterda resurslar yetishmasa, yangi VM’lar mavjudlari bilan bir xostda joylashtirilishi mumkin.
-  - **Host Affinity (Non-Strict)** — VM’larni bitta xostda joylashtirish afzal, lekin kerak boʻlsa boshqa xostlarda ham joylashtirilishi mumkin. Asosiy xostda resurslar yetishmasa, yangi VM’lar mavjud xostda joylashtiriladi.
+Server guruhga faqat yaratilayotganda qoʻshiladi: server yaratish ustasida **Дополнительно** (Qoʻshimcha) blokini oching va guruhni tanlang. Ishlayotgan serverni guruhga koʻchirib boʻlmaydi.
 
-![Affinity guruhini yaratish](../../images/create-add-ag.png)
-
-- **Submit** tugmasini bosing — affinity guruhi yaratiladi.
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz UzCloud’da affinity guruhlarini osongina yaratishingiz va boshqarishingiz mumkin. Affinity guruhlari optimal unumdorlik, yuqori mavjudlik va resurslarni samarali taqsimlashni taʼminlaydigan virtual mashinalarni joylashtirishni boshqarishning kuchli vositasidir. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Virtual mashina yaratish](../compute/compute-instance.md)**

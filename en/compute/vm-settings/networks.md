@@ -1,23 +1,16 @@
-# Networks
+# Server Network
 
-## Network Configuration
+The **Сеть** (Network) tab of the server page shows the server's network interfaces and public IP addresses.
 
-This setting shows the network interfaces of your VM and lets you connect it to additional networks.
+![Server network](../../../images/vm-tab-network.png)
 
----
-
-- On the **VM Settings** tab, select **Networks**. For each network, the name, MAC address, IP address, netmask and type are shown. The default network is marked **Default**.
-- Click **+ Add Network** to connect the VM to another network.
-- Use the icons on the network card to **Make This Network as Default** or **Remove Network**.
-
-![Network Configuration Settings](../../../images/vm-networks.png)
-
----
-
-### Conclusion
-
-Managing networks lets you combine internal communication and public access for your VM.
+- **Сетевые интерфейсы** (Network interfaces) — the networks the server is connected to, with the IP address, netmask and MAC address. The primary interface is marked **Основной** (Primary).
+- **Подключить сеть** (Connect network) — connect the server to another network.
+- **Публичные IP** (Public IPs) — the server's public addresses.
+- **Перейти ко всем сетям** (Go to all networks) — open the **Сети** (Networks) section.
 
 > [!TIP]
-> - **[Create VPC Networks](../../networks/vpc-network/create-vpc-network.md)**
-> - **[Create Public Networks](../../networks/public-network/create-public-network.md)**
+> **See also:**
+>
+> - **[VPC Network](../../networks/vpc-network/create-vpc-network.md)**
+> - **[Virtual Machine Page](../instance-overview.md)**

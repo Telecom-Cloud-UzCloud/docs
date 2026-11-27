@@ -1,121 +1,100 @@
-# Compute Instance
+# Create a Virtual Machine
 
-## Compute Instance for UzCloud
+A **virtual machine** (server) is a cloud computer with its own processor, memory and disk. You can run websites, applications, databases and any other services on it.
 
-A **Compute Instance** is a virtual server in the cloud that functions similarly to a physical computer. It has its own CPU, memory, and storage, allowing you to install software, run applications, or host websites. With a Compute Instance, you have complete control over your server environment, and you can quickly launch and scale servers as needed.
-
----
-
-### Creating a Compute Instance on UzCloud
-
-- From the left-hand menu, click **Instances**. The page shows all your instances with their status, location, project, operating system, IP address and configuration.
-- Click **+ Create New** in the top-right corner. The **Create a Server** page opens.
-
-![Instances Page](../../images/select-instance.png)
-
-### Choose a Project
-
-- Assign the server to one of your projects to organize and manage resources effectively.
-
-![Choose Project](../../images/create-instance-choose-project.png)
-
-### Choose a Location
-
-- Select the data center where your server will be hosted: **TASHKENT** or **FERGANA**.
-
-![Choose Location](../../images/create-instance-location.png)
-
-### Choose an Image
-
-- Select the operating system or application to install on the server. Images are grouped into tabs:
-  - **Linux** — Ubuntu, CentOS, Debian, Rocky Linux, AlmaLinux, SUSE and other distributions, as well as network and telephony images (for example, MikroTik CHR, OPNsense, FreePBX).
-  - **Windows** — Windows Server 2019, 2022 and 2025.
-  - **Marketplace Apps** — ready-made application stacks, for example WordPress, GitLab Runner, Zabbix, Prometheus-Grafana, n8n, Jitsi Meet.
-- Select the version in the drop-down list on the image card.
-
-![Choose Image](../../images/create-instance-choose-images.png)
-
-### Choose a Plan
-
-- In **Compute Offering**, choose a plan based on the required number of vCPUs and amount of memory. Plans are grouped into **General Compute** and **GPU Compute** tabs; the monthly and hourly prices are shown for each plan.
-- To set your own configuration, enter the number of vCPUs and the amount of memory in the **Custom Plan** row.
-
-![Choose Plan](../../images/create-instance-choose-plan.png)
-
-### Choose the OS Disk
-
-- In **OS Disk Offering**, select the disk type (**SSD**, **HDD** or **NVMe**) and the disk offering. You can choose a preset size or enter your own size in GB.
-
-![OS Disk Offering](../../images/create-instance-os-disk.png)
-
-### Choose a Network
-
-- **Isolated Network** — creates a new isolated network for the server in the selected location.
-- **VPC Network** — creates a new VPC with full control over traffic routing, VPN gateway and site-to-site VPN connections.
-- To attach the server to an existing network, select it in the list below. Additional charges apply for IP addresses in shared networks (for example, **Internet**).
-
-![Choose Network](../../images/create-instance-choose-network.png)
-
-- In **Public IP Address**, choose whether the server needs a public IPv4 address for access from the internet (enabled by default).
-
-![Enable Public IP](../../images/create-instance-enable-public-ip.png)
-
-### Affinity Groups (Optional)
-
-- Select an affinity group to control how instances are placed on hypervisor hosts, or create one with **+ Create Affinity Groups**.
-
-![Affinity Groups](../../images/select-ag.png)
-
-### Configure Server Settings
-
-- To access the server with an SSH key, click **Add now** next to **Add SSH Key To Your Instance**.
-- **Note**: for some OS images, such as Arch Linux, an SSH key is required because password login is not supported.
-
-![Add SSH Key](../../images/create-instance-add-ssh.png)
-
-- Select one of your existing keys, or enter a name and paste the public key (it starts with `ssh-rsa` or `ssh-ed25519`) and click **Add SSH Key**. Never upload your private key.
-
-![Add SSH Key Details](../../images/kb-10.png)
-
-- To run commands automatically when the server starts for the first time, click **Add now** next to **Add Startup Script to your instance**, enter the script and click **Add Startup Script**.
-
-![Add Startup Script](../../images/create-instance-add-startup-script.png)
-
-### Advanced Settings (Optional)
-
-- Turn on **Advanced Mode** to configure additional settings:
-  - **Boot Mode** — Legacy or Secure boot.
-  - **Boot Type** — UEFI or BIOS.
-  - **Dynamic Scaling Enable** — allows changing the server resources without stopping it.
-
-![Advanced Mode](../../images/create-instance-advance-mode.png)
-
-- In **Select Addons**, you can add extra services to the server, for example **Antivirus**.
-
-![Select Addons](../../images/create-instance-addons.png)
-
-### Server Hostname
-
-- The **Server Name** and **Server Hostname** are generated automatically. Change them to make the server easy to identify in your dashboard.
-
-![Server Hostname](../../images/create-instance-server-hostname.png)
-
-### Review and Deploy
-
-- At the bottom of the page, choose the **Billing Cycle**: **Monthly** or **Yearly**. The **Price Summary** shows the cost of the selected configuration.
-- Check the configuration and click **Review & Deploy** to create the instance.
-
-![Review and Deploy](../../images/create-instance-depoly.png)
+> [!NOTE]
+> Screenshots and button names in this documentation are given for the Russian console interface. English translations are given in parentheses.
 
 ---
 
-### Conclusion
+### Open the Creation Form
 
-Creating a Compute Instance on UzCloud is a straightforward process that gives you the flexibility and scalability you need. Regularly review and optimize your instance settings to use resources efficiently. For further assistance, refer to the UzCloud documentation or reach out to support.
+- In the left-hand menu, under **Вычисления** (Compute), select **Виртуальные машины** (Virtual machines).
+- Click **Создать новую** (Create new). You can also create a server from the **Дашборд** (Dashboard) with **Создать виртуальную машину** (Create a virtual machine).
+
+![Virtual machines list](../../images/vm-list.png)
+
+The form consists of several blocks. The **Ваш заказ** (Your order) block on the right recalculates the price of the selected configuration as you go.
+
+### Region and Project
+
+- Select the region where the server will run: **TASHKENT** or **FERGANA**.
+- In **Назначение проекта** (Project), select a project or create one with **Новый проект** (New project).
+
+![Region and project](../../images/vm-create-region.png)
+
+### Image
+
+- Select a tab: **Дистрибутивы** (Linux distributions), **Windows** or **Приложения** (images with preinstalled software).
+- Select the operating system and its version.
+
+![Image](../../images/vm-create-image.png)
+
+### Plan
+
+- Select a plan with the required number of vCPUs and amount of memory. Monthly and hourly prices are shown for each plan.
+- Plans are grouped by the **CPU** and **GPU** tabs and by type: **Общего назначения** (general purpose), **CPU-оптимизированные** (CPU-optimized), **С большим объемом памяти** (memory-optimized). To see all plans, click **Показать все** (Show all).
+- To set your own number of vCPUs and amount of memory, select the **Свой** (Custom) tab.
+
+![Plan](../../images/vm-create-plan.png)
+
+### Disk
+
+- Select the system disk type: **SSD Storage**, **HDD Storage** or **NVMe**.
+- Set the **Объем диска** (disk size), from 10 to 500 GB. The disk is billed at the storage rate and is included in the total price.
+
+![Disk](../../images/vm-create-disk.png)
+
+### Network
+
+Select the network for the server:
+
+- **Изолированная сеть** (Isolated network) — a new isolated network with a virtual router is created.
+- **VPC** — a new VPC with one tier is created together with the server.
+- **Существующая сеть** (Existing network) — the server joins a network created earlier in **Сети** (Networks).
+- **Публичная сеть** (Public network) — the server gets a public IP in the Internet-TAS network right away, without an isolated network.
+
+Additional settings:
+
+- **Задать свой диапазон адресов (CIDR)** — set your own address range; by default, addresses are assigned automatically.
+- **Публичный IP-адрес** (Public IP address) — turn it on if the server must be reachable from the internet. Without a public IP, the server is reachable only from its network and goes online through NAT. You can attach an IP later as well.
+
+![Network](../../images/vm-create-network.png)
+
+### SSH Key
+
+- **Вход по паролю** (Password login) — the root password is generated automatically and shown on the server page.
+- **Добавить новый ключ** (Add a new key) — paste a public SSH key. It is saved to **SSH ключи** (SSH keys) and added to the server. This is the more secure option — see **[SSH Hardening](../security/ssh-hardening.md)**.
+
+![SSH key](../../images/vm-create-ssh.png)
+
+### Script and Advanced Settings
+
+- **Скрипт при первом запуске (bash)** — an optional script that runs as root on the first boot (cloud-init): installing packages, setting up users and services.
+- **Дополнительно** (Advanced) — optional settings:
+  - **Группы соседства (affinity)** — how servers of a group are placed on physical hosts: together or apart. See **[Affinity Groups](../affinity-groups/create-affinity-groups.md)**.
+  - **Расширенный режим** (Advanced mode) — boot type (UEFI or BIOS), boot mode (Legacy or Secure) and **Динамическое масштабирование** (dynamic scaling: changing vCPU and RAM without a reboot, if the image supports it). Change boot settings only if the image requires it.
+
+![Advanced settings](../../images/vm-create-advanced.png)
+
+### Name and Billing
+
+- Enter the **Имя сервера** (server name) and **Имя хоста (Hostname)**.
+- Select the **Период оплаты** (billing period): **Почасовая** (hourly), **Помесячная** (monthly) or **Поквартальная** (quarterly).
+
+![Name and billing](../../images/vm-create-name.png)
+
+### Create the Server
+
+Check the configuration and price in **Ваш заказ** (Your order) and click **Создать сервер** (Create server).
+
+![Your order](../../images/vm-create-summary.png)
+
+The server appears in the list with the **Запуск…** (Starting) status. In a few minutes, the status changes to **Работает** (Running), and the server is ready to use.
 
 > [!TIP]
 > **See also:**
 >
-> - **[Instance Overview](instance-overview.md)**
-> - **[Instance Backups](instance-backups.md)**
-> - **[VM Activity Logs](vm-activity-logs.md)**
+> - **[Virtual Machine Page](instance-overview.md)**
+> - **[Connect With SSH](connect-with-ssh.md)**
+> - **[Security Checklist](../security/security-checklist.md)**

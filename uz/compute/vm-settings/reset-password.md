@@ -1,22 +1,15 @@
 # Parolni tiklash
 
-## VM parolini tiklash
+Agar root paroli yoʻqolgan boʻlsa, bulut yangisini yaratishi mumkin.
 
-Agar virtual mashina parolini yoʻqotgan boʻlsangiz, uni tiklash mumkin.
+1. Server sahifasida **Управление** (Boshqaruv) yorligʻini oching.
+2. **Пароль root** (Root paroli) blokida **Сбросить пароль** (Parolni tiklash) ni bosing va amalni tasdiqlang.
 
----
+![«Управление» yorligʻi](../../../images/vm-tab-manage-1.png)
 
-- **VM Settings** yorligʻida **Reset Password** ni tanlang.
-- **Reset Password** tugmasini bosing.
-- Yangi parol **Overview** yorligʻidagi **Provisioning Password** maydonida koʻrsatiladi.
-
-> [!WARNING]
-> Parolni tiklash uchun virtual mashina qayta ishga tushiriladi. Joriy ishingizni oldindan saqlang.
-
-![Parolni tiklash](../../../images/vm-settings-reset-password.png)
+Yangi parol **Обзор** (Sharh) yorligʻidagi **Доступ к серверу** (Serverga kirish) blokida paydo boʻladi.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Virtual mashina sharhi](../instance-overview.md)**
-> - **[SSH kalitlar](ssh-keys.md)**
+> - **[Serverni boshqarish](settings.md)**

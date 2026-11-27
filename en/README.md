@@ -57,7 +57,7 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 ### VM Snapshots
 
-- [Create Instance Snapshot](vm-snapshots/create-instance-snapshot.md)
+- [Server Snapshots](vm-snapshots/create-instance-snapshot.md)
 
 ### Backups
 
@@ -77,7 +77,11 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 ### Affinity Groups
 
-- [Create Affinity Groups](affinity-groups/create-affinity-groups.md)
+- [Affinity Groups](affinity-groups/create-affinity-groups.md)
+
+### SSH Keys
+
+- [SSH Keys](ssh-keys/ssh-keys.md)
 
 ### Kubernetes
 
@@ -122,6 +126,10 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
   - [Server Backups with restic](object-storage/examples/server-backup-restic.md)
   - [Database Backups](object-storage/examples/database-backup.md)
   - [Nginx Proxy for S3](object-storage/examples/nginx-proxy.md)
+
+### Monitoring
+
+- [Monitoring](monitoring/monitoring.md)
 
 ### Networks
 

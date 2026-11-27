@@ -1,30 +1,17 @@
-# Block Storage
+# Server Disks
 
-## Block Storage Overview
+The **Диски** (Disks) tab of the server page shows the server's disks: the system disk and additional ones.
 
-Block Storage allows you to attach additional volumes to your virtual machine. Volumes act as independent, scalable disks for application data, backups, or other files, and can be detached and re-attached to other instances without data loss.
+![Server disks](../../../images/vm-tab-disks.png)
 
----
+- **Подключить диск** (Attach disk) — attach an existing additional disk to the server.
+- **Создать новый диск** (Create a new disk) — create a disk and attach it to the server right away.
+- **Изменить размер** (Resize) — enlarge the disk.
+- **Перейти ко всем дискам** (Go to all disks) — open the **Диски** (Disks) section.
 
-- On the **Virtual Machine Overview** page, open the **VM Settings** tab and select **Volumes**. The list shows the volumes of the instance, their storage type and size.
-- Click **+ Create Volumes** to create a new volume for this instance, or **+ Attach Volumes** to attach an existing one.
-- Use the icons on the volume card:
-  - the arrow — show the snapshots of the volume;
-  - **Create Template** — create a template from the volume;
-  - **Resize Volumes** — change the size of the volume;
-  - **Create Snapshot** — take a snapshot of the current state of the volume.
-
-![VM Volumes](../../../images/vm-usage-volume.png)
-
----
-
-### Conclusion
-
-Block Storage provides a reliable and modular way to manage your data independently of your virtual machines. Take snapshots regularly to protect critical data.
+For details, see **[Disks](../../volumes/create-volume.md)**.
 
 > [!TIP]
 > **See also:**
 >
-> - **[Create Volume](../../volumes/create-volume.md)**
-> - **[Volume Snapshot](../../volume-snapshots/create-volume-snapshot.md)**
-> - **[VM Snapshot](../../vm-snapshots/create-instance-snapshot.md)**
+> - **[Virtual Machine Page](../instance-overview.md)**

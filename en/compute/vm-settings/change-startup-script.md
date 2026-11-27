@@ -1,18 +1,16 @@
-# Change Startup Script
+# Startup Script
 
-## Change Startup Script
+The **startup script** is cloud-init (user data) that runs when the server is installed.
 
-Startup scripts are executed automatically when the virtual machine starts. Use them to install software, apply updates, or configure applications.
+1. On the server page, open the **Управление** (Manage) tab.
+2. In **Скрипт запуска** (Startup script), click **Изменить** (Change), enter the script and save.
 
----
+![Manage tab](../../../images/vm-tab-manage-1.png)
 
-- On the **VM Settings** tab, select **Change Startup Script**.
-- Enter the script and click **Change**.
+> [!NOTE]
+> The cloud doesn't return the previously set script, so the block says «Не возвращается облаком» (not returned by the cloud). The script runs when the server is installed, not on a server that is already running.
 
-![Change Startup Script](../../../images/vm-startup-script.png)
-
----
-
-### Conclusion
-
-A well-written startup script ensures consistent VM configuration. Check the script syntax before saving it to avoid errors at startup.
+> [!TIP]
+> **See also:**
+>
+> - **[Server Management](settings.md)**

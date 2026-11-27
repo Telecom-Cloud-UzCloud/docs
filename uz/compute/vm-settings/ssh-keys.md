@@ -1,25 +1,16 @@
-# SSH kalitlar
+# Server SSH kalitlari
 
-## SSH kalit orqali kirish
+Server yaratilganda tanlangan kalit unda allaqachon oʻrnatilgan. Bulut ishlayotgan serverga kalit qoʻsha olmaydi, shuning uchun yangi kalit serverning oʻziga — `~/.ssh/authorized_keys` fayliga qoʻshiladi. Bu toʻxtalishsiz bajariladi.
 
-SSH kalitlar virtual mashinaga parolsiz xavfsiz kirishni taʼminlaydi.
+1. Server sahifasida **Управление** (Boshqaruv) yorligʻini oching.
+2. **SSH-ключи** (SSH kalitlar) blokida **Ключи аккаунта** (Hisob kalitlari) dan kalitni tanlang va **Добавить ключ на сервер** (Kalitni serverga qoʻshish) ni bosing.
 
----
+![SSH kalitlar va xavfsizlik devori](../../../images/vm-tab-manage-2.png)
 
-- VM’ning SSH kalitlarini koʻrish uchun **VM Settings** yorligʻida **SSH Keys** ni tanlang.
-
-> [!WARNING]
-> SSH kalitni qayta tiklash uchun virtual mashinani toʻxtatish kerak.
-
-![SSH kalitlar](../../../images/vm-ssh.png)
-
----
-
-### Xulosa
-
-Kalit orqali autentifikatsiya paroldan xavfsizroq. SSH kalitlarni muntazam tekshirib turing va foydalanilmayotganlarini oʻchiring.
+Hisob kalitlari **SSH ключи** (SSH kalitlar) boʻlimida saqlanadi — **[SSH kalitlar](../../ssh-keys/ssh-keys.md)** ga qarang.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[SSH orqali ulanish](../connect-with-ssh.md)**
+> - **[Serverni boshqarish](settings.md)**
+> - **[SSH himoyasi](../../security/ssh-hardening.md)**

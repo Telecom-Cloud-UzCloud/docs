@@ -1,23 +1,17 @@
-# Tarif rejasini oʻzgartirish
+# Tarifni oʻzgartirish
 
-## VM tarif rejasini oʻzgartirish
+1. Server sahifasida **Управление** (Boshqaruv) yorligʻini oching.
+2. **Тариф и ресурсы** (Tarif va resurslar) blokida **Изменить** (Oʻzgartirish) ni bosing.
+3. Yangi tarifni tanlang yoki **Свой** (Oʻzingizniki) yorligʻida oʻz hajmingizni belgilang va **Сменить тариф** (Tarifni almashtirish) ni bosing.
 
-Yuklama oshganda VM resurslarini — vCPU soni va xotira hajmini oshirish mumkin.
+![Tarifni oʻzgartirish](../../../images/vm-change-plan.png)
 
----
+> [!IMPORTANT]
+> - Yangi resurslar kuchga kirishi uchun server qayta yuklanadi. Disklar va maʼlumotlar saqlanadi.
+> - Resurslarni kamaytirish qoʻllab-quvvatlanmaydi: faqat joriy tarifdan kichik boʻlmagan tariflar mavjud.
 
-- **VM Settings** yorligʻida **Change Plan** ni tanlang. Yuqorida joriy reja koʻrsatiladi.
-- **General Compute** yoki **GPU Compute** yorligʻida yangi rejani tanlang yoki **Custom Plan** qatorida oʻz konfiguratsiyangizni belgilang. Faqat joriy rejadan katta rejalar mavjud.
-
-> [!WARNING]
-> Tarif rejasini pasaytirish qoʻllab-quvvatlanmaydi. Yangi resurslar va sozlamalar kuchga kirishi uchun virtual mashinani qayta ishga tushirish kerak.
-
-- Sahifaning pastki qismida **Billing Cycle** ni tanlang, **Price Summary** ni tekshiring va **Review & Change Plan** tugmasini bosing.
-
-![VM tarif rejasini oʻzgartirish](../../../images/vm-change-plans.png)
-
----
-
-### Xulosa
-
-Rejani oʻzgartirish yuklama oshishi bilan VM resurslarini masshtablash imkonini beradi. Oʻzgartirishni qayta ishga tushirish foydalanuvchilarga taʼsir qilmaydigan vaqtga rejalashtiring.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Serverni boshqarish](settings.md)**
+> - **[Resurslar monitoringi](../monitoring-resources.md)**

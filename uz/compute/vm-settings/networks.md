@@ -1,23 +1,16 @@
-# Tarmoqlar
+# Server tarmogʻi
 
-## Tarmoqni sozlash
+Server sahifasidagi **Сеть** (Tarmoq) yorligʻida uning tarmoq interfeyslari va ommaviy IP manzillari koʻrsatiladi.
 
-Bu yerda VM’ning tarmoq interfeyslari koʻrsatiladi, shuningdek uni qoʻshimcha tarmoqlarga ulash mumkin.
+![Server tarmogʻi](../../../images/vm-tab-network.png)
 
----
-
-- **VM Settings** yorligʻida **Networks** ni tanlang. Har bir tarmoq uchun nomi, MAC manzili, IP manzili, niqobi va turi koʻrsatiladi. Standart tarmoq **Default** belgisi bilan belgilangan.
-- VM’ni boshqa tarmoqqa ulash uchun **+ Add Network** ni bosing.
-- Tarmoq kartochkasidagi belgilar yordamida tarmoqni asosiy qilish (**Make This Network as Default**) yoki uni uzish (**Remove Network**) mumkin.
-
-![Tarmoqni sozlash](../../../images/vm-networks.png)
-
----
-
-### Xulosa
-
-Tarmoqlarni boshqarish VM uchun ichki aloqa va ommaviy kirishni birlashtirish imkonini beradi.
+- **Сетевые интерфейсы** (Tarmoq interfeyslari) — server ulangan tarmoqlar, IP manzil, niqob va MAC manzil bilan. Asosiy interfeys **Основной** (Asosiy) belgisi bilan belgilangan.
+- **Подключить сеть** (Tarmoqni ulash) — serverni yana bir tarmoqqa ulash.
+- **Публичные IP** (Ommaviy IP’lar) — serverning ommaviy manzillari.
+- **Перейти ко всем сетям** (Barcha tarmoqlarga oʻtish) — **Сети** (Tarmoqlar) boʻlimini ochish.
 
 > [!TIP]
-> - **[VPC tarmoqlarini yaratish](../../networks/vpc-network/create-vpc-network.md)**
-> - **[Ommaviy tarmoqlarni yaratish](../../networks/public-network/create-public-network.md)**
+> **Shuningdek qarang:**
+>
+> - **[VPC tarmogʻi](../../networks/vpc-network/create-vpc-network.md)**
+> - **[Virtual mashina sahifasi](../instance-overview.md)**

@@ -1,61 +1,25 @@
 # Connect With RDP
 
-## Accessing Windows VMs via RDP Using UzCloud
+You connect to a Windows server with the Remote Desktop Protocol (RDP).
 
-**Remote Desktop Protocol (RDP)** enables you to securely connect to and manage your Windows Virtual Machine (VM) remotely. This guide provides a step-by-step process to access your Windows VM via RDP using UzCloud by retrieving the necessary credentials and establishing a secure connection.
+### Preparation
 
----
+1. On the server page, on the **Обзор** (Overview) tab, copy the **Публичный IP** (public IP), **Логин** (login) and **Пароль** (password). Click the eye icon to show the password.
+2. Open the RDP port. By default, only SSH (22) is open in the firewall of a new server, so on the **Управление** (Manage) tab, in **Файрвол** (Firewall), click **Добавить правило** (Add rule) and allow **TCP**, port **3389**. In **Источник (CIDR)** (Source), specify only your IP addresses, not `0.0.0.0/0` — see **[Firewall](vm-settings/firewall.md)**.
 
-### Access the Instance Overview
+![Connection details](../../images/vm-overview.png)
 
-- From the left side menu, locate and click on **Instances**.
-- Click the name of the VM you want to access.
-- On the **Overview** tab, find the **Username** and **Provisioning Password** fields and copy them for later use (click the eye icon to show the password).
+### Connect
 
-![Instance Overview](../../images/instance-overview-rdp.png)
+- **Windows** — press Win + R, type `mstsc` and press Enter.
+- **macOS** — install **Windows App** (formerly Microsoft Remote Desktop) from the App Store.
+- **Linux** — install an RDP client such as **Remmina** (`sudo apt install remmina`) and select the RDP protocol.
 
-### Launch the RDP Client
-
-To connect to the VM, open an RDP client on your local machine:
-
-- **Windows**:
-
-  - Press Win + R, type `mstsc`, and press Enter.
-  - Alternatively, search for **Remote Desktop Connection** in the Start menu.
-
-- **MacOS**:
-
-  - Download **Microsoft Remote Desktop** from the Mac App Store if not already installed.
-  - Open the Microsoft Remote Desktop application.
-
-- **Linux**:
-
-  - Install an RDP client such as **Remmina** (if not installed, run `sudo apt install remmina` on Ubuntu/Debian-based systems).
-  - Open Remmina and select **RDP** as the connection protocol.
-
-### Connect to the Windows VM
-
-- To open the RDP Client, launch the Remote Desktop Connection tool on your local machine.
-- Find the **Public IP** of your VM on the **Overview** tab in UzCloud.
-- Enter the public IP address in the RDP client.
-- When prompted, enter the **Username** and **Password** you copied from UzCloud.
-- If a security warning appears about the identity of the remote machine the check the **"Don't ask me again for connections to this computer"** and click **Yes**.
-- To initiate the connection, click **OK** or **Connect** to establish the remote session.
-
-### Managing Your Windows VM
-
-Once connected to your VM via RDP, you can now:
-
-- Fully control the Windows VM as if using it physically.
-- Install software and configure system settings.
-- Transfer files between your local machine and the VM using copy-paste or shared folders.
-
-### Conclusion
-
-By following this guide, you can easily connect to and manage your Windows VM using Remote Desktop Protocol (RDP) via UzCloud. RDP provides a secure and efficient way to access your virtual machines, enabling you to perform administrative tasks, install software, and transfer files seamlessly. For further assistance, refer to the UzCloud documentation or reach out to support.
+Enter the server's public IP, then the login and password. If a warning about the remote computer's certificate appears, confirm the connection.
 
 > [!TIP]
 > **See also:**
 >
 > - **[Connect With SSH](connect-with-ssh.md)**
 > - **[Console Access](console-access.md)**
+> - **[Network Access](../security/network-access.md)**

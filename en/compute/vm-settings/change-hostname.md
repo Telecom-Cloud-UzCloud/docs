@@ -1,22 +1,13 @@
 # Change Hostname
 
-## Change Hostname Settings
+The **hostname** is the server name inside the OS and on the network.
 
-The hostname is the name of your virtual machine in the network. You can change it to match your naming conventions.
+1. On the server page, open the **Управление** (Manage) tab.
+2. In **Имя хоста** (Hostname), click **Изменить** (Change), enter a new name and save.
 
----
+![Manage tab](../../../images/vm-tab-manage-1.png)
 
-- On the **VM Settings** tab, select **Change Hostname**.
-- Enter the new name in **Host Name/ Server Label** and click **Change Hostname**.
-- This changes the hostname recognized when the server is installed. For active servers, you can also change the hostname by logging into the OS.
-
-> [!WARNING]
-> Changing the hostname will restart your virtual machine.
-
-![Change Hostname Settings](../../../images/vm-settings-change-hostname.png)
-
----
-
-### Conclusion
-
-Use clear and consistent hostnames to identify servers more easily and integrate them with domain services.
+> [!TIP]
+> **See also:**
+>
+> - **[Server Management](settings.md)**
