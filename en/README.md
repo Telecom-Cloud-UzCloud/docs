@@ -128,6 +128,10 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 - [Monitoring](monitoring/monitoring.md)
 
+### Marketplace
+
+- [Marketplace](marketplace/marketplace.md)
+
 ### Networks
 
 - **VPC Network**

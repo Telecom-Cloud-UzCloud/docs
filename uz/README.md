@@ -128,6 +128,10 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 - [Monitoring](monitoring/monitoring.md)
 
+### Marketpleys
+
+- [Marketpleys](marketplace/marketplace.md)
+
 ### Tarmoqlar
 
 - **VPC tarmogʻi**

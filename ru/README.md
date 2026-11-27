@@ -128,6 +128,10 @@
 
 - [Мониторинг](monitoring/monitoring.md)
 
+### Маркетплейс
+
+- [Маркетплейс](marketplace/marketplace.md)
+
 ### Сети
 
 - **VPC-сеть**
