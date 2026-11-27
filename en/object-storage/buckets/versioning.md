@@ -6,7 +6,7 @@ The examples use **[AWS CLI](../tools/aws-cli.md)** configured for UzCloud. Repl
 
 ## Enable Versioning
 
-**In the console:** turn on **Bucket Versioning** when you create a bucket. See **[Manage Object Storage](../manage-object-storage.md)**.
+**In the console:** turn on **Версионирование** (Versioning) when you create a bucket — see **[Manage Object Storage](../manage-object-storage.md#create-a-bucket)**. For an existing bucket, use AWS CLI.
 
 **With AWS CLI:**
 

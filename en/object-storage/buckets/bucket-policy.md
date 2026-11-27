@@ -4,7 +4,7 @@ A **bucket policy** is a set of access rules in JSON format. Use it to make some
 
 The examples use **[AWS CLI](../tools/aws-cli.md)** configured for UzCloud. Replace `my-bucket` with the name of your bucket.
 
-**In the console**, you can set a policy in the **Bucket Policy** field when you create a bucket. **With AWS CLI**, save the policy to a file and apply it:
+A policy is set via the S3 API, for example **with AWS CLI**: save the policy to a file and apply it:
 
 ```bash
 aws s3api put-bucket-policy --bucket my-bucket --policy file://policy.json
@@ -56,7 +56,7 @@ Deny all requests except those from the specified addresses:
 ```
 
 > [!WARNING]
-> If you make a mistake in the list of addresses, you may lose access to the bucket from your tools as well. Check the policy on a test bucket first. To remove the policy, use the console or `delete-bucket-policy` from an allowed address.
+> If you make a mistake in the list of addresses, you may lose access to the bucket from your tools as well. Check the policy on a test bucket first. To remove the policy, run `delete-bucket-policy` from an allowed address.
 
 ## Forbid Deleting Objects
 

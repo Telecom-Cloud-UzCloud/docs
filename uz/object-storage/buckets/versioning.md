@@ -6,7 +6,7 @@ Misollarda UzCloud uchun sozlangan **[AWS CLI](../tools/aws-cli.md)** ishlatilad
 
 ## Versiyalashni yoqish
 
-**Konsolda:** bucket yaratishda **Bucket Versioning** ni yoqing. **[Obyektli xotirani boshqarish](../manage-object-storage.md)** ga qarang.
+**Konsolda:** bucket yaratishda **Версионирование** (Versiyalash) ni yoqing — **[Obyektli xotirani boshqarish](../manage-object-storage.md#bucket-yaratish)** ga qarang. Mavjud bucket uchun AWS CLI’dan foydalaning.
 
 **AWS CLI orqali:**
 

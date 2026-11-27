@@ -20,7 +20,7 @@ Ushbu nazorat roʻyxatida har bir VM’da nima qilish kerakligi keltirilgan. Har
 - Xavfsizlik yangilanishlari oʻrnatilganini tekshiring va yadro yangilangan boʻlsa, VM’ni qayta ishga tushiring.
 - Ochiq portlar va xavfsizlik devori qoidalari roʻyxatini koʻrib chiqing va keraksizlarini oʻchiring.
 - Operatsion tizim hali ishlab chiqaruvchi tomonidan qoʻllab-quvvatlanishini tekshiring (end of life).
-- UzCloud hisobingizning **Activity Logs** va **Login History** boʻlimlarini koʻrib chiqing.
+- Hisob sozlamalaridagi **Журнал действий** (Amallar jurnali) va serverlarning **Активность** (Faollik) yorligʻini koʻrib chiqing.
 
 ### Har chorakda
 

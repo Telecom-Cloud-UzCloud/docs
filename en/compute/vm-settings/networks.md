@@ -10,6 +10,9 @@ The **Сеть** (Network) tab of the server page shows the server's network int
 - **Перейти ко всем сетям** (Go to all networks) — open the **Сети** (Networks) section.
 
 > [!TIP]
+> Port forwarding and static NAT to a server are set up on an additional public IP in **Сети** (Networks) → **Публичные IP** (Public IPs) — see **[Public IP Addresses](../../networks/public-ip-address.md#port-forwarding)**.
+
+> [!TIP]
 > **See also:**
 >
 > - **[VPC Network](../../networks/vpc-network/create-vpc-network.md)**

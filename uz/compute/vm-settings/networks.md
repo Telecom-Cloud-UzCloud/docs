@@ -10,6 +10,9 @@ Server sahifasidagi **Сеть** (Tarmoq) yorligʻida uning tarmoq interfeyslari
 - **Перейти ко всем сетям** (Barcha tarmoqlarga oʻtish) — **Сети** (Tarmoqlar) boʻlimini ochish.
 
 > [!TIP]
+> Serverga portlarni yoʻnaltirish va static NAT qoʻshimcha ommaviy IP’da **Сети** (Tarmoqlar) → **Публичные IP** (Ommaviy IP’lar) boʻlimida sozlanadi — **[Ommaviy IP manzillar](../../networks/public-ip-address.md#portlarni-yoʻnaltirish)** ga qarang.
+
+> [!TIP]
 > **Shuningdek qarang:**
 >
 > - **[VPC tarmogʻi](../../networks/vpc-network/create-vpc-network.md)**

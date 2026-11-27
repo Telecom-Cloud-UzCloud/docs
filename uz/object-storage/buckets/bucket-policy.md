@@ -4,7 +4,7 @@
 
 Misollarda UzCloud uchun sozlangan **[AWS CLI](../tools/aws-cli.md)** ishlatiladi. `my-bucket` ni oʻz bucketingiz nomiga almashtiring.
 
-**Konsolda** siyosatni bucket yaratishda **Bucket Policy** maydonida belgilash mumkin. **AWS CLI orqali** siyosatni faylga saqlang va uni qoʻllang:
+Siyosat S3 API orqali belgilanadi, masalan **AWS CLI orqali**: siyosatni faylga saqlang va uni qoʻllang:
 
 ```bash
 aws s3api put-bucket-policy --bucket my-bucket --policy file://policy.json
@@ -56,7 +56,7 @@ Koʻrsatilgan manzillardan boshqa barcha soʻrovlarni taqiqlang:
 ```
 
 > [!WARNING]
-> Agar manzillar roʻyxatida xato qilsangiz, oʻz vositalaringizdan ham bucketga kirishni yoʻqotishingiz mumkin. Avval siyosatni test bucketida tekshiring. Siyosatni konsolda yoki ruxsat etilgan manzildan `delete-bucket-policy` buyrugʻi bilan oʻchirish mumkin.
+> Agar manzillar roʻyxatida xato qilsangiz, oʻz vositalaringizdan ham bucketga kirishni yoʻqotishingiz mumkin. Avval siyosatni test bucketida tekshiring. Siyosatni ruxsat etilgan manzildan `delete-bucket-policy` buyrugʻi bilan oʻchirish mumkin.
 
 ## Obyektlarni oʻchirishni taqiqlash
 

@@ -8,9 +8,9 @@ Most successful attacks exploit vulnerabilities that already have a fix. Install
 
 ### Step 1. Make a Backup
 
-Before any update, take a snapshot of the VM in the UzCloud console. See **[Create Instance Snapshot](../vm-snapshots/create-instance-snapshot.md)**.
+Before any update, take a server snapshot on the **Снапшоты** (Snapshots) tab of its page. See **[Server Snapshots](../vm-snapshots/create-instance-snapshot.md)**.
 
-![Take a VM snapshot](../../images/create-snapshot-vm.png)
+![Take a VM snapshot](../../images/vm-tab-snapshots.png)
 
 > [!WARNING]
 > A snapshot of a running database is not always consistent. Back up databases and important configuration files separately (for example, with `pg_dump` or `mysqldump`). A backup is only reliable once you have tested restoring it.
@@ -62,7 +62,7 @@ Reboot:
 sudo reboot
 ```
 
-You can also reboot the VM with the **Reboot** button on the VM page in the console. After the reboot, check the running kernel version:
+You can also reboot the VM with the **Перезагрузить** (Reboot) button on the server page in the console. After the reboot, check the running kernel version:
 
 ```bash
 uname -r

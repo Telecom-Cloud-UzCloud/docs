@@ -8,9 +8,9 @@ Muvaffaqiyatli hujumlarning aksariyati tuzatishi allaqachon mavjud boʻlgan zaif
 
 ### 1-qadam. Zaxira nusxa yarating
 
-Har qanday yangilanishdan oldin UzCloud konsolida VM snapshotini oling. **[VM snapshotini yaratish](../vm-snapshots/create-instance-snapshot.md)** ga qarang.
+Har qanday yangilanishdan oldin server sahifasining **Снапшоты** (Snapshotlar) yorligʻida server snapshotini oling. **[Server snapshotlari](../vm-snapshots/create-instance-snapshot.md)** ga qarang.
 
-![VM snapshoti](../../images/create-snapshot-vm.png)
+![VM snapshoti](../../images/vm-tab-snapshots.png)
 
 > [!WARNING]
 > Ishlayotgan maʼlumotlar bazasining snapshoti har doim ham yaxlit boʻlmaydi. Maʼlumotlar bazalari va muhim konfiguratsiya fayllarini alohida saqlang (masalan, `pg_dump` yoki `mysqldump` yordamida). Zaxira nusxa undan tiklashni sinab koʻrgandan keyingina ishonchli hisoblanadi.
@@ -62,7 +62,7 @@ VM’ni qayta ishga tushiring:
 sudo reboot
 ```
 
-VM’ni konsoldagi VM sahifasidagi **Reboot** tugmasi bilan ham qayta ishga tushirish mumkin. Qayta ishga tushirilgandan soʻng ishlayotgan yadro versiyasini tekshiring:
+VM’ni konsoldagi server sahifasidagi **Перезагрузить** (Qayta yuklash) tugmasi bilan ham qayta ishga tushirish mumkin. Qayta ishga tushirilgandan soʻng ishlayotgan yadro versiyasini tekshiring:
 
 ```bash
 uname -r

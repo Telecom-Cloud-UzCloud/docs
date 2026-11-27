@@ -37,7 +37,6 @@
   - [Сброс пароля](compute/vm-settings/reset-password.md)
   - [Изменение скрипта запуска](compute/vm-settings/change-startup-script.md)
   - [Межсетевой экран](compute/vm-settings/firewall.md)
-  - [Проброс портов](compute/vm-settings/port-forwarding.md)
   - [Сети](compute/vm-settings/networks.md)
   - [SSH-ключи](compute/vm-settings/ssh-keys.md)
   - [Параметры ВМ](compute/vm-settings/settings.md)

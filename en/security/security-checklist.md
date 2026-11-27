@@ -20,7 +20,7 @@ This checklist lists what to do on every VM. Each item links to a detailed guide
 - Check that security updates are installed, and reboot the VM if the kernel was updated.
 - Review the list of open ports and firewall rules, and remove the ones you no longer need.
 - Check that the operating system is still supported by its vendor (end of life).
-- Review the **Activity Logs** and **Login History** of your UzCloud account.
+- Review the **Журнал действий** (Activity log) in your account settings and the **Активность** (Activity) tab of servers.
 
 ### Every Quarter
 

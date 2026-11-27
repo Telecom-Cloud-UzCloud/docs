@@ -9,7 +9,7 @@ Misollarda UzCloud uchun sozlangan **[AWS CLI](../tools/aws-cli.md)** ishlatilad
 
 ## Object Lock bilan bucket yaratish
 
-**Konsolda:** bucket yaratishda **Bucket Versioning** va **Object Locking** ni yoqing.
+**Konsolda:** bucket yaratishda **Версионирование** (Versiyalash) va **Блокировка объектов (Object Lock)** ni yoqing.
 
 **AWS CLI orqali:**
 

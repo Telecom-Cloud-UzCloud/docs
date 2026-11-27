@@ -9,7 +9,7 @@ The examples use **[AWS CLI](../tools/aws-cli.md)** configured for UzCloud. Repl
 
 ## Create a Bucket with Object Lock
 
-**In the console:** turn on **Bucket Versioning** and **Object Locking** when you create the bucket.
+**In the console:** when you create the bucket, turn on **Версионирование** (Versioning) and **Блокировка объектов (Object Lock)**.
 
 **With AWS CLI:**
 

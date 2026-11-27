@@ -37,7 +37,6 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
   - [Reset Password](compute/vm-settings/reset-password.md)
   - [Change Startup Script](compute/vm-settings/change-startup-script.md)
   - [Firewall](compute/vm-settings/firewall.md)
-  - [Port Forwarding](compute/vm-settings/port-forwarding.md)
   - [Networks](compute/vm-settings/networks.md)
   - [SSH Keys](compute/vm-settings/ssh-keys.md)
   - [Settings](compute/vm-settings/settings.md)
