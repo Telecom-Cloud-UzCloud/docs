@@ -10,6 +10,7 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 - [Kirish](getting-started/introduction.md)
 - [Hisob sozlamalari](getting-started/profile-setup.md)
+- [Loyihalar](projects/create-project.md)
 
 ### Xavfsizlik
 
@@ -20,60 +21,43 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 - [Hisob xavfsizligi](security/account-security.md)
 - [CVE-2026-98432: Linux yadrosidagi TCP zaifligi](security/vulnerabilities/cve-2026-98432.md)
 
-### Loyihalar
+### Virtual mashinalar
 
-- [Loyihalar](projects/create-project.md)
-
-### Hisoblash
-
-- [Virtual mashina](compute/compute-instance.md)
-- [Virtual mashina sharhi](compute/instance-overview.md)
+- [Virtual mashina yaratish](compute/compute-instance.md)
+- [Virtual mashina sahifasi](compute/instance-overview.md)
 - [Resurslar monitoringi](compute/monitoring-resources.md)
-- **VM sozlamalari**
-  - [Blokli xotira](compute/vm-settings/block-storage.md)
-  - [Tarif rejasini oʻzgartirish](compute/vm-settings/change-plan.md)
+- **Serverni boshqarish**
+  - [Sharh](compute/vm-settings/settings.md)
+  - [Tarifni oʻzgartirish](compute/vm-settings/change-plan.md)
+  - [Operatsion tizimni oʻzgartirish](compute/vm-settings/change-os.md)
   - [Xost nomini oʻzgartirish](compute/vm-settings/change-hostname.md)
-  - [OT’ni oʻzgartirish](compute/vm-settings/change-os.md)
   - [Parolni tiklash](compute/vm-settings/reset-password.md)
-  - [Ishga tushirish skriptini oʻzgartirish](compute/vm-settings/change-startup-script.md)
-  - [Tarmoqlararo ekran](compute/vm-settings/firewall.md)
-  - [Tarmoqlar](compute/vm-settings/networks.md)
-  - [SSH kalitlar](compute/vm-settings/ssh-keys.md)
-  - [VM parametrlari](compute/vm-settings/settings.md)
+  - [Ishga tushirish skripti](compute/vm-settings/change-startup-script.md)
+  - [Server SSH kalitlari](compute/vm-settings/ssh-keys.md)
+  - [Xavfsizlik devori](compute/vm-settings/firewall.md)
+  - [Server disklari](compute/vm-settings/block-storage.md)
+  - [Server tarmogʻi](compute/vm-settings/networks.md)
 - [Konsolga kirish](compute/console-access.md)
-- [VM zaxira nusxalari](compute/instance-backups.md)
-- [VM faoliyat jurnali](compute/vm-activity-logs.md)
 - [SSH orqali ulanish](compute/connect-with-ssh.md)
 - [RDP orqali ulanish](compute/connect-with-rdp.md)
+- [Server zaxira nusxalari](compute/instance-backups.md)
+- [VM faollik jurnali](compute/vm-activity-logs.md)
+- [Qoʻshnichilik guruhlari](affinity-groups/create-affinity-groups.md)
+
+### Obrazlar
+
+- [Obrazlar va shablonlar](templates/create-templates.md)
+- [ISO obrazlar](iso/import-iso.md)
 
 ### Disklar
 
 - [Disklar](volumes/create-volume.md)
-
-### Disk snapshotlari
-
 - [Disk snapshotlari](volume-snapshots/create-volume-snapshot.md)
-
-### VM snapshotlari
-
-- [Server snapshotlari](vm-snapshots/create-instance-snapshot.md)
 
 ### Zaxira nusxalar
 
 - [Zaxira nusxalar](backups/create-backups.md)
-
-
-### Shablonlar
-
-- [Obrazlar va shablonlar](templates/create-templates.md)
-
-### ISO obrazlar
-
-- [ISO obrazlar](iso/import-iso.md)
-
-### Affinity guruhlari
-
-- [Qoʻshnichilik guruhlari](affinity-groups/create-affinity-groups.md)
+- [Server snapshotlari](vm-snapshots/create-instance-snapshot.md)
 
 ### SSH kalitlar
 
@@ -145,7 +129,7 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 - [VPN foydalanuvchilar](networks/vpn-users.md)
 - [Mijoz VPN shlyuzlari](networks/vpn-customer-gateway.md)
 
-### Yuklama muvozanatlagich
+### Muvozanatlagichlar
 
 - [Yuklama muvozanatlagich](load-balancer/load-balancer.md)
 

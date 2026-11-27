@@ -10,6 +10,7 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 - [Introduction](getting-started/introduction.md)
 - [Account Settings](getting-started/profile-setup.md)
+- [Projects](projects/create-project.md)
 
 ### Security
 
@@ -20,60 +21,43 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 - [Account Security](security/account-security.md)
 - [CVE-2026-98432: Linux Kernel TCP Vulnerability](security/vulnerabilities/cve-2026-98432.md)
 
-### Projects
+### Virtual Machines
 
-- [Projects](projects/create-project.md)
-
-### Compute
-
-- [Compute Instance](compute/compute-instance.md)
-- [Instance Overview](compute/instance-overview.md)
+- [Create a Virtual Machine](compute/compute-instance.md)
+- [Virtual Machine Page](compute/instance-overview.md)
 - [Monitoring Resources](compute/monitoring-resources.md)
-- **VM Settings**
-  - [Block Storage](compute/vm-settings/block-storage.md)
+- **Server Management**
+  - [Overview](compute/vm-settings/settings.md)
   - [Change Plan](compute/vm-settings/change-plan.md)
+  - [Change Operating System](compute/vm-settings/change-os.md)
   - [Change Hostname](compute/vm-settings/change-hostname.md)
-  - [Change OS](compute/vm-settings/change-os.md)
   - [Reset Password](compute/vm-settings/reset-password.md)
-  - [Change Startup Script](compute/vm-settings/change-startup-script.md)
+  - [Startup Script](compute/vm-settings/change-startup-script.md)
+  - [Server SSH Keys](compute/vm-settings/ssh-keys.md)
   - [Firewall](compute/vm-settings/firewall.md)
-  - [Networks](compute/vm-settings/networks.md)
-  - [SSH Keys](compute/vm-settings/ssh-keys.md)
-  - [Settings](compute/vm-settings/settings.md)
+  - [Server Disks](compute/vm-settings/block-storage.md)
+  - [Server Network](compute/vm-settings/networks.md)
 - [Console Access](compute/console-access.md)
-- [Instance Backups](compute/instance-backups.md)
-- [VM Activity Logs](compute/vm-activity-logs.md)
 - [Connect With SSH](compute/connect-with-ssh.md)
 - [Connect With RDP](compute/connect-with-rdp.md)
+- [Server Backups](compute/instance-backups.md)
+- [VM Activity Log](compute/vm-activity-logs.md)
+- [Affinity Groups](affinity-groups/create-affinity-groups.md)
 
-### Volumes
+### Images
+
+- [Images and Templates](templates/create-templates.md)
+- [ISO Images](iso/import-iso.md)
+
+### Disks
 
 - [Disks](volumes/create-volume.md)
-
-### Volume Snapshots
-
 - [Disk Snapshots](volume-snapshots/create-volume-snapshot.md)
-
-### VM Snapshots
-
-- [Server Snapshots](vm-snapshots/create-instance-snapshot.md)
 
 ### Backups
 
 - [Backups](backups/create-backups.md)
-
-
-### Templates
-
-- [Images and Templates](templates/create-templates.md)
-
-### ISOs
-
-- [ISO Images](iso/import-iso.md)
-
-### Affinity Groups
-
-- [Affinity Groups](affinity-groups/create-affinity-groups.md)
+- [Server Snapshots](vm-snapshots/create-instance-snapshot.md)
 
 ### SSH Keys
 
@@ -145,7 +129,7 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 - [VPN Users](networks/vpn-users.md)
 - [Customer VPN Gateways](networks/vpn-customer-gateway.md)
 
-### Load Balancer
+### Load Balancers
 
 - [Load Balancer](load-balancer/load-balancer.md)
 

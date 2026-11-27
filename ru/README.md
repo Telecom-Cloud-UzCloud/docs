@@ -10,6 +10,7 @@
 
 - [Введение](getting-started/introduction.md)
 - [Настройки аккаунта](getting-started/profile-setup.md)
+- [Проекты](projects/create-project.md)
 
 ### Безопасность
 
@@ -20,60 +21,43 @@
 - [Безопасность аккаунта](security/account-security.md)
 - [CVE-2026-98432: уязвимость TCP в ядре Linux](security/vulnerabilities/cve-2026-98432.md)
 
-### Проекты
+### Виртуальные машины
 
-- [Проекты](projects/create-project.md)
-
-### Вычисления
-
-- [Виртуальная машина](compute/compute-instance.md)
-- [Обзор виртуальной машины](compute/instance-overview.md)
+- [Создание виртуальной машины](compute/compute-instance.md)
+- [Страница виртуальной машины](compute/instance-overview.md)
 - [Мониторинг ресурсов](compute/monitoring-resources.md)
-- **Настройки ВМ**
-  - [Блочное хранилище](compute/vm-settings/block-storage.md)
-  - [Смена тарифного плана](compute/vm-settings/change-plan.md)
-  - [Изменение имени хоста](compute/vm-settings/change-hostname.md)
-  - [Смена ОС](compute/vm-settings/change-os.md)
+- **Управление сервером**
+  - [Обзор](compute/vm-settings/settings.md)
+  - [Смена тарифа](compute/vm-settings/change-plan.md)
+  - [Смена операционной системы](compute/vm-settings/change-os.md)
+  - [Смена имени хоста](compute/vm-settings/change-hostname.md)
   - [Сброс пароля](compute/vm-settings/reset-password.md)
-  - [Изменение скрипта запуска](compute/vm-settings/change-startup-script.md)
-  - [Межсетевой экран](compute/vm-settings/firewall.md)
-  - [Сети](compute/vm-settings/networks.md)
-  - [SSH-ключи](compute/vm-settings/ssh-keys.md)
-  - [Параметры ВМ](compute/vm-settings/settings.md)
+  - [Скрипт запуска](compute/vm-settings/change-startup-script.md)
+  - [SSH-ключи сервера](compute/vm-settings/ssh-keys.md)
+  - [Файрвол](compute/vm-settings/firewall.md)
+  - [Диски сервера](compute/vm-settings/block-storage.md)
+  - [Сеть сервера](compute/vm-settings/networks.md)
 - [Доступ к консоли](compute/console-access.md)
-- [Резервные копии ВМ](compute/instance-backups.md)
-- [Журнал активности ВМ](compute/vm-activity-logs.md)
 - [Подключение по SSH](compute/connect-with-ssh.md)
 - [Подключение по RDP](compute/connect-with-rdp.md)
+- [Бэкапы сервера](compute/instance-backups.md)
+- [Журнал активности ВМ](compute/vm-activity-logs.md)
+- [Группы соседства](affinity-groups/create-affinity-groups.md)
 
-### Тома
+### Образы
+
+- [Образы и шаблоны](templates/create-templates.md)
+- [ISO-образы](iso/import-iso.md)
+
+### Диски
 
 - [Диски](volumes/create-volume.md)
-
-### Снимки томов
-
 - [Снапшоты дисков](volume-snapshots/create-volume-snapshot.md)
-
-### Снимки ВМ
-
-- [Снапшоты сервера](vm-snapshots/create-instance-snapshot.md)
 
 ### Резервные копии
 
 - [Резервные копии](backups/create-backups.md)
-
-
-### Шаблоны
-
-- [Образы и шаблоны](templates/create-templates.md)
-
-### ISO-образы
-
-- [ISO-образы](iso/import-iso.md)
-
-### Группы привязки
-
-- [Группы соседства](affinity-groups/create-affinity-groups.md)
+- [Снапшоты сервера](vm-snapshots/create-instance-snapshot.md)
 
 ### SSH-ключи
 
@@ -145,7 +129,7 @@
 - [VPN-пользователи](networks/vpn-users.md)
 - [Клиентские VPN-шлюзы](networks/vpn-customer-gateway.md)
 
-### Балансировщик нагрузки
+### Балансировщики
 
 - [Балансировщик нагрузки](load-balancer/load-balancer.md)
 
