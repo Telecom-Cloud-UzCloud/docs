@@ -1,44 +1,67 @@
-# Zaxira nusxalar yaratish
+# Zaxira nusxalar
 
-## Virtual mashinalarning zaxira nusxalari
+**Zaxira nusxa** — server tizim diskining nusxasi. Undan nosozlik, maʼlumotlarning tasodifan oʻchirilishi yoki muvaffaqiyatsiz yangilanishdan keyin serverni tiklash mumkin.
 
-**Zaxira nusxalar** virtual mashina maʼlumotlarini saqlaydi va ularni tasodifiy oʻchirish, dasturiy nosozliklar va xavfsizlik tahdidlaridan himoya qiladi.
+Zaxira nusxalar **Резервные копии** (Zaxira nusxalar) boʻlimidagi **Бэкапы** (Zaxira nusxalar) yorligʻida joylashgan. **Снимки** (Snapshotlar) yorligʻi **[Server snapshotlari](../vm-snapshots/create-instance-snapshot.md)** maqolasida tasvirlangan.
 
-Zaxira nusxani istalgan vaqtda qoʻlda yaratish yoki **Schedules** boʻlimida jadval boʻyicha avtomatik yaratishni sozlash mumkin.
-
----
-
-### Zaxira nusxalarni koʻrish
-
-- Chap menyuda **Backups** ni bosing. Sahifada barcha zaxira nusxalar — qoʻlda va jadval boʻyicha yaratilganlari koʻrsatiladi: VM, nusxa turi (masalan, **Manual**), loyiha, joylashuv, hajm va holat.
-- Zaxira nusxa yaratish uchun **+ Create New** tugmasini bosing.
-
-![Zaxira nusxalar](../../images/backups-1.png)
-
-### Zaxira nusxani qoʻlda yaratish
+![Zaxira nusxalar](../../images/backups-page.png)
 
 > [!NOTE]
-> Alohida zaxira nusxalar qoʻlda yaratiladi va zaxiralash jadvallariga bogʻlanmagan.
+> - Server zaxira nusxasiga faqat tizim diski kiradi. Ulangan qoʻshimcha disklar unga kirmaydi.
+> - Zaxira nusxalar mintaqaning zaxira tarifi boʻyicha soatbay — diskning har bir GB uchun toʻlanadi. Tarif yaratish oynasida koʻrsatilgan.
 
-- Virtual mashina joylashgan loyihani tanlang.
+## Jadval boʻyicha zaxira nusxalar
 
-![Loyihani tanlash](../../images/backups-2.png)
+1. **Добавить расписание** (Jadval qoʻshish) ni bosing.
+2. **Сервер** (Server) ni tanlang.
+3. **Периодичность** (Davriylik: har kuni, kun ora, haftada bir yoki oyda bir), **Время запуска** (Ishga tushirish vaqti) va **Часовой пояс** (Vaqt mintaqasi) ni belgilang, masalan `Asia/Tashkent`.
+4. Birinchi ishga tushishni kutmaslik uchun **Сделать первый бэкап сразу** (Birinchi zaxira nusxani darhol yaratish) ni belgilang.
+5. **Включить** (Yoqish) ni bosing.
 
-- VM joylashuvini tanlang.
+![Zaxira nusxalar jadvali](../../images/backups-schedule-create.png)
 
-![Joylashuvni tanlash](../../images/backups-3.png)
+Jadval **Расписания** (Jadvallar) yorligʻida paydo boʻladi: unda keyingi zaxira nusxa vaqti, zaxira nusxalar soni va narxi koʻrsatiladi. Jadvalning oxirgi ikkitadan koʻp boʻlmagan zaxira nusxasi saqlanadi: yangisi paydo boʻlganda eng eskisi oʻchiriladi.
 
-- **Select Instance to Create Backup** blokida virtual mashinani tanlang.
-- **Price Summary** ni tekshiring (narx diskning har bir GB uchun soatiga hisoblanadi) va **Review & Create** tugmasini bosing.
+Jadvalni oʻzgartirish yoki oʻchirish uchun uning qatoridagi **…** ni bosing va **Изменить** (Oʻzgartirish) yoki **Отключить** (Oʻchirish) ni tanlang.
 
-![Zaxira nusxa yaratish](../../images/backups-4.png)
+> [!WARNING]
+> Jadval oʻchirilganda u boʻyicha olingan barcha zaxira nusxalar oʻchiriladi. Bir martalik zaxira nusxalar taʼsirlanmaydi.
 
-### Xulosa
+Zaxira nusxalarni server sahifasida ham yoqish mumkin — **[Server zaxira nusxalari](../compute/instance-backups.md)** ga qarang.
 
-Zaxira nusxalar maʼlumotlarni himoya qilish va nosozliklardan keyin tez tiklashning ishonchli usulidir. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+## Bir martalik zaxira nusxa
+
+Bir martalik zaxira nusxa yarating, masalan tizimni yangilashdan oldin:
+
+1. **Сделать бэкап** (Zaxira nusxa yaratish) ni bosing.
+2. **Сервер** (Server) ni tanlang va **Сделать бэкап** (Zaxira nusxa yaratish) ni bosing.
+
+![Bir martalik zaxira nusxa](../../images/backups-manual.png)
+
+Zaxira nusxa bir necha daqiqada yaratiladi va oʻchirilmaguncha toʻlanadi.
+
+## Zaxira nusxadan tiklash
+
+Barcha zaxira nusxalar — jadval boʻyicha va bir martalik — **Точки восстановления** (Tiklash nuqtalari) yorligʻida koʻrsatiladi.
+
+![Tiklash nuqtalari](../../images/backups-points.png)
+
+1. Serverni toʻxtating: bulut ishlayotgan serverni tiklashni rad etishi mumkin.
+2. Zaxira nusxa qatorida **…** → **Восстановить** (Tiklash) ni bosing.
+3. Tasdiqlash uchun server nomini kiriting va **Восстановить** (Tiklash) ni bosing.
+
+![Zaxira nusxadan tiklash](../../images/backups-restore.png)
+
+> [!WARNING]
+> Server diski zaxira nusxadagi holat bilan almashtiriladi. Ushbu zaxira nusxadan keyin yozilgan barcha maʼlumotlar yoʻqoladi.
+
+Zaxira nusxani oʻchirish uchun **…** → **Удалить** (Oʻchirish) ni bosing.
+
+> [!NOTE]
+> **Диски** (Disklar) yorligʻi alohida disklarning zaxira nusxalari uchun moʻljallangan. Hozircha disklarning zaxira nusxalari mavjud emas — qoʻshimcha disklarni **[snapshotlar](../volume-snapshots/create-volume-snapshot.md)** bilan saqlang.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[VM zaxira nusxalari](../compute/instance-backups.md)**
-> - **[VM snapshoti](../vm-snapshots/create-instance-snapshot.md)**
+> - **[Server zaxira nusxalari](../compute/instance-backups.md)**
+> - **[Server snapshotlari](../vm-snapshots/create-instance-snapshot.md)**

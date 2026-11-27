@@ -34,4 +34,4 @@ Hisobning barcha zaxira nusxalari va ulardan tiklash — **[Zaxira nusxalar](../
 > **Shuningdek qarang:**
 >
 > - **[Snapshotlar](../vm-snapshots/create-instance-snapshot.md)**
-> - **[Jadvallar](../schedules/schedules.md)**
+> - **[Zaxira nusxalar](../backups/create-backups.md)**

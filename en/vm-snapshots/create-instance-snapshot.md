@@ -24,6 +24,26 @@ The snapshot appears in the list. The storage price is shown above the name fiel
 
 To delete a snapshot, click the trash icon.
 
+## All Account Snapshots
+
+Snapshots of all servers and disks are in **Резервные копии** (Backups), on the **Снимки** (Snapshots) tab — on the **Серверы** (Servers) and **Диски** (Disks) sub-tabs.
+
+![Snapshots](../../images/snapshots-page.png)
+
+You can also take a snapshot of any server or disk here:
+
+1. Click **Сделать снимок** (Take snapshot).
+2. In **Что сохранить** (What to save), select **Сервер** (Server) or **Диск** (Disk), then the server or disk itself.
+3. Enter the **Название снимка** (Snapshot name) — at least 5 characters: Latin letters, digits, hyphens.
+4. Click **Создать снимок** (Create snapshot).
+
+![Create a snapshot](../../images/snapshots-create.png)
+
+> [!NOTE]
+> - A snapshot is created in a few minutes and billed hourly at the region's snapshot rate, per GB of saved disk.
+> - A server snapshot includes only its system disk. Save attached additional disks as separate snapshots.
+> - While a server has snapshots, an additional disk can't be attached to it.
+
 > [!TIP]
 > **See also:**
 >

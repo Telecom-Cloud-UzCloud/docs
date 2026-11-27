@@ -61,11 +61,8 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 ### Zaxira nusxalar
 
-- [Zaxira nusxalar yaratish](backups/create-backups.md)
+- [Zaxira nusxalar](backups/create-backups.md)
 
-### Jadvallar
-
-- [Jadvallar](schedules/schedules.md)
 
 ### Shablonlar
 

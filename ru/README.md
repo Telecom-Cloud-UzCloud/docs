@@ -61,11 +61,8 @@
 
 ### Резервные копии
 
-- [Создание резервных копий](backups/create-backups.md)
+- [Резервные копии](backups/create-backups.md)
 
-### Расписания
-
-- [Расписания](schedules/schedules.md)
 
 ### Шаблоны
 

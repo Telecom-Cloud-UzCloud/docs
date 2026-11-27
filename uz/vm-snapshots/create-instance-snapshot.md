@@ -24,6 +24,26 @@ Snapshot roʻyxatda paydo boʻladi. Saqlash narxi nom maydoni ustida koʻrsatilg
 
 Snapshotni oʻchirish uchun savat belgisini bosing.
 
+## Hisobning barcha snapshotlari
+
+Barcha server va disklarning snapshotlari **Резервные копии** (Zaxira nusxalar) boʻlimidagi **Снимки** (Snapshotlar) yorligʻida — **Серверы** (Serverlar) va **Диски** (Disklar) ichki yorliqlarida jamlangan.
+
+![Snapshotlar](../../images/snapshots-page.png)
+
+Shu yerda istalgan server yoki diskning snapshotini yaratish mumkin:
+
+1. **Сделать снимок** (Snapshot yaratish) ni bosing.
+2. **Что сохранить** (Nimani saqlash) maydonida **Сервер** (Server) yoki **Диск** (Disk) ni, soʻng serverning yoki diskning oʻzini tanlang.
+3. **Название снимка** (Snapshot nomi) ni kiriting — kamida 5 belgi: lotin harflari, raqamlar, defis.
+4. **Создать снимок** (Snapshot yaratish) ni bosing.
+
+![Snapshot yaratish](../../images/snapshots-create.png)
+
+> [!NOTE]
+> - Snapshot bir necha daqiqada yaratiladi va mintaqaning snapshot tarifi boʻyicha soatbay — saqlangan diskning har bir GB uchun toʻlanadi.
+> - Server snapshotiga faqat uning tizim diski kiradi. Ulangan qoʻshimcha disklarni alohida snapshotlar bilan saqlang.
+> - Serverda snapshotlar boʻlsa, unga qoʻshimcha disk ulab boʻlmaydi.
+
 > [!TIP]
 > **Shuningdek qarang:**
 >

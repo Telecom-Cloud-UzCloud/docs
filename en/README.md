@@ -61,11 +61,8 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 ### Backups
 
-- [Create Backups](backups/create-backups.md)
+- [Backups](backups/create-backups.md)
 
-### Schedules
-
-- [Schedules](schedules/schedules.md)
 
 ### Templates
 

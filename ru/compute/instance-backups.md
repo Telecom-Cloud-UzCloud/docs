@@ -34,4 +34,4 @@
 > **См. также:**
 >
 > - **[Снапшоты](../vm-snapshots/create-instance-snapshot.md)**
-> - **[Расписания](../schedules/schedules.md)**
+> - **[Резервные копии](../backups/create-backups.md)**

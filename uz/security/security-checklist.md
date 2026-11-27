@@ -13,7 +13,7 @@ Ushbu nazorat roʻyxatida har bir VM’da nima qilish kerakligi keltirilgan. Har
 - **Faqat SSH kalitlar orqali kiring.** VM yaratishda SSH kalit qoʻshing, soʻng parol orqali kirishni va root sifatida bevosita kirishni oʻchiring. **[SSH himoyasi](ssh-hardening.md)** ga qarang.
 - **Barcha yangilanishlarni oʻrnating va VM’ni qayta ishga tushiring.** Yangi VM bir necha hafta oldingi obrazdan yaratilgan boʻlishi mumkin. **[Operatsion tizimni yangilash](update-os.md)** ga qarang.
 - **Faqat kerakli portlarni oching.** SSH (22) va RDP (3389) ga faqat oʻz IP manzillaringizdan ruxsat bering, hech qachon `0.0.0.0/0` uchun emas. **[Tarmoqqa kirish](network-access.md)** ga qarang.
-- **Zaxira nusxalashni sozlang.** VM disklarini jadval boʻyicha zaxiralashni yoqing. **[Zaxira nusxalar](../backups/create-backups.md)** va **[Jadvallar](../schedules/schedules.md)** ga qarang.
+- **Zaxira nusxalashni sozlang.** Serverlarni jadval boʻyicha zaxiralashni yoqing va xavfli oʻzgarishlardan oldin bir martalik zaxira nusxa yoki snapshot yarating. **[Zaxira nusxalar](../backups/create-backups.md)** ga qarang.
 
 ### Har oy
 

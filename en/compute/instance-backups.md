@@ -34,4 +34,4 @@ All account backups and restoring from them are in **[Backups](../backups/create
 > **See also:**
 >
 > - **[Snapshots](../vm-snapshots/create-instance-snapshot.md)**
-> - **[Schedules](../schedules/schedules.md)**
+> - **[Backups](../backups/create-backups.md)**

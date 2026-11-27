@@ -13,7 +13,7 @@ This checklist lists what to do on every VM. Each item links to a detailed guide
 - **Sign in with SSH keys only.** Add an SSH key when you create the VM, then disable password login and direct root login. See **[SSH Hardening](ssh-hardening.md)**.
 - **Install all updates and reboot.** A new VM may be created from an image that is several weeks old. See **[Update the Operating System](update-os.md)**.
 - **Open only the ports you need.** Allow SSH (22) or RDP (3389) only from your IP addresses, never from `0.0.0.0/0`. See **[Network Access](network-access.md)**.
-- **Set up backups.** Configure scheduled backups of the VM disks. See **[Backups](../backups/create-backups.md)** and **[Schedules](../schedules/schedules.md)**.
+- **Set up backups.** Enable scheduled server backups and take a one-time backup or snapshot before risky changes. See **[Backups](../backups/create-backups.md)**.
 
 ### Every Month
 
