@@ -8,10 +8,10 @@ SSH orqali parollarni tanlash — ommaviy IP manzilga ega serverlarga qilinadiga
 
 ### 1-qadam. SSH kalit qoʻshing
 
-- VM yaratishda **Add SSH Key To Your Instance** blokida ommaviy SSH kalitingizni qoʻshing. **[Virtual mashina](../compute/compute-instance.md)** ga qarang.
-- Mavjud VM uchun kalitlarni VM sozlamalarining **SSH Keys** yorligʻida boshqarish mumkin. **[SSH kalitlar](../compute/vm-settings/ssh-keys.md)** ga qarang.
+- VM yaratishda **SSH-ключ** (SSH kalit) blokida SSH kalitingizni tanlang. **[Virtual mashina](../compute/compute-instance.md)** ga qarang.
+- Ishlayotgan serverga kalit server sahifasining **Управление** (Boshqaruv) yorligʻida qoʻshiladi. **[SSH kalitlar](../compute/vm-settings/ssh-keys.md)** ga qarang.
 
-![SSH kalit qoʻshish](../../images/kb-10.png)
+![SSH kalit qoʻshish](../../images/vm-create-ssh.png)
 
 Agar kalitingiz hali boʻlmasa, uni kompyuteringizda yarating:
 

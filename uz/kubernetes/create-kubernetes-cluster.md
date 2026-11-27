@@ -1,72 +1,60 @@
 # Kubernetes klasterini yaratish
 
-## Kubernetes klasteri
+UzCloud boshqariladigan **Kubernetes** klasterlarini taqdim etadi: bulut control plane va ishchi nodalarni loyihangizda joylashtiradi, siz esa klaster bilan `kubectl` orqali ishlaysiz.
 
-**Kubernetes** klasteri — bu konteynerlashtirilgan ilovalarni avtomatik va masshtablanuvchan tarzda birgalikda ishga tushiradigan oldindan sozlangan mashinalar (tugunlar) toʻplami. Kubernetes bir nechta tugunlarda ilova konteynerlarini joylashtirish, masshtablash va ishlatishni boshqaradi.
+**Kubernetes** boʻlimini oching va **Создать кластер** (Klaster yaratish) ni bosing.
 
-**UzCloud**’da boshqariladigan Kubernetes klasteri bir necha qadamda yaratiladi: konsol boshqaruv va ishchi tugunlarni, klaster tarmogʻini hamda API uchun yuklama muvozanatlagichni oʻzi yaratadi.
+## Mintaqa va versiya
 
----
+1. Nodalar ishlaydigan **Регион** (Mintaqa) ni tanlang. Keyinchalik klasterni boshqa mintaqaga koʻchirib boʻlmaydi.
+2. Kubernetes **Версия** (Versiya) sini tanlang. Ilovalar eskisini talab qilmasa, eng oxirgisini oling: versiyani keyin yangilash mumkin, orqaga qaytarib boʻlmaydi.
 
-### Kubernetes sahifasini oching
+![Mintaqa](../../images/k8s-create-region.png)
 
-- Chap menyuning **CONTAINERS** boʻlimida **Kubernetes** ni bosing. Sahifada klasterlaringiz koʻrsatiladi: loyiha, IP manzil, yaratilgan sana, joylashuv, toʻlov davri va holat.
-- Yuqori oʻng burchakdagi **+ Create New** tugmasini bosing. **Create Kubernetes** sahifasi ochiladi.
+![Versiya](../../images/k8s-create-version.png)
 
-![Kubernetes sahifasi](../../images/kb-1.png)
+## Control plane
 
-### Loyihani tanlang
+**Control plane** — klasterning «miyasi»: API server, rejalashtiruvchi va etcd. Ilovalar unda ishlamaydi. Konfiguratsiya qatʼiy va 200 tagacha nodali klaster uchun yetarli.
 
-- Resurslarni tartibga solish uchun klasterni loyihalaringizdan biriga biriktiring.
+Bir nechta control plane nodasi boʻlishi uchun **Высокая доступность (HA)** (Yuqori mavjudlik) ni yoqing: biri ishdan chiqsa, klaster ishlashda davom etadi. Prodakshen uchun tavsiya etiladi; har bir noda alohida toʻlanadi.
 
-![Loyihani tanlash](../../images/kb-2.png)
+![Control plane](../../images/k8s-create-control-plane.png)
 
-### Joylashuv va versiyani tanlang
+## Ishchi nodalar
 
-- Klaster joylashadigan maʼlumotlar markazini tanlang: **TASHKENT** yoki **FERGANA**.
-- **Select Version** blokida Kubernetes versiyasini tanlang.
+**Ishchi nodalar** (воркеры) — ilovalaringiz (podlar) ishlaydigan nodalar.
 
-![Joylashuv va versiya](../../images/kb-7.png)
+1. **Количество воркеров** (Ishchi nodalar soni) ni belgilang — nosozlikka chidamlilik uchun kamida 2 ta. Sonini keyin oʻzgartirish mumkin.
+2. **Тариф воркеров** (Ishchi nodalar tarifi) ni tanlang yoki **Свой** (Oʻzingizniki) kartochkasida oʻz vCPU va RAM’ingizni belgilang.
 
-### Tugun guruhlarini sozlang
+![Ishchi nodalar](../../images/k8s-create-workers.png)
 
-- **Master Group** — boshqaruv tugunlari uchun **Node Plan** ni tanlang. Bitta oʻrniga bir nechta boshqaruv tugunini ishga tushirish uchun **Enable High Availability** ni yoqing (standart holatda **Control Nodes: 1**).
-- **Worker Group** — ishchi tugunlar uchun **Node Plan** ni tanlang va **Node Count** maydonida ularning sonini belgilang (standart holatda 2). Yuklamalaringiz ishchi tugunlarda bajariladi.
+## Disk
 
-![Tugun guruhlari](../../images/kb-3.png)
+1. **Тип диска** (Disk turi) ni tanlang: **SSD Storage**, **HDD Storage** yoki **NVMe**.
+2. Har bir ishchi noda diskining hajmini belgilang. Unda konteyner obrazlari, loglar va vaqtinchalik fayllar saqlanadi; ilova maʼlumotlarini tomlarda saqlagan maʼqul.
+3. Klaster PersistentVolumeClaim uchun bulut disklarini oʻzi yaratishi va ulashi uchun **Драйвер дисков CSI** (CSI disk drayveri) ni yoqilgan holda qoldiring.
 
-### Diskni tanlang
+![Disk](../../images/k8s-create-disk.png)
 
-- **Select Disk Offering** blokida disk turini (**SSD**, **HDD** yoki **NVMe**) va tugunlar uchun diskni tanlang. Har bir variant uchun oylik va soatlik narx koʻrsatilgan.
+## SSH kalit, nom va toʻlov
 
-![Diskni tanlash](../../images/kb-4.png)
+1. **SSH-ключ** (SSH kalit) ni tanlang — u barcha nodalarga qoʻshiladi va nosozliklarni tekshirishda ularga kirish uchun kerak.
+2. **Имя кластера** (Klaster nomi) ni kiriting: kichik lotin harflari, raqamlar va defis. Klaster konsolda va kubeconfig’da shu nom bilan koʻrinadi.
+3. **Период оплаты** (Toʻlov davri) ni tanlang: **Почасовая** (Soatbay), **Помесячная** (Oylik) yoki **Поквартальная** (Choraklik).
 
-### SSH kalit, xotira va klaster nomi
+![SSH kalit, nom va toʻlov](../../images/k8s-create-name.png)
 
-- SSH kalit majburiy. **Add SSH Key To Your Instance** yonidagi **Add now** ni bosing, mavjud kalitni tanlang yoki nom kiriting va ommaviy kalitni joylashtiring, soʻng **Add SSH Key** tugmasini bosing.
+## Yaratish
 
-![SSH kalit maʼlumotlari](../../images/kb-10.png)
+**Ваш заказ** (Buyurtmangiz) ni tekshiring va **Создать кластер** (Klaster yaratish) ni bosing.
 
-- CSI (Container Storage Interface) drayverini avtomatik sozlash uchun **Enable Cloud Storage Integration** ni yoqing. Shunda Kubernetes yuklamalari doimiy tomlarni dinamik yaratishi va boshqarishi mumkin boʻladi.
-- **Cluster Name** maydoniga klasterning noyob nomini kiriting.
+![Buyurtmangiz](../../images/k8s-create-summary.png)
 
-### Klasterni yarating
-
-- Sahifaning pastki qismida **Billing Cycle** (toʻlov davri) ni tanlang: **Monthly** (oylik) yoki **Yearly** (yillik). **Price Summary** da tanlangan konfiguratsiya narxi koʻrsatiladi.
-- Konfiguratsiyani tekshiring va **Review & Create Cluster** tugmasini bosing.
-
-![Klasterni yaratish](../../images/kb-6.png)
-
-> [!NOTE]
-> Tarmoqni tanlash shart emas: UzCloud klaster uchun alohida tarmoq (masalan, `k8s-test-network`) va Kubernetes API uchun yuklama muvozanatlagich yaratadi.
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz UzCloud’da Kubernetes klasterini bir necha daqiqada yaratishingiz mumkin. Kubernetes klasterlari konteynerlashtirilgan ilovalarni yuqori mavjudlik bilan joylashtirish, masshtablash va boshqarishning kuchli vositasidir. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+Klaster bir necha daqiqada ishga tushadi. «Запуск…» (Ishga tushirilmoqda) holati yoʻqolgach, kubeconfig’ni yuklab oling — **[Kubernetes klasteri CLI orqali](kubernetes-cluster-via-cli.md)** ga qarang.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Kubernetes klasterini boshqarish](kubernetes-cluster-overview.md)**
-> - **[Yuklama muvozanatlagich](../load-balancer/load-balancer.md)**
-> - **[Affinity guruhlari](../affinity-groups/create-affinity-groups.md)**
+> - **[Kubernetes klasteri sharhi](kubernetes-cluster-overview.md)**

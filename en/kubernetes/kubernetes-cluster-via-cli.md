@@ -10,8 +10,8 @@
 
 The `kubectl` command-line tool uses kubeconfig files to find the information it needs to choose a cluster and communicate with the API server of a cluster.
 
-- Open your cluster on the **Kubernetes** page and click the **Download config file** button in the status bar, or go to the **Access** tab and click **Download Kubernetes cluster config**.
-- The **Access** tab also shows these instructions with the links and commands for your cluster's Kubernetes version.
+- Open the cluster in **Kubernetes** and click **Скачать kubeconfig** (Download kubeconfig) in the page header or on the **Доступ** (Access) tab.
+- The **Доступ** (Access) tab also shows the commands to connect.
 
 ### Download kubectl Tool
 

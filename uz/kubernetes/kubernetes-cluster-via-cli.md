@@ -10,8 +10,8 @@
 
 `kubectl` buyruqlar satri vositasi klasterni aniqlash va uning API serveriga ulanish uchun kubeconfig fayllaridan foydalanadi.
 
-- **Kubernetes** sahifasida klasterni oching va holat satridagi **Download config file** tugmasini bosing yoki **Access** yorligʻiga oʻting va **Download Kubernetes cluster config** ni bosing.
-- **Access** yorligʻida ushbu koʻrsatma klasteringizning Kubernetes versiyasi uchun havolalar va buyruqlar bilan ham keltirilgan.
+- **Kubernetes** boʻlimida klasterni oching va sahifa sarlavhasida yoki **Доступ** (Kirish) yorligʻida **Скачать kubeconfig** (kubeconfig’ni yuklab olish) ni bosing.
+- **Доступ** (Kirish) yorligʻida ulanish buyruqlari ham keltirilgan.
 
 ### kubectl’ni yuklab olish
 

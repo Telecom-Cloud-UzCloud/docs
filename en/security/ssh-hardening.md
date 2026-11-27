@@ -8,10 +8,10 @@ Password guessing over SSH is the most common attack on servers with a public IP
 
 ### Step 1. Add an SSH Key
 
-- When you create a VM, add your public SSH key in the **Add SSH Key To Your Instance** block. See **[Compute Instance](../compute/compute-instance.md)**.
-- For an existing VM, you can manage keys on the **SSH Keys** tab of the VM settings. See **[SSH Keys](../compute/vm-settings/ssh-keys.md)**.
+- When you create a VM, select your SSH key in the **SSH-ключ** (SSH key) block. See **[Compute Instance](../compute/compute-instance.md)**.
+- To a running server, a key is added on the **Управление** (Manage) tab of the server page. See **[SSH Keys](../compute/vm-settings/ssh-keys.md)**.
 
-![Add an SSH key](../../images/kb-10.png)
+![Add an SSH key](../../images/vm-create-ssh.png)
 
 If you don't have a key yet, create one on your computer:
 
