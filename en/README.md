@@ -9,7 +9,7 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 ### Getting Started
 
 - [Introduction](getting-started/introduction.md)
-- [Profile Setup](getting-started/profile-setup.md)
+- [Account Settings](getting-started/profile-setup.md)
 
 ### Security
 

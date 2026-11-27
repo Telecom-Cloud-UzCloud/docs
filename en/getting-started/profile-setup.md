@@ -1,138 +1,70 @@
-# Profile Setup
+# Account Settings
 
-## Setup User Profile in UzCloud
+**Настройки** (Settings) opens from the user menu at the bottom of the left panel. It has five tabs: **Профиль** (Profile), **Безопасность** (Security), **Команда** (Team), **Реквизиты** (Company details) and **Журнал действий** (Activity log).
 
-The **UzCloud** profile lets you manage your personal and company information, interface preferences, security settings, API access, users and roles, quotas, and account activity. To open it, click your name in the top-right corner of the console.
+## Profile
 
-![Profile Page](../../images/profile-page.png)
+The **Профиль** (Profile) tab shows personal details, role, account number (CRN) and last login time.
 
-### Update Your Personal Information
+![Profile](../../images/settings-profile.png)
 
-Keep your personal details up to date so that your profile reflects accurate information.
+- **Имя** (Name) is visible to team members and in the activity log. Change it and click **Сохранить** (Save).
+- **Почта** (Email) is the account login. It is changed through **[support](../support/support.md)**.
+- **Язык** (Language) — the language of the console interface and platform emails. It changes immediately.
+- **SSH-ключи** (SSH keys) — a link to the keys section — see **[SSH Keys](../ssh-keys/ssh-keys.md)**.
 
-- Open **Personal Details** in the profile menu.
-- Click the pencil icon to edit the details.
-- Update **Name**, **Address Line 1**, **Country**, **State** and **City**.
-- Click **Submit** to save changes.
+## Security
 
-![Personal Details](../../images/profile-personal-details.png)
+![Security](../../images/settings-security.png)
 
-- To change your email address or mobile number, click **Change** next to the field in the **Profile Details** block. You will need to complete verification for the new value.
+### Password
 
-### Manage Company and Billing Information
+Enter the **Текущий пароль** (Current password), the **Новый пароль** (New password — at least 8 characters: a digit, a lowercase and an uppercase letter, a special character) and repeat it. Click **Сменить пароль** (Change password).
 
-Accurate billing information is essential for invoices and payments.
+### Two-Factor Authentication
 
-- Open **Company Details** in the profile menu.
-- Click the pencil icon to edit the details.
-- Fill in **Organization Name** and the **Billing Details**: billing address, website, country, state, city, INN (taxpayer identification number), billing name, billing email and an additional billing email.
-- Save the changes.
+When you sign in with a password, the platform also asks for a code sent to your email. Click **Включить 2FA** (Enable 2FA) and confirm with the code from the email.
 
-![Company and Billing Details](../../images/profile-billing-details.png)
+### API Token
 
-### Customize Account Preferences
+A personal API access token gives the same rights as your account. Click **Включить доступ по API** (Enable API access) to issue a token. Keep it like a password; if it leaks, reissue the token or turn off API access. Links to the API documentation are on the same tab.
 
-- Open **Account Preferences** in the profile menu.
-- In **Theme mode**, choose **Light Mode** or **Dark Mode**. The change is applied instantly.
-- In **App Language**, choose the console language: **English**, **Russian** or **Uzbek**.
+## Team
 
-> [!NOTE]
-> Screenshots and interface element names in this documentation are shown for the English version of the console.
+To let colleagues work with resources without sharing a password, add them as account users.
 
-![Account Preferences](../../images/profile-account-preference.png)
+![Team](../../images/settings-team.png)
 
-### Change Date and Time Settings
+### Add a User
 
-- Open **Date & Time** in the profile menu.
-- Choose your **Preferred Time Zone** and **Preferred Date Time Format**.
-- Click **Submit** to apply the changes.
+1. Click **Добавить пользователя** (Add user).
+2. Enter the **Имя** (Name) and **Почта** (Email).
+3. Select the **Роль** (Role) — a set of permissions.
+4. Select the **Проекты** (Projects): the user sees only resources of the selected projects.
+5. Keep **Пусть пользователь сам задаст пароль по ссылке из письма** (Let the user set a password via the email link) selected and click **Добавить пользователя** (Add user).
 
-> [!NOTE]
-> The selected time zone and format are used for display only. All processing is done in the Asia/Samarkand time zone.
+![Add a user](../../images/settings-team-add.png)
 
-![Date and Time Settings](../../images/profile-date-and-time-settings.png)
+### Roles
 
-### Secure Your Account with Two-Factor Authentication
+The built-in roles — **Owner**, **Service Administrator** (manage all services) and **Service Viewer** (view only) — can't be changed. To set your own permissions, click **Создать роль** (Create role), enter the **Название** (Name) and **Описание** (Description) and select **Разрешения** (Permissions) per service: **Read** or **Manage**.
 
-Enhance security by enabling **Two-Factor Authentication (2FA)**: each time you sign in, you will need to enter your password and a one-time code sent to your email.
+![Create a role](../../images/settings-role-create.png)
 
-- Open **Authentication** in the profile menu.
-- In the **Email Authentication** block, click **SET UP**.
-- Confirm your email address and enter the one-time code (OTP) sent to it.
-- To require 2FA for all users of your account, turn on the **Enable** switch in the **2FA Enforcement Status** block.
+## Company Details
 
-![Two-Factor Authentication Setup](../../images/profile-auth-two-factor-auth.png)
+The **Реквизиты** (Company details) tab holds company data: name, phone, address, billing recipient and email, website and tax ID (INN). This data goes into invoices and acts — check it before paying and click **Сохранить** (Save).
 
-### Change Your Password
+![Company details](../../images/settings-company.png)
 
-- Open **Authentication** in the profile menu and click **Change Password**.
-- Enter your **Current Password**, then enter and confirm the **New Password**.
-- Click **Change Password** to save changes.
+## Activity Log
 
-![Change Password](../../images/profile-change-password.png)
+The **Журнал действий** (Activity log) tab collects actions of account users on resources and settings: creation, changes and deletion. Click **Обновить** (Refresh) to load new entries. Events of a single server are also shown on its **Активность** (Activity) tab — see **[VM Activity Logs](../compute/vm-activity-logs.md)**.
 
-### API Access
+![Activity log](../../images/settings-activity.png)
 
-The **API** section lets you work with UzCloud through the API using a personal access token.
-
-- Open **API** in the profile menu.
-- Click **Enable API** to create a **Personal Access Token**. The token expiry date is shown under the token; use the copy icon to copy it.
-- To revoke API access, click **Disable API**.
-- Links to the API documentation are shown at the top of the page.
-
-> [!WARNING]
-> Keep your token secret: anyone who has it can manage your resources.
-
-![API Access](../../images/profile-api.png)
-
-### Add a New User
-
-The **Users** section lets you add users to your account and assign roles to them.
-
-- Open **Users** in the profile menu. The list shows each user's name, email, role, creation date, last login and status.
-- Click **+ Add New User**, enter the user details, select a role and save.
-- Use the **Actions** menu to edit a user or resend the invitation.
-
-![Users](../../images/user.png)
-
-### Assign User Roles and Permissions
-
-The **Roles** section shows the available roles and their permissions.
-
-- Open **Roles** in the profile menu.
-- Select a role to view its description and permissions. Predefined roles: **Owner**, **Service Administrator** and **Service Viewer**.
-- Click the **+** button to create a new role with custom permissions.
-
-![Roles](../../images/roles.png)
-
-### View and Increase Quotas
-
-The **Account Limit** section (the **Quota** page) shows resource limits and usage for each zone.
-
-- Open **Account Limit** in the profile menu.
-- On the **Quota Limits** tab, select a zone to see the limit, usage and available amount of each resource.
-- Click **Request To Increase** next to a resource to request a higher limit. The request status is shown in the **Request Status** column.
-- The **Quota Usages Report** tab shows a usage report.
-
-![Quota](../../images/req.png)
-
-### Track Activity Logs
-
-The **Activity Logs** section records actions performed in your account: IP address, user, project, action type, description, time and status.
-
-- Open **Activity Logs** in the profile menu.
-- Use the search bar to filter logs by keyword.
-
-![Activity Logs](../../images/activity.png)
-
-### Review Login History
-
-The **Login History** section shows all sign-ins to your account, including unsuccessful attempts.
-
-- Open **Login History** in the profile menu.
-
-![Login History](../../images/loginhist.png)
-
-### Conclusion
-
-By following this guide, you can manage your UzCloud profile, strengthen account security, and configure the console to suit your needs.
+> [!TIP]
+> **See also:**
+>
+> - **[Account Security](../security/account-security.md)**
+> - **[Billing and Balance](../billing/billing-summary.md)**

@@ -23,9 +23,9 @@ With UzCloud, organizations can simplify the operation of their cloud infrastruc
 
 ## Profile Setup
 
-- **[Set Up Your Profile](profile-setup.md#update-your-personal-information)** — manage your name, contact details, and address.
-- **[Set Up Two-Factor Authentication](profile-setup.md#secure-your-account-with-two-factor-authentication)** — secure your profile with 2FA.
-- **[Add New Users](profile-setup.md#add-a-new-user)** — add new users to your account and assign roles with permissions.
+- **[Set Up Your Profile](profile-setup.md#profile)** — manage your name, contact details, and address.
+- **[Set Up Two-Factor Authentication](profile-setup.md#two-factor-authentication)** — secure your profile with 2FA.
+- **[Add New Users](profile-setup.md#add-a-user)** — add new users to your account and assign roles with permissions.
 
 ## 🚀 Next Steps
 

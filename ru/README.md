@@ -9,7 +9,7 @@
 ### Начало работы
 
 - [Введение](getting-started/introduction.md)
-- [Настройка профиля](getting-started/profile-setup.md)
+- [Настройки аккаунта](getting-started/profile-setup.md)
 
 ### Безопасность
 

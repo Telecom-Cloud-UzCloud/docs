@@ -10,12 +10,11 @@ UzCloud hisobingizni boshqaradigan kishi barcha VM’lar, disklar va zaxira nusx
 
 Ikki bosqichli autentifikatsiya (2FA) parol sizib chiqsa ham hisobni himoya qiladi: har safar kirishda elektron pochtaga yuborilgan bir martalik kodni ham kiritish kerak boʻladi.
 
-- **Profile → Authentication** ni oching va **Email Authentication** blokida **SET UP** ni bosing.
-- Agar siz hisob egasi boʻlsangiz, **2FA Enforcement Status** ni yoqing: shunda hisobning barcha foydalanuvchilari tizimga kirish uchun ikki bosqichli autentifikatsiyani yoqishi shart boʻladi.
+**Настройки** (Sozlamalar) → **Безопасность** (Xavfsizlik) yorligʻini oching va **Двухфакторная аутентификация** (Ikki bosqichli autentifikatsiya) blokida **Включить 2FA** (2FA’ni yoqish) ni bosing. Jamoaning har bir foydalanuvchisidan oʻz profilida 2FA’ni yoqishni soʻrang.
 
-![Ikki bosqichli autentifikatsiya](../../images/security-2fa.png)
+![Ikki bosqichli autentifikatsiya](../../images/settings-security.png)
 
-Shuningdek **[Profilni sozlash](../getting-started/profile-setup.md#ikki-bosqichli-autentifikatsiya)** ga qarang.
+Shuningdek **[Hisob sozlamalari](../getting-started/profile-setup.md#ikki-bosqichli-autentifikatsiya)** ga qarang.
 
 ### Murakkab va noyob paroldan foydalaning
 
@@ -23,11 +22,11 @@ Boshqa xizmatlarda ishlatmaydigan uzun paroldan foydalaning va uni parollar mene
 
 ### Foydalanuvchilar va rollarni ajrating
 
-- Barcha xodimlar uchun bitta hisobdan foydalanmang. Har bir xodim uchun alohida foydalanuvchi qoʻshing: **Profile → Users**.
+- Barcha xodimlar uchun bitta hisobdan foydalanmang. Har bir xodim uchun alohida foydalanuvchi qoʻshing: **Настройки** (Sozlamalar) → **Команда** (Jamoa).
 - Har bir foydalanuvchiga faqat kerakli rolni bering. Masalan, buxgalterga VM’larni boshqarish emas, billingga kirish kerak.
 - Kirish endi kerak boʻlmagan foydalanuvchilarni, masalan xodim ishdan ketgandan keyin, oʻchiring.
 
-**[Profilni sozlash](../getting-started/profile-setup.md#yangi-foydalanuvchi-qoʻshish)** ga qarang.
+**[Hisob sozlamalari](../getting-started/profile-setup.md#foydalanuvchi-qoʻshish)** ga qarang.
 
 ### API tokenlari va kirish kalitlarini xavfsiz saqlang
 
@@ -38,9 +37,9 @@ Boshqa xizmatlarda ishlatmaydigan uzun paroldan foydalaning va uni parollar mene
 
 ### Hisobdagi faollikni kuzatib boring
 
-Profildagi **Activity Logs** va **Login History** boʻlimlarini muntazam koʻrib chiqing. Notanish kirishlar yoki siz bajarmagan amallar — parolni oʻzgartirish va qoʻllab-quvvatlash xizmatiga murojaat qilish uchun sabab.
+Sozlamalardagi **Журнал действий** (Amallar jurnali) va serverlarning **Активность** (Faollik) yorligʻini muntazam koʻrib chiqing. Notanish kirishlar yoki siz bajarmagan amallar — parolni oʻzgartirish va qoʻllab-quvvatlash xizmatiga murojaat qilish uchun sabab.
 
-![Kirishlar tarixi](../../images/loginhist.png)
+![Amallar jurnali](../../images/settings-activity.png)
 
 ---
 

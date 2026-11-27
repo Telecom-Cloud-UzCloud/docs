@@ -9,7 +9,7 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 ### Ishni boshlash
 
 - [Kirish](getting-started/introduction.md)
-- [Profilni sozlash](getting-started/profile-setup.md)
+- [Hisob sozlamalari](getting-started/profile-setup.md)
 
 ### Xavfsizlik
 

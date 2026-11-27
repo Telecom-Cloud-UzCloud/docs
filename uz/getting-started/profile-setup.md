@@ -1,138 +1,70 @@
-# Profilni sozlash
+# Hisob sozlamalari
 
-## UzCloud’da foydalanuvchi profilini sozlash
+**Настройки** (Sozlamalar) boʻlimi chap panel pastidagi foydalanuvchi menyusidan ochiladi. Unda beshta yorliq bor: **Профиль** (Profil), **Безопасность** (Xavfsizlik), **Команда** (Jamoa), **Реквизиты** (Rekvizitlar) va **Журнал действий** (Amallar jurnali).
 
-**UzCloud** profili shaxsiy va kompaniya maʼlumotlarini, interfeys va xavfsizlik sozlamalarini, API’ga kirishni, foydalanuvchilar va rollarni, kvotalarni hamda akkauntdagi faoliyatni boshqarish imkonini beradi. Profilni ochish uchun konsolning yuqori oʻng burchagidagi ismingizni bosing.
+## Profil
 
-![Profil sahifasi](../../images/profile-page.png)
+**Профиль** (Profil) yorligʻida shaxsiy maʼlumotlar, rol, hisob raqami (CRN) va oxirgi kirish vaqti koʻrsatiladi.
 
-### Shaxsiy maʼlumotlarni yangilash
+![Profil](../../images/settings-profile.png)
 
-Shaxsiy maʼlumotlaringizni dolzarb holatda saqlang.
+- **Имя** (Ism) jamoa aʼzolariga va amallar jurnalida koʻrinadi. Uni oʻzgartiring va **Сохранить** (Saqlash) ni bosing.
+- **Почта** (Pochta) — hisob logini. U **[qoʻllab-quvvatlash xizmati](../support/support.md)** orqali oʻzgartiriladi.
+- **Язык** (Til) — konsol interfeysi va platforma xatlari tili. Darhol oʻzgaradi.
+- **SSH-ключи** (SSH kalitlar) — kalitlar boʻlimiga havola — **[SSH kalitlar](../ssh-keys/ssh-keys.md)** ga qarang.
 
-- Profil menyusida **Personal Details** ni oching.
-- Tahrirlash uchun qalam belgisini bosing.
-- **Name** (ism), **Address Line 1** (manzil), **Country** (mamlakat), **State** (viloyat) va **City** (shahar) ni oʻzgartiring.
-- Oʻzgarishlarni saqlash uchun **Submit** tugmasini bosing.
+## Xavfsizlik
 
-![Shaxsiy maʼlumotlar](../../images/profile-personal-details.png)
+![Xavfsizlik](../../images/settings-security.png)
 
-- Email yoki telefon raqamini oʻzgartirish uchun **Profile Details** blokidagi maydon yonida **Change** tugmasini bosing. Yangi qiymatni tasdiqlash kerak boʻladi.
+### Parol
 
-### Kompaniya va toʻlov maʼlumotlari
-
-Hisob-fakturalar va toʻlovlar uchun toʻgʻri toʻlov maʼlumotlari zarur.
-
-- Profil menyusida **Company Details** ni oching.
-- Tahrirlash uchun qalam belgisini bosing.
-- **Organization Name** (tashkilot nomi) va **Billing Details** blokini toʻldiring: toʻlov manzili, veb-sayt, mamlakat, viloyat, shahar, INN (STIR), toʻlovchi nomi, toʻlov emaili va qoʻshimcha toʻlov emaili.
-- Oʻzgarishlarni saqlang.
-
-![Kompaniya va toʻlov maʼlumotlari](../../images/profile-billing-details.png)
-
-### Akkaunt sozlamalari
-
-- Profil menyusida **Account Preferences** ni oching.
-- **Theme mode** blokida **Light Mode** (yorugʻ mavzu) yoki **Dark Mode** (qorongʻi mavzu) ni tanlang. Oʻzgarish darhol qoʻllaniladi.
-- **App Language** blokida konsol tilini tanlang: **English**, **Russian** yoki **Uzbek**.
-
-> [!NOTE]
-> Ushbu hujjatlardagi skrinshotlar va interfeys elementlari nomlari konsolning inglizcha versiyasi uchun keltirilgan.
-
-![Akkaunt sozlamalari](../../images/profile-account-preference.png)
-
-### Sana va vaqt sozlamalari
-
-- Profil menyusida **Date & Time** ni oching.
-- **Preferred Time Zone** (vaqt mintaqasi) va **Preferred Date Time Format** (sana va vaqt formati) ni belgilang.
-- Oʻzgarishlarni qoʻllash uchun **Submit** tugmasini bosing.
-
-> [!NOTE]
-> Tanlangan vaqt mintaqasi va format faqat koʻrsatish uchun ishlatiladi. Barcha amallar Asia/Samarkand vaqt mintaqasida qayta ishlanadi.
-
-![Sana va vaqt sozlamalari](../../images/profile-date-and-time-settings.png)
+**Текущий пароль** (Joriy parol), **Новый пароль** (Yangi parol — kamida 8 belgi: raqam, kichik va katta harf, maxsus belgi) ni kiriting va uni takrorlang. **Сменить пароль** (Parolni almashtirish) ni bosing.
 
 ### Ikki bosqichli autentifikatsiya
 
-Xavfsizlikni oshirish uchun **ikki bosqichli autentifikatsiyani (2FA)** yoqing: har safar tizimga kirishda parol va emailga yuborilgan bir martalik kodni kiritish kerak boʻladi.
+Parol bilan kirishda platforma qoʻshimcha ravishda pochtaga yuborilgan kodni soʻraydi. **Включить 2FA** (2FA’ni yoqish) ni bosing va xatdagi kod bilan tasdiqlang.
 
-- Profil menyusida **Authentication** ni oching.
-- **Email Authentication** blokida **SET UP** tugmasini bosing.
-- Elektron pochta manzilingizni tasdiqlang va unga yuborilgan bir martalik kodni (OTP) kiriting.
-- 2FA’ni akkauntning barcha foydalanuvchilari uchun majburiy qilish uchun **2FA Enforcement Status** blokidagi **Enable** oʻtkazgichini yoqing.
+### API token
 
-![Ikki bosqichli autentifikatsiyani sozlash](../../images/profile-auth-two-factor-auth.png)
+Platforma API’siga shaxsiy kirish tokeni hisobingiz bilan bir xil huquqlarni beradi. Token chiqarish uchun **Включить доступ по API** (API orqali kirishni yoqish) ni bosing. Uni parol kabi saqlang; sizib chiqsa, tokenni qayta chiqaring yoki API orqali kirishni oʻchiring. API hujjatlariga havolalar shu yorliqda keltirilgan.
 
-### Parolni oʻzgartirish
+## Jamoa
 
-- Profil menyusida **Authentication** ni oching va **Change Password** tugmasini bosing.
-- **Current Password** (joriy parol) ni kiriting, soʻng **New Password** (yangi parol) ni kiriting va tasdiqlang.
-- Oʻzgarishlarni saqlash uchun **Change Password** tugmasini bosing.
+Hamkasblar parolni boʻlishmasdan resurslar bilan ishlashi uchun ularni hisob foydalanuvchilari sifatida qoʻshing.
 
-![Parolni oʻzgartirish](../../images/profile-change-password.png)
+![Jamoa](../../images/settings-team.png)
 
-### API’ga kirish
+### Foydalanuvchi qoʻshish
 
-**API** boʻlimi shaxsiy kirish tokeni yordamida UzCloud bilan API orqali ishlash imkonini beradi.
+1. **Добавить пользователя** (Foydalanuvchi qoʻshish) ni bosing.
+2. **Имя** (Ism) va **Почта** (Pochta) ni kiriting.
+3. **Роль** (Rol) ni tanlang — huquqlar toʻplami.
+4. **Проекты** (Loyihalar) ni belgilang: foydalanuvchi faqat belgilangan loyihalar resurslarini koʻradi.
+5. **Пусть пользователь сам задаст пароль по ссылке из письма** (Foydalanuvchi parolni xatdagi havola orqali oʻzi belgilasin) ni belgilangan holda qoldiring va **Добавить пользователя** (Foydalanuvchi qoʻshish) ni bosing.
 
-- Profil menyusida **API** ni oching.
-- **Personal Access Token** yaratish uchun **Enable API** tugmasini bosing. Token ostida uning amal qilish muddati koʻrsatiladi; tokenni nusxalash belgisi yordamida nusxalash mumkin.
-- API’ga kirishni oʻchirish uchun **Disable API** tugmasini bosing.
-- API hujjatlariga havolalar sahifaning yuqori qismida keltirilgan.
+![Foydalanuvchi qoʻshish](../../images/settings-team-add.png)
 
-> [!WARNING]
-> Tokenni sir saqlang: unga ega boʻlgan har qanday kishi resurslaringizni boshqarishi mumkin.
+### Rollar
 
-![API’ga kirish](../../images/profile-api.png)
+Oʻrnatilgan rollar — **Owner**, **Service Administrator** (barcha xizmatlarni boshqarish) va **Service Viewer** (faqat koʻrish) — oʻzgartirib boʻlmaydi. Oʻz huquqlar toʻplamini belgilash uchun **Создать роль** (Rol yaratish) ni bosing, **Название** (Nom) va **Описание** (Tavsif) ni kiriting va xizmatlar boʻyicha **Разрешения** (Ruxsatlar) ni belgilang: oʻqish (**Read**) yoki boshqarish (**Manage**).
 
-### Yangi foydalanuvchi qoʻshish
+![Rol yaratish](../../images/settings-role-create.png)
 
-**Users** boʻlimi akkauntga foydalanuvchilarni qoʻshish va ularga rollar tayinlash imkonini beradi.
+## Rekvizitlar
 
-- Profil menyusida **Users** ni oching. Roʻyxatda har bir foydalanuvchining ismi, emaili, roli, yaratilgan sanasi, oxirgi kirishi va holati koʻrsatiladi.
-- **+ Add New User** tugmasini bosing, foydalanuvchi maʼlumotlarini kiriting, rolni tanlang va saqlang.
-- **Actions** menyusida foydalanuvchini tahrirlash yoki taklifnomani qayta yuborish mumkin.
+**Реквизиты** (Rekvizitlar) yorligʻida kompaniya maʼlumotlari koʻrsatiladi: nomi, telefon, manzil, hisob-fakturalar oluvchisi va pochtasi, sayt va STIR (INN). Bu maʼlumotlar hisob-fakturalar va dalolatnomalarga tushadi — toʻlovdan oldin tekshiring va **Сохранить** (Saqlash) ni bosing.
 
-![Foydalanuvchilar](../../images/user.png)
+![Rekvizitlar](../../images/settings-company.png)
 
-### Foydalanuvchi rollari va huquqlari
+## Amallar jurnali
 
-**Roles** boʻlimida mavjud rollar va ularning huquqlari koʻrsatiladi.
+**Журнал действий** (Amallar jurnali) yorligʻida hisob foydalanuvchilarining resurslar va sozlamalar bilan amallari jamlangan: yaratish, oʻzgartirish va oʻchirish. Yangi yozuvlarni yuklash uchun **Обновить** (Yangilash) ni bosing. Alohida server hodisalari uning **Активность** (Faollik) yorligʻida ham koʻrsatiladi — **[VM faollik jurnali](../compute/vm-activity-logs.md)** ga qarang.
 
-- Profil menyusida **Roles** ni oching.
-- Rolning tavsifi va huquqlarini koʻrish uchun uni tanlang. Oldindan belgilangan rollar: **Owner**, **Service Administrator** va **Service Viewer**.
-- Oʻz huquqlar toʻplamiga ega yangi rol yaratish uchun **+** tugmasini bosing.
+![Amallar jurnali](../../images/settings-activity.png)
 
-![Rollar](../../images/roles.png)
-
-### Kvotalar va ularni oshirish
-
-**Account Limit** boʻlimi (**Quota** sahifasi) har bir zonadagi resurslar limitlari va ulardan foydalanishni koʻrsatadi.
-
-- Profil menyusida **Account Limit** ni oching.
-- **Quota Limits** yorligʻida har bir resursning limiti, foydalanilgan va mavjud hajmini koʻrish uchun zonani tanlang.
-- Limitni oshirishni soʻrash uchun resurs yonidagi **Request To Increase** ni bosing. Soʻrov holati **Request Status** ustunida koʻrsatiladi.
-- **Quota Usages Report** yorligʻida kvotalardan foydalanish hisoboti mavjud.
-
-![Kvotalar](../../images/req.png)
-
-### Faoliyat jurnali
-
-**Activity Logs** boʻlimida akkauntdagi amallar yozuvlari saqlanadi: IP manzil, foydalanuvchi, loyiha, amal turi, tavsif, vaqt va holat.
-
-- Profil menyusida **Activity Logs** ni oching.
-- Yozuvlarni kalit soʻzlar boʻyicha filtrlash uchun qidiruv satridan foydalaning.
-
-![Faoliyat jurnali](../../images/activity.png)
-
-### Kirishlar tarixi
-
-**Login History** boʻlimi akkauntga barcha kirishlarni, jumladan muvaffaqiyatsiz urinishlarni koʻrsatadi.
-
-- Profil menyusida **Login History** ni oching.
-
-![Kirishlar tarixi](../../images/loginhist.png)
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz UzCloud profilingizni boshqarishingiz, akkaunt xavfsizligini oshirishingiz va konsolni oʻz ehtiyojlaringizga moslashingiz mumkin.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Hisob xavfsizligi](../security/account-security.md)**
+> - **[Billing va balans](../billing/billing-summary.md)**
