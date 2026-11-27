@@ -1,21 +1,35 @@
-# VPN shlyuzi
+# VPC VPN shlyuzi
 
-## VPN shlyuzi
+**Site-to-site VPN** — VPC va mijoz maydonchasi (ofis routeri yoki boshqa bulut) oʻrtasidagi doimiy IPsec tunnel. U VPC sahifasining **VPN** yorligʻida sozlanadi.
 
-**VPN shlyuzi** VPC va tashqi tarmoqlar, masalan mahalliy maʼlumotlar markazi yoki boshqa bulut oʻrtasida xavfsiz aloqani taʼminlaydi.
+## VPN shlyuz yaratish
 
-- VPC sahifasida **VPN Gateway** yorligʻini oching. Unda «tarmoq — tarmoq» ulanishlari uchun VPC’ning VPN shlyuzi koʻrsatiladi.
-- Agar shlyuz hali boʻlmasa, **+ Create Site To Site VPN** ni bosing.
+**VPN** yorligʻida **Создать VPN-шлюз** (VPN shlyuz yaratish) ni bosing. Bir necha soniyadan soʻng **Публичный адрес шлюза** (Shlyuzning ommaviy manzili) paydo boʻladi — u tunnelning masofaviy tomonida koʻrsatiladi.
 
-![VPN shlyuzi](../../../images/vpc-net-9.png)
+## Ulanish yaratish
 
-### Xulosa
+1. Avval masofaviy tomon parametrlari bilan mijoz VPN shlyuzini qoʻshing — **[Mijoz VPN shlyuzlari](../vpn-customer-gateway.md)** ga qarang.
+2. **VPN** yorligʻida **Создать подключение** (Ulanish yaratish) ni bosing.
+3. **Клиентский VPN-шлюз** (Mijoz VPN shlyuzi) ni tanlang.
+4. Kerak boʻlsa, **Пассивный режим (ждать инициатора)** (Passiv rejim) ni yoqing — bu tomon tunnelni boshlamaydi, mijoz tomonidan ulanishni kutadi.
+5. **Создать подключение** (Ulanish yaratish) ni bosing.
 
-**VPN shlyuzi** — VPC va tashqi tarmoqlar oʻrtasidagi xavfsiz koʻprik. U yaratilgach, ulanishlarni **[VPN Connections](vpn-connections.md)** yorligʻida sozlang.
+![Ulanish yaratish](../../../images/net-vpc-vpn-conn.png)
+
+Ulanish **VPN-подключения** (VPN ulanishlar) jadvalida tomonlar manzillari, PSK kaliti va holati bilan paydo boʻladi.
+
+![VPN ulanishlar](../../../images/net-vpc-vpn.png)
+
+- Koʻz va nusxa belgilari **IPsec-ключ (PSK)** (IPsec kaliti) ni koʻrsatadi va nusxalaydi.
+- **Скачать конфиг** (Konfiguratsiyani yuklab olish) — masofaviy tomon uchun tayyor konfiguratsiya.
+- **Переподключить** (Qayta ulash) — tunnelni qayta ishga tushirish.
+- Savat belgisi ulanishni oʻchiradi.
+
+> [!IMPORTANT]
+> Shifrlash parametrlari (IKE/ESP), PSK va shlyuzlar ortidagi tarmoqlar ikkala tomonda mos kelishi kerak. Tunnel koʻtarilmaguncha ulanish «Подключается» (Ulanmoqda) holatida boʻladi.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[VPC tarmogʻi sharhi](network-overview.md)**
-> - **[Tarmoq ACL roʻyxati](network-acl-list.md)**
-> - **[VPN ulanishlari](vpn-connections.md)**
+> - **[Mijoz VPN shlyuzlari](../vpn-customer-gateway.md)**
+> - **[VPC](create-vpc-network.md)**

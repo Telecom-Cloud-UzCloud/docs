@@ -1,53 +1,32 @@
-# VPN Customer Gateway
+# Customer VPN Gateways
 
-## VPN Customer Gateway
+A **customer VPN gateway** describes the remote side of a site-to-site tunnel: the VPN gateway of your office or another cloud. It is used when creating a VPN connection in a VPC.
 
-A **VPN customer gateway** describes your side of a site-to-site VPN: the on-premises VPN device and its IPsec settings. It is used to connect a UzCloud VPC with your private network.
+Gateways are in **Сети** (Networks), on the **Клиентские VPN-шлюзы** (Customer VPN gateways) tab.
 
-- In the left-hand menu, under **NETWORKING**, click **Networks**, then open the **VPN Customer Gateway** tab.
-- Click **+ Create New**. The **Add VPN Customer Gateway** form opens.
+![Customer VPN gateways](../../images/net-cgw-list.png)
 
-![VPN Customer Gateway tab](../../images/vpn-gate-1.png)
+## Add a Gateway
 
-### Main Settings
+1. Click **Добавить шлюз** (Add gateway) and select the **Регион** (Region).
+2. Enter the gateway name in the **Название сети** (Name) field.
+3. Set the **IP-адрес шлюза** (Gateway IP address) — the public address of the VPN device on the remote side.
+4. Set the **Сети за шлюзом** (Networks behind the gateway) — remote network CIDRs separated by commas.
+5. Enter the **Общий ключ IPsec (PSK)** (IPsec pre-shared key) — the same as on the remote side.
 
-- **Select Project** — the project for the gateway.
-- **Select Zone** — the zone (location) of the gateway.
-- **Name** — a unique gateway name.
-- **CIDR List** — the address ranges of your on-premises network, in CIDR format.
-- **Gateway** — the public IP address of your VPN device (router or firewall).
-- **IPsec Preshared Key** — the shared secret used to authenticate the VPN devices.
-- **IKE Lifetime** — the lifetime of the IKE session in seconds (86400 by default).
-- **ESP Lifetime** — the lifetime of the ESP session in seconds (3600 by default).
+![Add a gateway](../../images/net-cgw-create-1.png)
 
-![Main settings](../../images/vpn-gate-2.png)
+6. Expand **Параметры IKE / ESP** (IKE / ESP settings) and set the IKE version, encryption, hash, DH group, key lifetimes and Perfect Forward Secrecy the same as on the remote device. **Dead Peer Detection**, **Force encapsulation** and **Split connections** are also available.
+7. Click **Добавить шлюз** (Add gateway).
 
-### Encryption Settings
-
-The values must match the settings of your VPN device.
-
-- **IKE Encryption** and **IKE Hash** — the encryption and hash algorithms for the IKE phase (AES 128 and SHA-1 by default).
-- **IKE Version** — the IKE protocol version.
-- **IKE DH** — the Diffie-Hellman group for key exchange (MODP 1024 by default).
-- **Perfect Forward Secrecy** — the DH group for PFS (Group 5 (modp 1536) by default).
-- **ESP Encryption** and **ESP Hash** — the encryption and hash algorithms for ESP (AES 128 and SHA-1 by default).
-- **Dead Peer Detection** — detects a lost connection and restores it.
-- **Force Encapsulation** — forces UDP encapsulation of ESP packets so that the VPN works through NAT.
-- **Split Connections** — creates a separate tunnel for each CIDR in the list.
-- Click **Submit**.
-
-![Encryption settings](../../images/vpn-gate-3.png)
+![IKE / ESP settings](../../images/net-cgw-create-2.png)
 
 > [!TIP]
-> Use stronger algorithms (for example, AES 256 and SHA-256) if your VPN device supports them.
+> By default, compatible but outdated algorithms are selected (aes128, sha1, modp1024). If the remote device supports it, use stronger ones: **aes256**, **sha256** and group **modp2048** or higher.
 
-After you create the gateway, select it when you create a VPN connection on the VPC page — see **[VPN Connections](vpc-network/vpn-connections.md)**.
-
-### Conclusion
-
-The **VPN customer gateway** enables secure connectivity between your on-premises infrastructure and a UzCloud VPC.
+Then create a connection on the **VPN** tab of the VPC page — see **[VPC VPN Gateway](vpc-network/vpn-gateway.md)**.
 
 > [!TIP]
 > **See also:**
 >
-> - **[VPN Users](vpn-users.md)**
+> - **[VPC](vpc-network/create-vpc-network.md)**

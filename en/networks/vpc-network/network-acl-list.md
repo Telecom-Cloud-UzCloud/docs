@@ -1,27 +1,32 @@
-# Network ACL List
+# ACL Lists
 
-## Network ACL List
+An **ACL list** is an ordered set of allow and deny rules for inbound and outbound traffic of a VPC subnet. Rules are checked by number, from lowest to highest; the first match applies.
 
-A **Network ACL** is a set of rules that controls inbound and outbound traffic of VPC networks.
+Lists are on the **ACL** tab of the VPC page. The built-in **default_allow** (allow all) and **default_deny** (deny all) lists can't be changed — to set your own rules, create your own list.
 
-- On the VPC page, open the **Network ACL List** tab. It lists all ACLs of the VPC. Two lists are created by default: **default_allow** (allows all traffic) and **default_deny** (denies all traffic).
+![ACL lists](../../../images/net-vpc-acl.png)
 
-![Network ACL List](../../../images/vpc-net-7.png)
+## Create a List
 
-- Click the arrow on an ACL card to see its **ACL Rules**: number, direction (**Ingress** or **Egress**), source, destination, protocol, port range, action (**Allow** or **Deny**) and description. Use the **Manage Order** button to change the order of rules.
+1. Click **Создать список** (Create list), enter the **Название** (Name) and, optionally, an **Описание** (Description).
+2. Select the list and click **Добавить правило** (Add rule).
+3. Set:
+   - **Номер** (Number) — the check order; numbers in a list don't repeat;
+   - **Действие** (Action) — **Разрешить** (Allow) or **Запретить** (Deny);
+   - **Направление** (Direction) — **Входящий** (Inbound) or **Исходящий** (Outbound);
+   - the source (for inbound) or destination (for outbound) address in CIDR format;
+   - **Протокол** (Protocol) and ports; optionally an **Описание** (Description).
+4. Click **Добавить** (Add).
 
-![ACL rules](../../../images/vpc-net-8.png)
+![Add a rule](../../../images/net-vpc-acl-rule.png)
 
-- To create your own list, click **+ Add New List**, enter a **Name** and **Description** and click **Submit**.
+Assign the list to a subnet on the **Подсети** (Subnets) tab — see **[VPC Subnets](add-network.md)**.
 
-### Conclusion
-
-The **Network ACL List** provides a centralized way to manage inbound and outbound traffic rules for VPC networks.
+> [!IMPORTANT]
+> If no rule in the list allows traffic, it is blocked. Add rules for both inbound and outbound traffic — for example, allow outbound traffic to `0.0.0.0/0` so servers can get updates.
 
 > [!TIP]
 > **See also:**
 >
-> - **[VPC Network Overview](network-overview.md)**
-> - **[Create VPC Network](create-vpc-network.md)**
-> - **[VPN Gateway](vpn-gateway.md)**
-> - **[VPN Connections](vpn-connections.md)**
+> - **[VPC Subnets](add-network.md)**
+> - **[VPC](create-vpc-network.md)**

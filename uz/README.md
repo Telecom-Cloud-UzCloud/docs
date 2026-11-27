@@ -134,24 +134,17 @@ Boshqa tillar: [English](../en/README.md) · [Русский](../ru/README.md)
 
 ### Tarmoqlar
 
-- **VPC tarmogʻi**
-  - [VPC tarmoqlarini yaratish](networks/vpc-network/create-vpc-network.md)
-  - [Tarmoq sharhi](networks/vpc-network/network-overview.md)
-  - [Tarmoq qoʻshish](networks/vpc-network/add-network.md)
-  - [Ommaviy IP manzil](networks/vpc-network/public-ip-address.md)
-  - [Tarmoq ACL roʻyxati](networks/vpc-network/network-acl-list.md)
-  - [VPN shlyuzi](networks/vpc-network/vpn-gateway.md)
-  - [VPN ulanishlari](networks/vpc-network/vpn-connections.md)
-  - [Bogʻlangan VM’lar](networks/vpc-network/associated-vms.md)
-- **Ommaviy tarmoq**
-  - [Ommaviy tarmoq yaratish](networks/public-network/create-public-network.md)
-  - [Tarmoq sharhi](networks/public-network/network-overview.md)
-  - [Chiquvchi trafik qoidalari](networks/public-network/egress-rules.md)
-  - [Ommaviy IP manzillar](networks/public-network/public-ip-addresses.md)
-  - [Bogʻlangan VM’lar](networks/public-network/associated-vms.md)
-- [Ommaviy IP manzil](networks/public-ip-address.md)
-- [VPN foydalanuvchilari](networks/vpn-users.md)
-- [Mijoz VPN shlyuzi](networks/vpn-customer-gateway.md)
+- [Izolyatsiyalangan tarmoqlar](networks/isolated-network.md)
+- **VPC**
+  - [VPC](networks/vpc-network/create-vpc-network.md)
+  - [VPC quyi tarmoqlari](networks/vpc-network/add-network.md)
+  - [ACL roʻyxatlari](networks/vpc-network/network-acl-list.md)
+  - [Marshrutlar va xususiy shlyuzlar](networks/vpc-network/routes.md)
+  - [VPC VPN shlyuzi](networks/vpc-network/vpn-gateway.md)
+- [Ommaviy IP manzillar](networks/public-ip-address.md)
+- [Xavfsizlik devori](networks/firewall.md)
+- [VPN foydalanuvchilar](networks/vpn-users.md)
+- [Mijoz VPN shlyuzlari](networks/vpn-customer-gateway.md)
 
 ### Yuklama muvozanatlagich
 

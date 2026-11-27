@@ -134,24 +134,17 @@
 
 ### Сети
 
-- **VPC-сеть**
-  - [Создание VPC-сетей](networks/vpc-network/create-vpc-network.md)
-  - [Обзор сети](networks/vpc-network/network-overview.md)
-  - [Добавление сети](networks/vpc-network/add-network.md)
-  - [Публичный IP-адрес](networks/vpc-network/public-ip-address.md)
-  - [Список сетевых ACL](networks/vpc-network/network-acl-list.md)
-  - [VPN-шлюз](networks/vpc-network/vpn-gateway.md)
-  - [VPN-соединения](networks/vpc-network/vpn-connections.md)
-  - [Связанные ВМ](networks/vpc-network/associated-vms.md)
-- **Публичная сеть**
-  - [Создание публичной сети](networks/public-network/create-public-network.md)
-  - [Обзор сети](networks/public-network/network-overview.md)
-  - [Правила исходящего трафика](networks/public-network/egress-rules.md)
-  - [Публичные IP-адреса](networks/public-network/public-ip-addresses.md)
-  - [Связанные ВМ](networks/public-network/associated-vms.md)
-- [Публичный IP-адрес](networks/public-ip-address.md)
-- [Пользователи VPN](networks/vpn-users.md)
-- [Клиентский VPN-шлюз](networks/vpn-customer-gateway.md)
+- [Изолированные сети](networks/isolated-network.md)
+- **VPC**
+  - [VPC](networks/vpc-network/create-vpc-network.md)
+  - [Подсети VPC](networks/vpc-network/add-network.md)
+  - [Списки ACL](networks/vpc-network/network-acl-list.md)
+  - [Маршруты и частные шлюзы](networks/vpc-network/routes.md)
+  - [VPN-шлюз VPC](networks/vpc-network/vpn-gateway.md)
+- [Публичные IP-адреса](networks/public-ip-address.md)
+- [Файрвол](networks/firewall.md)
+- [VPN-пользователи](networks/vpn-users.md)
+- [Клиентские VPN-шлюзы](networks/vpn-customer-gateway.md)
 
 ### Балансировщик нагрузки
 

@@ -1,64 +1,54 @@
-# Ommaviy IP manzil
+# Ommaviy IP manzillar
 
-## Ommaviy IP manzil
+**Сети** (Tarmoqlar) boʻlimidagi **Публичные IP** (Ommaviy IP’lar) yorligʻida hisobning ommaviy manzillari koʻrsatiladi: manzil biriktirilgan tarmoq va serverlar.
 
-UzCloud’dagi **ommaviy IP manzil** — internetdan foydalanish mumkin boʻlgan manzil boʻlib, u orqali bulut resurslariga tashqaridan murojaat qilish mumkin. Har bir manzil uchun xavfsizlik devori qoidalari, portlarni yoʻnaltirish va masofaviy kirish VPN’ini sozlash mumkin.
+![Ommaviy IP’lar](../../images/net-ips.png)
 
----
+- **Source NAT** — tarmoqning asosiy manzili: serverlar u orqali internetga chiqadi. Unda xavfsizlik devorida portlarni ochish mumkin.
+- VPC va serversiz tarmoqlarning xizmat source NAT manzillari yashirilgan (**Показать** — Koʻrsatish havolasi): ularda portlarni ochib yoki yoʻnaltirishni sozlab boʻlmaydi.
+- **Qoʻshimcha manzillar** serverlarga portlarni yoʻnaltirish va statik NAT uchun kerak.
 
-### Ommaviy IP manzillarni koʻrish
+## Manzil olish
 
-- Chap menyuning **NETWORKING** boʻlimida **Networks** ni bosing va **Public IP Address** yorligʻini oching. Unda manzillaringiz keltirilgan: tarmoq yoki VPC, VM’lar, loyiha va yaratilgan sana. **SOURCE-NAT** belgisi tarmoq yoki VPC chiquvchi trafik uchun ishlatadigan manzilni bildiradi.
+1. **Получить IP** (IP olish) ni bosing.
+2. **Регион** (Mintaqa) va manzil biriktiriladigan **Сеть / VPC** (Tarmoq / VPC) ni tanlang.
+3. **Получить IP** (IP olish) ni bosing.
 
-![Ommaviy IP manzillar roʻyxati](../../images/public-ip-1.png)
+![IP olish](../../images/net-ip-acquire.png)
 
-### IP manzil maʼlumotlari
+Manzil IP manzillar tarifi boʻyicha soatbay toʻlanadi.
 
-- Manzil sahifasini ochish uchun uni bosing. Kartochkada yaratilgan sana, joylashuv, VM’lar va bogʻlangan tarmoq koʻrsatiladi. **Details** yorligʻida IP manzil, yaratilgan sana, u **SOURCE-NAT** yoki **Static NAT** manzilimi, tarmoq nomi, hisob va mamlakat koʻrsatiladi.
+## Portlarni yoʻnaltirish
 
-![IP manzil maʼlumotlari](../../images/public-ip-2.png)
+Yoʻnaltirish ommaviy IP portiga kelgan ulanishlarni tarmoq serverining portiga uzatadi. Manzil yonidagi **…** → **Настроить** (Sozlash) → **Проброс портов** (Portlarni yoʻnaltirish) yorligʻi → **Добавить проброс** (Yoʻnaltirish qoʻshish) ni bosing:
 
-### Xavfsizlik devori qoidalari
+1. **Протокол** (Protokol) ni tanlang: **TCP** yoki **UDP**.
+2. **Публичный порт** (Ommaviy port) va **Порт сервера** (Server porti) ni belgilang (oraliqlar mumkin).
+3. **Сервер** (Server) ni tanlang va **Добавить проброс** (Yoʻnaltirish qoʻshish) ni bosing.
 
-Xavfsizlik devori qoidalari manzilga qaysi kiruvchi trafik yetib borishi mumkinligini belgilaydi.
+![Yoʻnaltirish qoʻshish](../../images/net-ip-pf-add.png)
 
-- **Firewall** yorligʻini oching. Unda qoidalar keltirilgan: manba CIDR, protokol, ICMP turi va kodi, portlar oraligʻi. Qoidani oʻchirish uchun uning qatoridagi oʻchirish belgisini bosing.
-- **+ Add A Firewall Rule** ni bosing.
+![Yoʻnaltirish qoidalari](../../images/net-ip-pf.png)
 
-![Firewall yorligʻi](../../images/public-ip-3.png)
+> [!IMPORTANT]
+> Yoʻnaltirish ishlashi uchun ushbu IP xavfsizlik devorida ommaviy portni oching: **…** → **Файрвол** (Xavfsizlik devori).
 
-- **Source CIDR** maydoniga manba oraligʻini kiriting (masalan, `0.0.0.0/0` — istalgan manzil), protokolni tanlang (**TCP**, **UDP** yoki **ICMP**), **Start port** va **End port** ni kiriting va **Add Firewall Rule** tugmasini bosing.
+## Static NAT
 
-![Xavfsizlik devori qoidasini qoʻshish](../../images/public-ip-4.png)
+**Настроить** (Sozlash) oynasining **Static NAT** yorligʻida manzilni toʻliq bitta serverga biriktirish mumkin: ushbu IP’ga keladigan barcha kiruvchi trafik serverga boradi, server esa internetga shu IP’dan chiqadi. Qaysi portlar ochiqligini IP xavfsizlik devori belgilaydi.
 
-### Portlarni yoʻnaltirish qoidalari
+Bitta manzilda static NAT va portlarni yoʻnaltirishni birlashtirib boʻlmaydi: static NAT’ni yoqish uchun avval yoʻnaltirish qoidalarini oʻchiring.
 
-Portlarni yoʻnaltirish ommaviy portga kelgan trafikni tarmoqdagi VM portiga yuboradi.
+## Xavfsizlik devori va manzilni boʻshatish
 
-- **Port Forwarding** yorligʻini oching. Unda qoidalar keltirilgan: ommaviy va ichki portlar, protokol, VM nomi, VM’ning ichki IP manzili va holat.
-- **+ Add Rule** ni bosing.
-
-![Port Forwarding yorligʻi](../../images/public-ip-5.png)
-
-- **Private Port** — VM’dagi portlar oraligʻi (boshi va oxiri).
-- **Public Port** — ommaviy IP manzildagi portlar oraligʻi (boshi va oxiri).
-- **Select Protocol** — **TCP** yoki **UDP**.
-- **Select Instances** — trafikni qabul qiladigan VM.
-- **Submit** tugmasini bosing.
-
-![Portlarni yoʻnaltirish qoidasini qoʻshish](../../images/public-ip-6.png)
+- **…** → **Файрвол** (Xavfsizlik devori) — manzil uchun kiruvchi trafik qoidalari — **[Xavfsizlik devori](firewall.md)** ga qarang.
+- **…** → **Освободить** (Boʻshatish) — manzilni bulutga qaytarish. Toʻlov toʻxtaydi, manzil boshqa mijozga oʻtishi mumkin.
 
 > [!NOTE]
-> Port internetdan ochiq boʻlishi uchun unga xavfsizlik devori qoidasi ham kerak.
+> **Защищенный публичный IP** (Himoyalangan ommaviy IP) tugmasi hozircha mavjud emas.
 
-### Masofaviy kirish VPN’i
-
-- **Remote Access VPNs** yorligʻini oching. Xususiy tarmoqqa xavfsiz masofaviy kirish uchun **Enable Remote Access** ni bosing. Soʻng **Networks** sahifasining **[VPN Users](vpn-users.md)** yorligʻida foydalanuvchilarni qoʻshing.
-
-![Masofaviy kirish VPN’i](../../images/public-ip-7.png)
-
----
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz UzCloud’da ommaviy IP manzillarni boshqarishingiz mumkin: ular haqidagi maʼlumotlarni koʻrish, xavfsizlik devori qoidalarini belgilash, portlarni yoʻnaltirishni sozlash va VPN orqali kirishni yoqish.
+> [!TIP]
+> **Shuningdek qarang:**
+>
+> - **[Izolyatsiyalangan tarmoqlar](isolated-network.md)**
+> - **[Server tarmogʻi](../compute/vm-settings/networks.md)**

@@ -1,28 +1,23 @@
 # VPN Users
 
-## VPN Users
+A **VPN user** is a login for connecting remotely to your networks over VPN from a laptop or phone (remote access VPN).
 
-A **VPN user** is an account used to connect to your private networks in UzCloud through remote access VPN.
+Users are in **Сети** (Networks), on the **VPN-пользователи** (VPN users) tab.
 
-- In the left-hand menu, under **NETWORKING**, click **Networks**, then open the **VPN Users** tab.
-- Click **+ Create New**.
+## Add a User
 
-![VPN Users](../../images/vpn-1.png)
+1. Click **Добавить пользователя** (Add user).
+2. Select the **Регион** (Region).
+3. Enter the **Имя пользователя** (Username) — at least 3 characters.
+4. Enter the **Пароль** (Password) — 3 to 32 characters: Latin letters, digits and `@ + = . - _`. Use a long random password.
+5. Click **Добавить пользователя** (Add user).
 
-- Enter a **Username** and **Password**. The password must be 8–32 characters long, start with a letter or digit and contain only letters, digits and the characters `@ . - _`.
-- Select the **Zone** and **Project**.
-- Click **Add User**.
-
-![Add a VPN user](../../images/vpn-2.png)
+![Add a VPN user](../../images/net-vpn-user-add.png)
 
 > [!NOTE]
-> To connect, remote access VPN must be enabled on the public IP address of the network. See **[Public IP Address](public-ip-address.md)**.
-
-### Conclusion
-
-The **VPN Users** tab lets you add and manage users for secure remote access to your cloud resources.
+> For users to connect, remote access VPN must be enabled for the network. It can't be enabled in the new console yet — contact **[support](../support/support.md)**.
 
 > [!TIP]
 > **See also:**
 >
-> - **[VPN Customer Gateway](vpn-customer-gateway.md)**
+> - **[Customer VPN Gateways](vpn-customer-gateway.md)**

@@ -1,53 +1,32 @@
-# Mijoz VPN shlyuzi
+# Mijoz VPN shlyuzlari
 
-## Mijoz VPN shlyuzi (VPN Customer Gateway)
+**Mijoz VPN shlyuzi** — site-to-site tunnelning masofaviy tomoni tavsifi: ofisingiz yoki boshqa bulutning VPN shlyuzi. U VPC’da VPN ulanish yaratishda ishlatiladi.
 
-**Mijoz VPN shlyuzi** «tarmoq — tarmoq» VPN ulanishining sizning tomoningizni tavsiflaydi: mahalliy VPN qurilmasi va uning IPsec sozlamalari. U UzCloud’dagi VPC’ni xususiy tarmogʻingiz bilan ulash uchun kerak.
+Shlyuzlar **Сети** (Tarmoqlar) boʻlimidagi **Клиентские VPN-шлюзы** (Mijoz VPN shlyuzlari) yorligʻida joylashgan.
 
-- Chap menyuning **NETWORKING** boʻlimida **Networks** ni bosing va **VPN Customer Gateway** yorligʻini oching.
-- **+ Create New** ni bosing. **Add VPN Customer Gateway** shakli ochiladi.
+![Mijoz VPN shlyuzlari](../../images/net-cgw-list.png)
 
-![VPN Customer Gateway yorligʻi](../../images/vpn-gate-1.png)
+## Shlyuz qoʻshish
 
-### Asosiy sozlamalar
+1. **Добавить шлюз** (Shlyuz qoʻshish) ni bosing va **Регион** (Mintaqa) ni tanlang.
+2. **Название сети** (Nom) maydoniga shlyuz nomini kiriting.
+3. **IP-адрес шлюза** (Shlyuz IP manzili) ni belgilang — masofaviy tomondagi VPN qurilmasining ommaviy manzili.
+4. **Сети за шлюзом** (Shlyuz ortidagi tarmoqlar) ni belgilang — masofaviy tarmoqlar CIDR’lari vergul bilan.
+5. **Общий ключ IPsec (PSK)** (IPsec umumiy kaliti) ni kiriting — masofaviy tomondagi bilan bir xil.
 
-- **Select Project** — shlyuz uchun loyiha.
-- **Select Zone** — shlyuz zonasi (joylashuvi).
-- **Name** — shlyuzning noyob nomi.
-- **CIDR List** — mahalliy tarmogʻingizning CIDR formatidagi manzillar oraliqlari.
-- **Gateway** — VPN qurilmangizning (marshrutizator yoki xavfsizlik devori) ommaviy IP manzili.
-- **IPsec Preshared Key** — VPN qurilmalarini autentifikatsiya qilish uchun umumiy maxfiy kalit.
-- **IKE Lifetime** — IKE seansining amal qilish muddati, soniyalarda (standart holatda 86400).
-- **ESP Lifetime** — ESP seansining amal qilish muddati, soniyalarda (standart holatda 3600).
+![Shlyuz qoʻshish](../../images/net-cgw-create-1.png)
 
-![Asosiy sozlamalar](../../images/vpn-gate-2.png)
+6. **Параметры IKE / ESP** (IKE / ESP parametrlari) ni oching va IKE versiyasi, shifrlash, xesh, DH guruhi, kalitlarning amal qilish muddati va Perfect Forward Secrecy’ni masofaviy qurilmadagidek belgilang. Qoʻshimcha ravishda **Dead Peer Detection**, **Force encapsulation** va **Split connections** mavjud.
+7. **Добавить шлюз** (Shlyuz qoʻshish) ni bosing.
 
-### Shifrlash sozlamalari
-
-Qiymatlar VPN qurilmangiz sozlamalariga mos kelishi kerak.
-
-- **IKE Encryption** va **IKE Hash** — IKE bosqichi uchun shifrlash va xeshlash algoritmlari (standart holatda AES 128 va SHA-1).
-- **IKE Version** — IKE protokoli versiyasi.
-- **IKE DH** — kalit almashish uchun Diffi — Xellman guruhi (standart holatda MODP 1024).
-- **Perfect Forward Secrecy** — PFS uchun DH guruhi (standart holatda Group 5 (modp 1536)).
-- **ESP Encryption** va **ESP Hash** — ESP uchun shifrlash va xeshlash algoritmlari (standart holatda AES 128 va SHA-1).
-- **Dead Peer Detection** — ulanish uzilganini aniqlaydi va uni tiklaydi.
-- **Force Encapsulation** — VPN NAT orqali ishlashi uchun ESP paketlarini majburiy ravishda UDP’ga inkapsulyatsiya qiladi.
-- **Split Connections** — roʻyxatdagi har bir CIDR uchun alohida tunnel yaratadi.
-- **Submit** tugmasini bosing.
-
-![Shifrlash sozlamalari](../../images/vpn-gate-3.png)
+![IKE / ESP parametrlari](../../images/net-cgw-create-2.png)
 
 > [!TIP]
-> Agar VPN qurilmangiz qoʻllab-quvvatlasa, kuchliroq algoritmlardan (masalan, AES 256 va SHA-256) foydalaning.
+> Standart holatda mos, ammo eskirgan algoritmlar tanlangan (aes128, sha1, modp1024). Masofaviy qurilma qoʻllab-quvvatlasa, mustahkamroqlaridan foydalaning: **aes256**, **sha256** va **modp2048** yoki undan yuqori guruh.
 
-Shlyuz yaratilgach, VPC sahifasida VPN ulanishini yaratishda uni tanlang — **[VPN ulanishlari](vpc-network/vpn-connections.md)** ga qarang.
-
-### Xulosa
-
-**Mijoz VPN shlyuzi** mahalliy infratuzilmangiz va UzCloud’dagi VPC oʻrtasida xavfsiz ulanishni taʼminlaydi.
+Soʻng VPC sahifasining **VPN** yorligʻida ulanish yarating — **[VPC VPN shlyuzi](vpc-network/vpn-gateway.md)** ga qarang.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[VPN foydalanuvchilari](vpn-users.md)**
+> - **[VPC](vpc-network/create-vpc-network.md)**

@@ -10,23 +10,23 @@ Every open port is a potential entry point. A database, admin panel or remote ac
 
 In UzCloud, inbound traffic to a public IP address is controlled by **firewall rules** in the console. A port is reachable from the internet only if there is a rule for it.
 
-- Open the public IP address of the VM: **Networks → Public IP Address**, or the **Firewall** tab in the VM settings. See **[Public IP Address](../networks/public-ip-address.md)** and **[Firewall](../compute/vm-settings/firewall.md)**.
+- Open the rules: the **Управление** (Manage) tab of the server page (the **Файрвол** — Firewall block) or **Сети** (Networks) → **Файрвол** (Firewall). See **[Server Firewall](../compute/vm-settings/firewall.md)** and **[Firewall](../networks/firewall.md)**.
 - Review the rules and delete the ones you don't need.
 - Open web ports (80, 443) for everyone only if the VM serves a public website.
 
-![Firewall rules](../../images/public-ip-3.png)
+![Firewall rules](../../images/net-firewall.png)
 
 ### Rule 2. Restrict Remote Access by IP
 
-Do not open SSH (22) and RDP (3389) for `0.0.0.0/0`. In the example below, SSH is open to the whole internet — this is exactly what bots look for:
+Do not open SSH (22) and RDP (3389) for `0.0.0.0/0`. A new server has SSH and ICMP open to the whole internet by default — this is exactly what bots look for:
 
 ![SSH open to the whole internet (don't do this)](../../images/security-firewall-open-ssh.png)
 
-Delete such rules and add a rule only for your addresses. In the **Source CIDR** field, specify only the addresses you connect from, for example, your office IP with the `/32` mask.
+Add a rule only for your addresses, then delete the rules with `0.0.0.0/0`. In the **Источник (CIDR)** (Source) field, specify only the addresses you connect from, for example, your office IP with the `/32` mask.
 
 ![Firewall rule for SSH from one address](../../images/security-firewall-ssh.png)
 
-If you connect from changing addresses, use **remote access VPN**: enable it on the public IP address, add VPN users and allow SSH/RDP only inside the private network. See **[Public IP Address](../networks/public-ip-address.md#remote-access-vpn)** and **[VPN Users](../networks/vpn-users.md)**.
+If you connect from changing addresses, use a VPN: a site-to-site tunnel from the office (see **[VPC VPN Gateway](../networks/vpc-network/vpn-gateway.md)**) or remote access VPN (see **[VPN Users](../networks/vpn-users.md)**), and allow SSH/RDP only inside the private network.
 
 ### Rule 3. Never Expose Databases and Internal Services
 

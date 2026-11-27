@@ -1,31 +1,24 @@
-# Tarmoq qoʻshish
+# VPC quyi tarmoqlari
 
-## VPC’ga tarmoq qoʻshish
+Har bir quyi tarmoqning VPC oraligʻi ichida oʻz manzillar oraligʻi va oʻz ACL roʻyxati bor. Quyi tarmoqlar VPC sahifasining **Подсети** (Quyi tarmoqlar) yorligʻida koʻrsatiladi: CIDR, shlyuz, niqob, biriktirilgan ACL roʻyxati va serverlar.
 
-**Network** yorligʻida VPC ichida yaratilgan tarmoqlar (qatlamlar) keltirilgan. VM’lar ushbu tarmoqlarga ulanadi va har bir tarmoq oʻz ACL’iga ega boʻlishi mumkin.
+![Quyi tarmoqlar](../../../images/net-vpc-subnets.png)
 
-- VPC sahifasida **Network** yorligʻini oching va **Add Networks** ni bosing.
+## Quyi tarmoq qoʻshish
 
-![Network yorligʻi](../../../images/vpc-net-3.png)
+1. **Добавить подсеть** (Quyi tarmoq qoʻshish) ni bosing.
+2. **Название** (Nom) va VPC oraligʻi ichidagi **CIDR подсети** (Quyi tarmoq CIDR) ni kiriting. Shlyuz — oraliqning birinchi manzili, serverlar qolganlarini oladi.
+3. **Список ACL** (ACL roʻyxati) ni tanlang: **default_allow** — barcha trafikka ruxsat, **default_deny** — taqiq yoki oʻz roʻyxatingiz.
+4. **Добавить подсеть** (Quyi tarmoq qoʻshish) ni bosing.
 
-- **Add VPC Network** shaklini toʻldiring:
-  - **Name** — tarmoq nomi.
-  - **Description** — tarmoq vazifasining tavsifi.
-  - **Network ACL List** — tarmoqning kiruvchi va chiquvchi trafigini boshqaradigan ACL (masalan, `default_allow` yoki `default_deny`).
-  - **Gateway** — tarmoq shlyuzi (masalan, `10.0.0.1`). U VPC manzillar maydoniga kirishi kerak.
-  - **Netmask** — tarmoq niqobi (masalan, `255.255.255.0`).
-- **Submit** tugmasini bosing.
+![Quyi tarmoq qoʻshish](../../../images/net-vpc-subnet-add.png)
 
-![Add VPC Network shakli](../../../images/vpc-net-4.png)
+Quyi tarmoqning ACL roʻyxatini almashtirish uchun quyi tarmoq kartochkasidagi uning nomini bosing. Quyi tarmoqni kartochkadagi belgilar bilan qayta nomlash yoki oʻchirish mumkin.
 
-### Xulosa
-
-VPC’ga tarmoqlar qoʻshish uni oʻz shlyuzlari va ACL’lariga ega quyi tarmoqlarga boʻlish, trafikni yaxshiroq boshqarish va resurslarni tartibga solish imkonini beradi.
+Serverlar quyi tarmoqqa yaratilayotganda joylashtiriladi — server yaratish ustasida **VPC** tarmoq turini, VPC’ni va quyi tarmoqni tanlang.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[VPC tarmogʻi sharhi](network-overview.md)**
-> - **[Tarmoq ACL roʻyxati](network-acl-list.md)**
-> - **[VPN shlyuzi](vpn-gateway.md)**
-> - **[VPN ulanishlari](vpn-connections.md)**
+> - **[VPC](create-vpc-network.md)**
+> - **[ACL roʻyxatlari](network-acl-list.md)**

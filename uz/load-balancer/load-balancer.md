@@ -1,94 +1,63 @@
 # Yuklama muvozanatlagich
 
-## Yuklama muvozanatlagich
+**Yuklama muvozanatlagich** ommaviy IP’ning kiruvchi trafigini bitta izolyatsiyalangan tarmoqdagi bir nechta server oʻrtasida taqsimlaydi. U servis mavjudligini oshiradi: bitta server ishlamasa, trafik qolganlariga boradi.
 
-**Yuklama muvozanatlagich** (Load Balancer) kiruvchi trafikni bir nechta serverlar oʻrtasida taqsimlab, yuqori mavjudlik, ishonchlilik va unumdorlikni taʼminlaydi. UzCloud’da muvozanatlagichni veb-ilovalar, maʼlumotlar bazalari va boshqa xizmatlar uchun sozlash mumkin. Ushbu qoʻllanmada yuklama muvozanatlagichni yaratish va boshqarish tushuntiriladi.
+Muvozanatlagichlar **Балансировщики** (Muvozanatlagichlar) boʻlimida joylashgan. Kubernetes `LoadBalancer` turidagi servislar uchun yaratadigan muvozanatlagichlar ham shu yerda **Kubernetes** belgisi bilan koʻrsatiladi.
 
----
+![Muvozanatlagichlar](../../images/lb-list.png)
 
-### Load Balancer sahifasini oching
+## Muvozanatlagich yaratish
 
-- Chap menyuning **NETWORKING** boʻlimida **Load Balancer** ni bosing. Sahifada muvozanatlagichlaringiz koʻrsatiladi: loyiha, IP manzil, yaratilgan sana, joylashuv va siyosatlar soni.
-- Yuqori oʻng burchakdagi **+ Create New** tugmasini bosing. **Create Load Balancer** sahifasi ochiladi.
+**Создать балансировщик** (Muvozanatlagich yaratish) ni bosing. Bulut muvozanatlagichga yangi ommaviy IP ajratadi.
 
-![Load Balancer sahifasi](../../images/ldb-1.png)
+### Mintaqa va tarmoq
 
-### Loyihani tanlang
+1. Mintaqani tanlang — muvozanatlagich va uning ortidagi serverlar bitta mintaqada boʻlishi kerak.
+2. **Сеть** (Tarmoq) ni tanlang — serverlar joylashgan izolyatsiyalangan tarmoq.
 
-- Resurslarni tartibga solish uchun muvozanatlagichni loyihalaringizdan biriga biriktiring.
+![Tarmoq](../../images/lb-create-network.png)
 
-![Loyihani tanlash](../../images/ldb-3.png)
+### Kiruvchi qoidalar
 
-### Joylashuvni tanlang
+Har bir qoida internetdan muvozanatlagich ommaviy IP portiga kelgan ulanishlarni serverlar portiga uzatadi. Kamida bitta qoida kerak. Odatiy holatlar uchun **HTTP 80 → 80** va **HTTPS 443 → 443** shablonlari bor.
 
-- Muvozanatlagich joylashadigan maʼlumotlar markazini tanlang: **TASHKENT** yoki **FERGANA**.
+Qoida uchun belgilang:
 
-![Joylashuvni tanlash](../../images/ldb-2.png)
+- **Имя правила** (Qoida nomi), **Публичный порт** (Ommaviy port) va **Порт на серверах** (Serverlardagi port);
+- **Протокол** (Protokol);
+- **Политика балансировки** (Muvozanatlash siyosati):
+  - **Round robin** — yangi ulanishlar serverlarga navbat bilan boradi;
+  - **Наименьшее число соединений** (Eng kam ulanishlar) — eng kam faol ulanishga ega serverga; uzoq ulanishlar uchun mos;
+  - **По IP клиента** (Mijoz IP’si boʻyicha) — bitta IP’dan kelgan mijoz doim bitta serverga tushadi;
+- **Привязка сессий** (Sessiyani bogʻlash): **Нет** (Yoʻq), **По cookie** (Cookie boʻyicha, HTTP uchun) yoki **По IP источника** (Manba IP’si boʻyicha);
+- trafik boradigan **Серверы (ВМ)** (Serverlar). Serverlarni keyinroq ham qoʻshish mumkin.
 
-### Tarmoqni tanlang
+![Kiruvchi qoidalar](../../images/lb-create-rules.png)
 
-- Muvozanatlagich ishlaydigan tarmoqni tanlang (VPC yoki ommaviy tarmoq). Muvozanatlagich trafikni qaysi VM’larga yoʻnaltira olishi tarmoqqa bogʻliq.
+> [!NOTE]
+> Muvozanatlagich faqat kiruvchi trafikni qayta ishlaydi. Serverlarning chiquvchi trafigi ularning tarmogʻidagi chiquvchi qoidalar bilan boshqariladi — **[Izolyatsiyalangan tarmoqlar](../networks/isolated-network.md#chiquvchi-qoidalar)** ga qarang.
 
-![Tarmoqni tanlash](../../images/ldb-4.png)
+### Nom va toʻlov
 
-### IP manzilni tanlang
+**Имя балансировщика** (Muvozanatlagich nomi) ni kiriting, **Период оплаты** (Toʻlov davri) ni tanlang, **Ваш заказ** (Buyurtmangiz) ni tekshiring va **Создать балансировщик** (Muvozanatlagich yaratish) ni bosing.
 
-- **Acquire New IP Address** — konsol muvozanatlagich uchun yangi ommaviy IP manzil oladi (kerak boʻlsa, tanlangan zonada standart izolyatsiya qilingan tarmoq yaratiladi).
-- **Choose IP Address** — mavjud IP manzillaringizdan birini tanlang.
+![Nom va toʻlov](../../images/lb-create-details.png)
 
-![IP manzilni tanlash](../../images/ldb-5.png)
+![Buyurtmangiz](../../images/lb-create-summary.png)
 
-### Yoʻnaltirish qoidalarini sozlang
+## Muvozanatlagich sahifasi
 
-Yoʻnaltirish qoidalari trafik muvozanatlagichdan VM’larga qanday yoʻnaltirilishini belgilaydi. Kamida bitta qoida talab qilinadi.
+- **Обзор** (Sharh) — ommaviy IP, qoidalar va serverlar soni, narx va xususiyatlar.
+- **Входящие правила** (Kiruvchi qoidalar) — «Internet → IP:port → serverlar:port» sxemasi, holati va serverlar roʻyxati bilan qoidalar. Bu yerda **Добавить входящее правило** (Kiruvchi qoida qoʻshish), **Добавить серверы** (Serverlar qoʻshish), serverni qoidadan olib tashlash va **Удалить правило** (Qoidani oʻchirish) mumkin.
+- **Файрвол** (Xavfsizlik devori) — muvozanatlagich IP’siga kiruvchi trafik qoidalari. Kiruvchi qoidalar portlari uchun ular avtomatik yaratiladi.
+- **Активность** (Faollik) — amallar jurnali.
 
-- **Rule Name** maydoniga qoida nomini kiriting (kamida 5 ta belgi).
-- Protokolni (**Protocol**) tanlang: **TCP** yoki **TCP Proxy**.
-- Muvozanatlagich trafikni qabul qiladigan ommaviy portni (**Public Port**) va VM’dagi ichki portni (**Private Port**) kiriting.
-- Soʻrovlarni taqsimlash algoritmini (**Algorithm**) tanlang:
-  - **Source** — bitta mijoz IP manzilidan kelgan soʻrovlarni bitta VM’ga yoʻnaltiradi.
-  - **Roundrobin** — soʻrovlarni barcha VM’lar oʻrtasida navbat bilan teng taqsimlaydi.
-  - **Least Connections** — soʻrovlarni faol ulanishlari eng kam boʻlgan VM’ga yoʻnaltiradi.
-- Seanslarni biriktirish usulini (**Sticky Session**) tanlang, masalan **SourceBased** — mijoz seansi uning IP manzili boʻyicha bitta VM’ga biriktiriladi. Mavjud usullarni solishtirish uchun **Compare** ni bosing.
-- **Select Instances** blokida trafikni qabul qiladigan VM’larni tanlang.
-- Yana bitta qoida qoʻshish uchun **+ Add New Rule** ni bosing.
+![Kiruvchi qoidalar](../../images/lb-rules.png)
 
-![Yoʻnaltirish qoidalari](../../images/ldb-6.png)
-
-### Muvozanatlagich nomini kiriting
-
-- **Load Balancer Name** maydoniga nom kiriting. Nom noyob boʻlishi va faqat lotin harflari, raqamlar, chiziqcha va nuqtalardan iborat boʻlishi kerak.
-
-![Muvozanatlagich nomi](../../images/ldb-7.png)
-
-### Muvozanatlagichni yarating
-
-- Sahifaning pastki qismida **Billing Cycle** (toʻlov davri) ni tanlang: **Monthly** (oylik) yoki **Yearly** (yillik). **Price Summary** da muvozanatlagich narxi koʻrsatiladi.
-- Konfiguratsiyani tekshiring va **Create Load Balancer** tugmasini bosing.
-
-![Muvozanatlagichni yaratish](../../images/ldb-8.png)
-
-### Muvozanatlagichni koʻrish
-
-- Muvozanatlagich sahifasini ochish uchun uning nomini bosing. Unda loyiha, joylashuv, IP manzil, tarmoq va yaratilgan sana koʻrsatiladi. Maʼlumotlarni yangilash uchun yuqori oʻng burchakdagi **Refresh** ni bosing.
-- **Policies** yorligʻida yoʻnaltirish qoidalari keltirilgan: protokol, algoritm, seanslarni biriktirish usuli, ommaviy va ichki portlar, yaratilgan sana va ulangan VM’lar soni. Qoida qoʻshish uchun **+ Add New Policies** ni bosing; oʻchirish uchun uning kartochkasidagi oʻchirish belgisini bosing.
-- **Firewall Rules** yorligʻida muvozanatlagich IP manzili uchun xavfsizlik devori qoidalari keltirilgan: manba CIDR, protokol, ICMP turi va kodi, portlar oraligʻi. Qoida qoʻshish uchun **+ Add A Firewall Rule** ni bosing.
-
-![Muvozanatlagich sahifasi](../../images/ldb-9.png)
-
-- Siyosatga ulangan VM’larni koʻrish uchun **Attached Instances** yonidagi koʻz belgisini bosing. Yana bitta VM ulash uchun **+ Add VM** ni bosing; VM’ni uzish uchun uning kartochkasidagi uzish belgisini bosing.
-
-![Ulangan VM’lar](../../images/ldb-10.png)
-
-### Xulosa
-
-Ushbu qoʻllanmaga amal qilib, siz UzCloud’da yuklama muvozanatlagichni yaratishingiz va boshqarishingiz mumkin. Muvozanatlagichlar kiruvchi trafikni bir nechta serverlar oʻrtasida taqsimlab, yuqori mavjudlik, ishonchlilik va unumdorlikni taʼminlaydi. Yordam kerak boʻlsa, UzCloud hujjatlarini oʻrganing yoki qoʻllab-quvvatlash xizmatiga murojaat qiling.
+![Muvozanatlagich xavfsizlik devori](../../images/lb-firewall.png)
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Ommaviy tarmoq](../networks/public-network/create-public-network.md)**
-> - **[VPC tarmogʻi](../networks/vpc-network/create-vpc-network.md)**
-> - **[Affinity guruhlari](../affinity-groups/create-affinity-groups.md)**
-> - **[Ommaviy IP manzil](../networks/public-ip-address.md)**
-> - **[Shablonlar yaratish](../templates/create-templates.md)**
+> - **[Ommaviy IP manzillar](../networks/public-ip-address.md)**
+> - **[Tarmoqqa kirish](../security/network-access.md)**

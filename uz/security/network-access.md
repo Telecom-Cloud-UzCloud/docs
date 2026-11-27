@@ -10,23 +10,23 @@ Har bir ochiq port — potentsial kirish nuqtasi. Butun internet uchun ochiq ma�
 
 UzCloud’da ommaviy IP manzilga kiruvchi trafik konsoldagi **xavfsizlik devori qoidalari** bilan boshqariladi. Port internetdan faqat unga qoida mavjud boʻlsa ochiq boʻladi.
 
-- VM’ning ommaviy IP manzilini oching: **Networks → Public IP Address** yoki VM sozlamalaridagi **Firewall** yorligʻi. **[Ommaviy IP manzil](../networks/public-ip-address.md)** va **[Xavfsizlik devori](../compute/vm-settings/firewall.md)** ga qarang.
+- Qoidalarni oching: server sahifasining **Управление** (Boshqaruv) yorligʻi (**Файрвол** — Xavfsizlik devori bloki) yoki **Сети** (Tarmoqlar) → **Файрвол** (Xavfsizlik devori). **[Server xavfsizlik devori](../compute/vm-settings/firewall.md)** va **[Xavfsizlik devori](../networks/firewall.md)** ga qarang.
 - Qoidalarni koʻrib chiqing va keraksizlarini oʻchiring.
 - Veb-portlarni (80, 443) hamma uchun faqat VM ommaviy saytga xizmat koʻrsatsa oching.
 
-![Xavfsizlik devori qoidalari](../../images/public-ip-3.png)
+![Xavfsizlik devori qoidalari](../../images/net-firewall.png)
 
 ### 2-qoida. Masofaviy kirishni IP boʻyicha cheklang
 
-SSH (22) va RDP (3389) ni `0.0.0.0/0` uchun ochmang. Quyidagi misolda SSH butun internet uchun ochiq — botlar aynan shunday serverlarni qidiradi:
+SSH (22) va RDP (3389) ni `0.0.0.0/0` uchun ochmang. Yangi serverda SSH va ICMP standart holatda butun internet uchun ochiq — botlar aynan shunday serverlarni qidiradi:
 
 ![SSH butun internet uchun ochiq (bunday qilmang)](../../images/security-firewall-open-ssh.png)
 
-Bunday qoidalarni oʻchiring va faqat oʻz manzillaringiz uchun qoida qoʻshing. **Source CIDR** maydonida faqat siz ulanadigan manzillarni koʻrsating, masalan, `/32` niqobli ofis IP manzili.
+Faqat oʻz manzillaringiz uchun qoida qoʻshing, soʻng `0.0.0.0/0` li qoidalarni oʻchiring. **Источник (CIDR)** (Manba) maydonida faqat siz ulanadigan manzillarni koʻrsating, masalan, `/32` niqobli ofis IP manzili.
 
 ![Bitta manzildan SSH uchun xavfsizlik devori qoidasi](../../images/security-firewall-ssh.png)
 
-Agar siz oʻzgaruvchan manzillardan ulansangiz, **masofaviy kirish VPN’idan** foydalaning: uni ommaviy IP manzilda yoqing, VPN foydalanuvchilarini qoʻshing va SSH/RDP’ga faqat xususiy tarmoq ichida ruxsat bering. **[Ommaviy IP manzil](../networks/public-ip-address.md#masofaviy-kirish-vpni)** va **[VPN foydalanuvchilari](../networks/vpn-users.md)** ga qarang.
+Agar siz oʻzgaruvchan manzillardan ulansangiz, VPN’dan foydalaning: ofisdan site-to-site tunnel (**[VPC VPN shlyuzi](../networks/vpc-network/vpn-gateway.md)** ga qarang) yoki masofaviy kirish VPN’i (**[VPN foydalanuvchilar](../networks/vpn-users.md)** ga qarang), va SSH/RDP’ga faqat xususiy tarmoq ichida ruxsat bering.
 
 ### 3-qoida. Maʼlumotlar bazalari va ichki xizmatlarni ochmang
 

@@ -1,31 +1,24 @@
-# Add Network
+# VPC Subnets
 
-## Add VPC Network
+Each subnet has its own address range inside the VPC range and its own ACL list. Subnets are shown on the **Подсети** (Subnets) tab of the VPC page: CIDR, gateway, netmask, assigned ACL list and servers.
 
-The **Network** tab lists the networks (tiers) created inside the VPC. VMs connect to these networks, and each network can have its own ACL.
+![Subnets](../../../images/net-vpc-subnets.png)
 
-- On the VPC page, open the **Network** tab and click **Add Networks**.
+## Add a Subnet
 
-![Network tab](../../../images/vpc-net-3.png)
+1. Click **Добавить подсеть** (Add subnet).
+2. Enter the **Название** (Name) and the **CIDR подсети** (Subnet CIDR) inside the VPC range. The gateway is the first address of the range; servers get the rest.
+3. Select the **Список ACL** (ACL list): **default_allow** allows all traffic, **default_deny** denies it, or choose your own list.
+4. Click **Добавить подсеть** (Add subnet).
 
-- Fill in the **Add VPC Network** form:
-  - **Name** — the network name.
-  - **Description** — a summary of the network's purpose.
-  - **Network ACL List** — the ACL that controls inbound and outbound traffic of the network (for example, `default_allow` or `default_deny`).
-  - **Gateway** — the network gateway (for example, `10.0.0.1`). It must be inside the VPC address space.
-  - **Netmask** — the network mask (for example, `255.255.255.0`).
-- Click **Submit**.
+![Add a subnet](../../../images/net-vpc-subnet-add.png)
 
-![Add VPC Network form](../../../images/vpc-net-4.png)
+To change a subnet's ACL list, click its name on the subnet card. A subnet can be renamed or deleted with the icons on the card.
 
-### Conclusion
-
-Adding networks to a VPC lets you split it into subnets with their own gateways and ACLs for better traffic control and organization.
+Servers are placed in a subnet at creation — in the server creation wizard, select the **VPC** network type, the VPC and the subnet.
 
 > [!TIP]
 > **See also:**
 >
-> - **[VPC Network Overview](network-overview.md)**
-> - **[Network ACL List](network-acl-list.md)**
-> - **[VPN Gateway](vpn-gateway.md)**
-> - **[VPN Connections](vpn-connections.md)**
+> - **[VPC](create-vpc-network.md)**
+> - **[ACL Lists](network-acl-list.md)**

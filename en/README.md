@@ -134,24 +134,17 @@ Other languages: [Русский](../ru/README.md) · [Oʻzbekcha](../uz/README.
 
 ### Networks
 
-- **VPC Network**
-  - [Create VPC Networks](networks/vpc-network/create-vpc-network.md)
-  - [Network Overview](networks/vpc-network/network-overview.md)
-  - [Add Network](networks/vpc-network/add-network.md)
-  - [Public IP Address](networks/vpc-network/public-ip-address.md)
-  - [Network ACL List](networks/vpc-network/network-acl-list.md)
-  - [VPN Gateway](networks/vpc-network/vpn-gateway.md)
-  - [VPN Connections](networks/vpc-network/vpn-connections.md)
-  - [Associated VMs](networks/vpc-network/associated-vms.md)
-- **Public Network**
-  - [Create Public Network](networks/public-network/create-public-network.md)
-  - [Network Overview](networks/public-network/network-overview.md)
-  - [Egress Rules](networks/public-network/egress-rules.md)
-  - [Public IP Addresses](networks/public-network/public-ip-addresses.md)
-  - [Associated VMs](networks/public-network/associated-vms.md)
-- [Public IP Address](networks/public-ip-address.md)
+- [Isolated Networks](networks/isolated-network.md)
+- **VPC**
+  - [VPC](networks/vpc-network/create-vpc-network.md)
+  - [VPC Subnets](networks/vpc-network/add-network.md)
+  - [ACL Lists](networks/vpc-network/network-acl-list.md)
+  - [Routes and Private Gateways](networks/vpc-network/routes.md)
+  - [VPC VPN Gateway](networks/vpc-network/vpn-gateway.md)
+- [Public IP Addresses](networks/public-ip-address.md)
+- [Firewall](networks/firewall.md)
 - [VPN Users](networks/vpn-users.md)
-- [VPN Customer Gateway](networks/vpn-customer-gateway.md)
+- [Customer VPN Gateways](networks/vpn-customer-gateway.md)
 
 ### Load Balancer
 

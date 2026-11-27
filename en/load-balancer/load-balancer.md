@@ -1,94 +1,63 @@
 # Load Balancer
 
-## Load Balancer
+A **load balancer** distributes inbound traffic of a public IP across several servers of one isolated network. It improves service availability: if one server is down, traffic goes to the others.
 
-A **Load Balancer** distributes incoming traffic across multiple servers to ensure high availability, reliability, and improved performance. In UzCloud, you can set up a load balancer for web applications, databases, and other services. This guide walks you through creating and managing a load balancer.
+Load balancers are in **Балансировщики** (Load balancers). Balancers that Kubernetes creates for `LoadBalancer` services are also shown here, marked **Kubernetes**.
 
----
+![Load balancers](../../images/lb-list.png)
 
-### Open the Load Balancer Page
+## Create a Load Balancer
 
-- In the left-hand menu, under **NETWORKING**, click **Load Balancer**. The page lists your load balancers with their project, IP address, creation date, location and number of policies.
-- Click **+ Create New** in the upper-right corner. The **Create Load Balancer** page opens.
+Click **Создать балансировщик** (Create load balancer). The cloud allocates a new public IP to the balancer.
 
-![Load Balancer page](../../images/ldb-1.png)
+### Region and Network
 
-### Choose a Project
+1. Select the region — the balancer and its servers must be in the same region.
+2. Select the **Сеть** (Network) — the isolated network the servers are in.
 
-- Assign the load balancer to one of your projects to keep resources organized.
+![Network](../../images/lb-create-network.png)
 
-![Choose a project](../../images/ldb-3.png)
+### Inbound Rules
 
-### Select a Location
+Each rule passes connections from the internet on a balancer public IP port to a server port. At least one rule is required. There are templates for typical cases: **HTTP 80 → 80** and **HTTPS 443 → 443**.
 
-- Select the data center where the load balancer will be hosted: **TASHKENT** or **FERGANA**.
+For a rule, set:
 
-![Select a location](../../images/ldb-2.png)
+- **Имя правила** (Rule name), **Публичный порт** (Public port) and **Порт на серверах** (Server port);
+- **Протокол** (Protocol);
+- **Политика балансировки** (Balancing policy):
+  - **Round robin** — new connections go to servers in turn;
+  - **Наименьшее число соединений** (Least connections) — to the server with the fewest active connections; suits long connections;
+  - **По IP клиента** (Source IP) — a client from one IP always reaches the same server;
+- **Привязка сессий** (Session stickiness): **Нет** (None), **По cookie** (By cookie, for HTTP) or **По IP источника** (By source IP);
+- **Серверы (ВМ)** (Servers) that receive traffic. You can add servers later.
 
-### Select a Network
+![Inbound rules](../../images/lb-create-rules.png)
 
-- Select the network where the load balancer will operate (a VPC or public network). The network defines which VM instances the load balancer can route traffic to.
+> [!NOTE]
+> The balancer handles only inbound traffic. Outbound traffic of the servers is controlled by their network's egress rules — see **[Isolated Networks](../networks/isolated-network.md#egress-rules)**.
 
-![Select a network](../../images/ldb-4.png)
+### Name and Billing
 
-### Select an IP Address
+Enter the **Имя балансировщика** (Balancer name), select the **Период оплаты** (Billing period), check **Ваш заказ** (Your order) and click **Создать балансировщик** (Create load balancer).
 
-- **Acquire New IP Address** — the console acquires a new public IP address for the load balancer (if needed, a default isolated network is created in the selected zone).
-- **Choose IP Address** — select one of your existing IP addresses.
+![Name and billing](../../images/lb-create-details.png)
 
-![Select an IP address](../../images/ldb-5.png)
+![Your order](../../images/lb-create-summary.png)
 
-### Set Forwarding Rules
+## Load Balancer Page
 
-Forwarding rules define how traffic is routed from the load balancer to your VM instances. At least one rule is required.
+- **Обзор** (Overview) — public IP, number of rules and servers, cost and specifications.
+- **Входящие правила** (Inbound rules) — rules with the "Internet → IP:port → servers:port" diagram, state and server list. Here you can **Добавить входящее правило** (Add inbound rule), **Добавить серверы** (Add servers), remove a server from a rule and **Удалить правило** (Delete rule).
+- **Файрвол** (Firewall) — inbound traffic rules for the balancer IP. They are created automatically for the inbound rule ports.
+- **Активность** (Activity) — the operation log.
 
-- Enter a **Rule Name** (at least 5 characters).
-- Select the **Protocol**: **TCP** or **TCP Proxy**.
-- Enter the **Public Port** (the port the load balancer listens on) and the **Private Port** (the port on the VM instances).
-- Select the **Algorithm** for distributing requests:
-  - **Source** — sends requests from the same client IP to the same instance.
-  - **Roundrobin** — distributes requests evenly across all instances in turn.
-  - **Least Connections** — sends requests to the instance with the fewest active connections.
-- Select the **Sticky Session** method (for example, **SourceBased** — binds a client's session to one instance based on the client IP). Click **Compare** to compare the available methods.
-- Under **Select Instances**, select the VM instances that will receive traffic.
-- To add another rule, click **+ Add New Rule**.
+![Inbound rules](../../images/lb-rules.png)
 
-![Set forwarding rules](../../images/ldb-6.png)
-
-### Name the Load Balancer
-
-- Enter a **Load Balancer Name**. The name must be unique and contain only alphanumeric characters, dashes and periods.
-
-![Load balancer name](../../images/ldb-7.png)
-
-### Create the Load Balancer
-
-- At the bottom of the page, choose the **Billing Cycle**: **Monthly** or **Yearly**. **Price Summary** shows the cost of the load balancer.
-- Check the configuration and click **Create Load Balancer**.
-
-![Create the load balancer](../../images/ldb-8.png)
-
-### View a Load Balancer
-
-- Click a load balancer name to open its page. It shows the project, location, IP address, network and creation date. Click **Refresh** in the upper-right corner to reload the data.
-- The **Policies** tab lists the forwarding rules: protocol, algorithm, sticky method, public and private ports, creation date and the number of attached instances. To add a rule, click **+ Add New Policies**; to delete one, click the delete icon on its card.
-- The **Firewall Rules** tab lists the firewall rules for the load balancer IP address: source CIDR, protocol, ICMP type and code, and port range. To add a rule, click **+ Add A Firewall Rule**.
-
-![Load balancer page](../../images/ldb-9.png)
-
-- To see the instances attached to a policy, click the eye icon next to **Attached Instances**. To attach another VM, click **+ Add VM**; to detach a VM, click the unlink icon on its card.
-
-![Attached instances](../../images/ldb-10.png)
-
-### Conclusion
-
-By following this guide, you can create and manage a load balancer on UzCloud. Load balancers ensure high availability, reliability, and improved performance by distributing incoming traffic across multiple servers. For further assistance, refer to the UzCloud documentation or reach out to support.
+![Balancer firewall](../../images/lb-firewall.png)
 
 > [!TIP]
 > **See also:**
 >
-> - **[Public Network](../networks/public-network/create-public-network.md)**
-> - **[VPC Network](../networks/vpc-network/create-vpc-network.md)**
-> - **[Affinity Group](../affinity-groups/create-affinity-groups.md)**
-> - **[Public IP Address](../networks/public-ip-address.md)**
-> - **[Create Templates](../templates/create-templates.md)**
+> - **[Public IP Addresses](../networks/public-ip-address.md)**
+> - **[Network Access](../security/network-access.md)**

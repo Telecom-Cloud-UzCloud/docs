@@ -1,54 +1,40 @@
-# Create VPC Networks
+# VPC
 
-## Create VPC Networks
+A **VPC** (Virtual Private Cloud) is a private network with its own router. Subnets (tiers) with addresses from the VPC range are created inside; traffic between subnets and to the internet passes through the router and is filtered by ACL lists. Site-to-site VPN and private gateways are also connected through the VPC router.
 
-A **Virtual Private Cloud (VPC)** network in UzCloud gives you full control over your network. Along with firewall rules, port forwarding and remote access VPN, you can set up VPN gateways and site-to-site VPN connections, add several networks (tiers) and control traffic between them with ACLs.
+VPCs are in **Сети** (Networks), on the **VPC** tab. You can create a new VPC here or in the server creation wizard — the **Сеть** (Network) block, **VPC** type.
 
-- In the left-hand menu, under **NETWORKING**, click **Networks**. The **Your Networks** page opens on the **VPC Network** tab.
-- Click **+ Create New** in the upper-right corner. The **Create VPC Network** page opens.
+## Create a VPC
 
-![Networks page](../../../images/vpc-networks-1.png)
+1. On the **VPC** tab, click **Создать VPC** (Create VPC).
+2. Enter the **Название** (Name) and select the **Регион** (Region).
+3. Set the **Диапазон VPC (CIDR)** (VPC range) — a private range from `/8` to `/28`, for example `192.168.0.0/16`. Subnets are allocated from it.
+4. Click **Создать VPC** (Create VPC). The first `/24` subnet is created right away.
 
-### Choose a Project
+![Create a VPC](../../../images/net-vpc-create.png)
 
-- Assign the VPC to one of your projects to keep resources organized.
+> [!NOTE]
+> The VPC router is billed separately — the rate is shown on the **Обзор** (Overview) tab.
 
-![Choose a project](../../../images/vpc-networks-3.png)
+## VPC Page
 
-### Select a Location
+Click a VPC to open its page. The header has **Переименовать** (Rename), **Перезапустить роутер** (Restart router) and delete buttons (a VPC can be deleted only when it has no subnets).
 
-- Select the data center where the VPC will be created: **TASHKENT** or **FERGANA**. A VPC can only contain resources from the same location.
+Page tabs:
 
-![Select a location](../../../images/vpc-networks-2.png)
+- **Обзор** (Overview) — the number of subnets and servers, the internet exit address (router source NAT) and specifications: CIDR, region, project, router plan, DNS domain.
+- **Подсети** (Subnets) — see **[VPC Subnets](add-network.md)**.
+- **ACL** — see **[ACL Lists](network-acl-list.md)**.
+- **Маршруты** (Routes) and **Частные шлюзы** (Private gateways) — see **[Routes and Private Gateways](routes.md)**.
+- **VPN** — see **[VPC VPN Gateway](vpn-gateway.md)**.
 
-### Network Configuration
+![VPC overview](../../../images/net-vpc-overview.png)
 
-- **Network Address** — the base address of the VPC address space (for example, `10.10.0.0`).
-- **Network Size** — the size of the address space, from **/16** (65,536 addresses) to **/30**. The default is **/24** (256 addresses).
-
-![Network configuration](../../../images/vpc-networks-4.png)
-
-### VPC Details
-
-- Enter a unique **Network Name** and a **Network Description** that explains the purpose of the VPC.
-
-![VPC details](../../../images/vpc-networks-5.png)
-
-### Create the VPC
-
-- At the bottom of the page, choose the **Billing Cycle**: **Monthly** or **Yearly**. **Price Summary** shows the cost.
-- Check the configuration and click **Create VPC**.
-
-![Create the VPC](../../../images/vpc-networks-6.png)
-
-### Conclusion
-
-A **VPC network** in UzCloud provides a secure, isolated and flexible environment for your cloud resources. After creating the VPC, add networks to it and configure ACLs and VPN as needed.
+> [!IMPORTANT]
+> Inbound ports are not opened on the router's source NAT address. To publish a service from a VPC, acquire an additional public IP and set up port forwarding or static NAT — see **[Public IP Addresses](../public-ip-address.md)**.
 
 > [!TIP]
 > **See also:**
 >
-> - **[VPC Network Overview](network-overview.md)**
-> - **[Add Network](add-network.md)**
-> - **[Network ACL List](network-acl-list.md)**
-> - **[VPN Connections](vpn-connections.md)**
+> - **[VPC Subnets](add-network.md)**
+> - **[ACL Lists](network-acl-list.md)**

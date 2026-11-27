@@ -1,28 +1,23 @@
-# VPN foydalanuvchilari
+# VPN foydalanuvchilar
 
-## VPN foydalanuvchilari
+**VPN foydalanuvchi** — noutbuk yoki telefondan VPN orqali tarmoqlaringizga masofadan ulanish uchun login (masofaviy kirish VPN’i).
 
-**VPN foydalanuvchisi** — masofaviy kirish VPN’i orqali UzCloud’dagi xususiy tarmoqlarga ulanish uchun hisob.
+Foydalanuvchilar **Сети** (Tarmoqlar) boʻlimidagi **VPN-пользователи** (VPN foydalanuvchilar) yorligʻida joylashgan.
 
-- Chap menyuning **NETWORKING** boʻlimida **Networks** ni bosing va **VPN Users** yorligʻini oching.
-- **+ Create New** ni bosing.
+## Foydalanuvchi qoʻshish
 
-![VPN foydalanuvchilari](../../images/vpn-1.png)
+1. **Добавить пользователя** (Foydalanuvchi qoʻshish) ni bosing.
+2. **Регион** (Mintaqa) ni tanlang.
+3. **Имя пользователя** (Foydalanuvchi nomi) ni kiriting — kamida 3 belgi.
+4. **Пароль** (Parol) ni kiriting — 3 dan 32 gacha belgi: lotin harflari, raqamlar va `@ + = . - _`. Uzun tasodifiy paroldan foydalaning.
+5. **Добавить пользователя** (Foydalanuvchi qoʻshish) ni bosing.
 
-- Foydalanuvchi nomini (**Username**) va parolni (**Password**) kiriting. Parol 8 dan 32 tagacha belgidan iborat boʻlishi, harf yoki raqam bilan boshlanishi va faqat harflar, raqamlar hamda `@ . - _` belgilaridan iborat boʻlishi kerak.
-- Zonani (**Zone**) va loyihani (**Project**) tanlang.
-- **Add User** tugmasini bosing.
-
-![VPN foydalanuvchisini qoʻshish](../../images/vpn-2.png)
+![VPN foydalanuvchi qoʻshish](../../images/net-vpn-user-add.png)
 
 > [!NOTE]
-> Ulanish uchun tarmoqning ommaviy IP manzilida masofaviy kirish VPN’i yoqilgan boʻlishi kerak. **[Ommaviy IP manzil](public-ip-address.md)** ga qarang.
-
-### Xulosa
-
-**VPN Users** yorligʻi bulut resurslariga xavfsiz masofaviy kirish uchun foydalanuvchilarni qoʻshish va boshqarish imkonini beradi.
+> Foydalanuvchilar ulana olishi uchun tarmoqda masofaviy kirish VPN’i yoqilgan boʻlishi kerak. Yangi konsolda u hozircha yoqilmaydi — **[qoʻllab-quvvatlash xizmati](../support/support.md)** ga murojaat qiling.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[Mijoz VPN shlyuzi](vpn-customer-gateway.md)**
+> - **[Mijoz VPN shlyuzlari](vpn-customer-gateway.md)**

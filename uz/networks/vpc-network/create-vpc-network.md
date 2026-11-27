@@ -1,54 +1,40 @@
-# VPC tarmoqlarini yaratish
+# VPC
 
-## VPC tarmoqlarini yaratish
+**VPC** (Virtual Private Cloud) — oʻz routeriga ega xususiy tarmoq. VPC ichida VPC oraligʻidagi manzillar bilan quyi tarmoqlar (tiers) yaratiladi; quyi tarmoqlar orasidagi va internetga trafik router orqali oʻtadi va ACL roʻyxatlari bilan filtrlanadi. Site-to-site VPN va xususiy shlyuzlar ham VPC routeri orqali ulanadi.
 
-UzCloud’dagi **VPC tarmogʻi** (Virtual Private Cloud) tarmoq ustidan toʻliq nazorat beradi. Xavfsizlik devori qoidalari, portlarni yoʻnaltirish va masofaviy kirish VPN’idan tashqari, unda VPN shlyuzlari va «tarmoq — tarmoq» VPN ulanishlarini sozlash, bir nechta tarmoq (qatlam) qoʻshish va ular orasidagi trafikni ACL yordamida boshqarish mumkin.
+VPC’lar **Сети** (Tarmoqlar) boʻlimidagi **VPC** yorligʻida joylashgan. Yangi VPC’ni shu yerda yoki server yaratish ustasida yaratish mumkin — **Сеть** (Tarmoq) bloki, **VPC** turi.
 
-- Chap menyuning **NETWORKING** boʻlimida **Networks** ni bosing. **Your Networks** sahifasi **VPC Network** yorligʻida ochiladi.
-- Yuqori oʻng burchakdagi **+ Create New** tugmasini bosing. **Create VPC Network** sahifasi ochiladi.
+## VPC yaratish
 
-![Networks sahifasi](../../../images/vpc-networks-1.png)
+1. **VPC** yorligʻida **Создать VPC** (VPC yaratish) ni bosing.
+2. **Название** (Nom) ni kiriting va **Регион** (Mintaqa) ni tanlang.
+3. **Диапазон VPC (CIDR)** (VPC oraligʻi) ni belgilang — `/8` dan `/28` gacha xususiy oraliq, masalan `192.168.0.0/16`. Quyi tarmoqlar undan ajratiladi.
+4. **Создать VPC** (VPC yaratish) ni bosing. Birinchi `/24` quyi tarmoq darhol yaratiladi.
 
-### Loyihani tanlang
+![VPC yaratish](../../../images/net-vpc-create.png)
 
-- Resurslarni tartibga solish uchun VPC’ni loyihalaringizdan biriga biriktiring.
+> [!NOTE]
+> VPC routeri alohida toʻlanadi — tarif **Обзор** (Sharh) yorligʻida koʻrsatilgan.
 
-![Loyihani tanlash](../../../images/vpc-networks-3.png)
+## VPC sahifasi
 
-### Joylashuvni tanlang
+VPC sahifasini ochish uchun uni bosing. Sarlavhada **Переименовать** (Nomini oʻzgartirish), **Перезапустить роутер** (Routerni qayta ishga tushirish) va oʻchirish tugmalari bor (VPC’ni faqat quyi tarmoqlarsiz oʻchirish mumkin).
 
-- VPC yaratiladigan maʼlumotlar markazini tanlang: **TASHKENT** yoki **FERGANA**. VPC faqat oʻsha joylashuvdagi resurslarni oʻz ichiga olishi mumkin.
+Sahifa yorliqlari:
 
-![Joylashuvni tanlash](../../../images/vpc-networks-2.png)
+- **Обзор** (Sharh) — quyi tarmoqlar va serverlar soni, internetga chiqish manzili (router source NAT) va xususiyatlar: CIDR, mintaqa, loyiha, router tarifi, DNS domeni.
+- **Подсети** (Quyi tarmoqlar) — **[VPC quyi tarmoqlari](add-network.md)** ga qarang.
+- **ACL** — **[ACL roʻyxatlari](network-acl-list.md)** ga qarang.
+- **Маршруты** (Marshrutlar) va **Частные шлюзы** (Xususiy shlyuzlar) — **[Marshrutlar va xususiy shlyuzlar](routes.md)** ga qarang.
+- **VPN** — **[VPC VPN shlyuzi](vpn-gateway.md)** ga qarang.
 
-### Tarmoq konfiguratsiyasi
+![VPC sharhi](../../../images/net-vpc-overview.png)
 
-- **Network Address** — VPC manzillar maydonining asosiy manzili (masalan, `10.10.0.0`).
-- **Network Size** — manzillar maydonining hajmi: **/16** (65 536 manzil) dan **/30** gacha. Standart holatda — **/24** (256 manzil).
-
-![Tarmoq konfiguratsiyasi](../../../images/vpc-networks-4.png)
-
-### VPC maʼlumotlari
-
-- **Network Name** maydoniga noyob nom va **Network Description** maydoniga VPC vazifasining tavsifini kiriting.
-
-![VPC maʼlumotlari](../../../images/vpc-networks-5.png)
-
-### VPC’ni yarating
-
-- Sahifaning pastki qismida **Billing Cycle** (toʻlov davri) ni tanlang: **Monthly** (oylik) yoki **Yearly** (yillik). **Price Summary** da narx koʻrsatiladi.
-- Konfiguratsiyani tekshiring va **Create VPC** tugmasini bosing.
-
-![VPC’ni yaratish](../../../images/vpc-networks-6.png)
-
-### Xulosa
-
-UzCloud’dagi **VPC tarmogʻi** — bulut resurslari uchun xavfsiz, izolyatsiya qilingan va moslashuvchan muhit. VPC yaratilgach, unga tarmoqlar qoʻshing va kerak boʻlsa ACL hamda VPN’ni sozlang.
+> [!IMPORTANT]
+> Router source NAT manzilida kiruvchi portlar ochilmaydi. VPC’dan servisni eʼlon qilish uchun qoʻshimcha ommaviy IP oling va portlarni yoʻnaltirish yoki static NAT’ni sozlang — **[Ommaviy IP manzillar](../public-ip-address.md)** ga qarang.
 
 > [!TIP]
 > **Shuningdek qarang:**
 >
-> - **[VPC tarmogʻi sharhi](network-overview.md)**
-> - **[Tarmoq qoʻshish](add-network.md)**
-> - **[Tarmoq ACL roʻyxati](network-acl-list.md)**
-> - **[VPN ulanishlari](vpn-connections.md)**
+> - **[VPC quyi tarmoqlari](add-network.md)**
+> - **[ACL roʻyxatlari](network-acl-list.md)**

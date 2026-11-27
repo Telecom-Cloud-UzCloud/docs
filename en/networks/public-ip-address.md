@@ -1,64 +1,54 @@
-# Public IP Address
+# Public IP Addresses
 
-## Public IP Address
+The **Публичные IP** (Public IPs) tab in **Сети** (Networks) shows the account's public addresses: the network the address belongs to and its servers.
 
-A **public IP address** in UzCloud is an internet-facing address that makes your cloud resources reachable from outside. For each address, you can configure firewall rules, port forwarding and remote access VPN.
+![Public IPs](../../images/net-ips.png)
 
----
+- **Source NAT** is the network's main address: servers reach the internet through it. You can open ports on it in the firewall.
+- Service source NAT addresses of VPCs and of networks without servers are hidden (the **Показать** — Show link): you can't open ports or set up forwarding on them.
+- **Additional addresses** are used for port forwarding and static NAT to servers.
 
-### View Public IPs
+## Acquire an Address
 
-- In the left-hand menu, under **NETWORKING**, click **Networks**, then open the **Public IP Address** tab. It lists your addresses with their network or VPC, instances, project and creation date. The **SOURCE-NAT** label marks the address that a network or VPC uses for outgoing traffic.
+1. Click **Получить IP** (Get IP).
+2. Select the **Регион** (Region) and the **Сеть / VPC** (Network / VPC) the address will belong to.
+3. Click **Получить IP** (Get IP).
 
-![Public IP list](../../images/public-ip-1.png)
+![Acquire an IP](../../images/net-ip-acquire.png)
 
-### Public IP Details
+The address is billed hourly at the IP address rate.
 
-- Click an address to open its page. The card shows the creation date, location, instances and associated network. The **Details** tab shows the IP address, creation date, whether it is the **SOURCE-NAT** or **Static NAT** address, the network name, the account and the country.
+## Port Forwarding
 
-![Public IP details](../../images/public-ip-2.png)
+Forwarding passes connections on a public IP port to a port of a network server. Click **…** next to the address → **Настроить** (Configure) → the **Проброс портов** (Port forwarding) tab → **Добавить проброс** (Add forwarding):
 
-### Firewall Rules
+1. Select the **Протокол** (Protocol): **TCP** or **UDP**.
+2. Set the **Публичный порт** (Public port) and **Порт сервера** (Server port); ranges are allowed.
+3. Select the **Сервер** (Server) and click **Добавить проброс** (Add forwarding).
 
-Firewall rules define which inbound traffic is allowed to reach the address.
+![Add forwarding](../../images/net-ip-pf-add.png)
 
-- Open the **Firewall** tab. It lists the rules: source CIDR, protocol, ICMP type and code, and port range. To delete a rule, click the delete icon in its row.
-- Click **+ Add A Firewall Rule**.
+![Forwarding rules](../../images/net-ip-pf.png)
 
-![Firewall tab](../../images/public-ip-3.png)
+> [!IMPORTANT]
+> For forwarding to work, open the public port in this IP's firewall: **…** → **Файрвол** (Firewall).
 
-- Enter the **Source CIDR** (for example, `0.0.0.0/0` for any address), select the protocol (**TCP**, **UDP** or **ICMP**), enter the **Start port** and **End port** and click **Add Firewall Rule**.
+## Static NAT
 
-![Add a firewall rule](../../images/public-ip-4.png)
+On the **Static NAT** tab of the **Настроить** (Configure) window, you can bind the whole address to one server: all inbound traffic to this IP goes to the server, and the server reaches the internet from this IP. Open ports are defined by the IP firewall.
 
-### Port Forwarding Rules
+Static NAT and port forwarding can't be combined on one address: to enable static NAT, delete the forwarding rules first.
 
-Port forwarding sends traffic arriving at a public port to a port on a VM in the network.
+## Firewall and Releasing an Address
 
-- Open the **Port Forwarding** tab. It lists the rules: public and private ports, protocol, VM name, VM guest IP and status.
-- Click **+ Add Rule**.
-
-![Port Forwarding tab](../../images/public-ip-5.png)
-
-- **Private Port** — the port range (start and end) on the VM.
-- **Public Port** — the port range (start and end) on the public IP address.
-- **Select Protocol** — **TCP** or **UDP**.
-- **Select Instances** — the VM that will receive the traffic.
-- Click **Submit**.
-
-![Add a port forwarding rule](../../images/public-ip-6.png)
+- **…** → **Файрвол** (Firewall) — inbound rules for the address — see **[Firewall](firewall.md)**.
+- **…** → **Освободить** (Release) — return the address to the cloud. Billing stops, and the address may go to another customer.
 
 > [!NOTE]
-> For a port to be reachable from the internet, a firewall rule for it is also required.
+> The **Защищенный публичный IP** (Protected public IP) button is not available yet.
 
-### Remote Access VPN
-
-- Open the **Remote Access VPNs** tab. To get secure remote access to the private network, click **Enable Remote Access**. Then add users on the **[VPN Users](vpn-users.md)** tab of the **Networks** page.
-
-![Remote Access VPN](../../images/public-ip-7.png)
-
----
-
-### Conclusion
-
-By following this guide, you can manage public IP addresses in UzCloud: view their details, apply firewall rules, configure port forwarding and enable VPN access.
+> [!TIP]
+> **See also:**
+>
+> - **[Isolated Networks](isolated-network.md)**
+> - **[Server Network](../compute/vm-settings/networks.md)**
